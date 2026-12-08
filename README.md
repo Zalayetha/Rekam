@@ -136,7 +136,7 @@ Check the database connection with `curl localhost:8787/api/health/db`.
 
 ## Observability
 
-AI SDK calls emit OpenTelemetry spans through `@ai-sdk/otel`. `LangfuseSpanProcessor` forwards them to Langfuse. Each pipeline run is one trace, tagged with `consultId`, mode, models and prompt versions. Tracing is off when the Langfuse keys are not set.
+Every model call goes through the AI client (`createAiClient` in `packages/pipeline`), which tags it as `rekam.<stage>`. The shared tracing setup (`setupTracing`) sends the AI SDK's OpenTelemetry spans to Langfuse; the API and evals each call it once, labelled by environment (`development`, `eval`). Each pipeline run is one trace, tagged with `consultId`, mode, models and prompt versions. Tracing is off when the Langfuse keys are not set.
 
 ## CI and automation
 

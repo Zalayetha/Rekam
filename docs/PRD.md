@@ -167,7 +167,7 @@ ICD coding is limited to the **144 diagnoses** that BPJS primary-care (FKTP) doc
   - **evals**: case cards, transcript generator, graders, Langfuse dataset sync, the `pnpm eval` runner, Markdown report export.
   - **db**: Drizzle schema and queries for Neon Postgres.
   - **prompts**: versioned prompt definitions (may live inside pipeline; kept as its own module boundary either way).
-- **AI SDK** for every model call (`generateObject` / `streamObject`). Provider-agnostic, with model choice set per stage. No LangChain or LangGraph.
+- **AI SDK** for every model call (`generateText` / `streamText` with an `output` setting). Provider-agnostic, with model choice set per stage. No LangChain or LangGraph.
 - **Qdrant** (Qdrant Cloud) for vector and hybrid search over the ICD index and drug reference.
 - **Neon Postgres + Drizzle** for relational data.
 - **Langfuse Cloud** (free tier) for traces, datasets, dataset runs and scores. Production would self-host Langfuse in Indonesia (documented, not built).

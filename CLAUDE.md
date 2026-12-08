@@ -14,11 +14,11 @@ pnpm monorepo. `apps/web` (Vite + React + shadcn/ui), `apps/api` (Hono on Cloudf
 ## Conventions
 
 - **Imports**: relative imports use the `.ts` extension. Workspace packages export their TypeScript source directly, with no build step.
-- **Telemetry**: AI SDK v7 records telemetry once an integration is registered (`registerTelemetry(new OpenTelemetry())` from `@ai-sdk/otel`). Pass `telemetry: stageTelemetry(stage)`, not `experimental_telemetry`. Wrap each pipeline run in `withPipelineTrace`.
+- **Telemetry**: each host calls `setupTracing` from `@rekam/pipeline` once at startup; it registers the AI SDK OpenTelemetry integration and the Langfuse exporter. Wrap each pipeline run in `withPipelineTrace`.
 - **OpenTelemetry**: `@opentelemetry/api` is pinned to a single version in `pnpm-workspace.yaml`. Don't add a second copy.
 
 - **Validation**: validate data with `zod` schemas.
-- **Model calls**: make every LLM call through the Vercel AI SDK (`ai` package), with the model chosen per pipeline stage.
+- **Model calls**: call models through `createAiClient` from `@rekam/pipeline`. It picks the stage's model and traces the call as `rekam.<stage>`. Build it from a `ModelConfig` plus `createModelRegistry(providerKeysFromEnv(env))`, or from a per-stage function returning a mock model in tests.
 
 ## Agent skills
 
