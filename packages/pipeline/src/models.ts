@@ -2,7 +2,6 @@ import { createAnthropic } from "@ai-sdk/anthropic";
 import { createOpenAI } from "@ai-sdk/openai";
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import type { LanguageModel } from "ai";
-import { z } from "zod";
 
 export type ProviderName = "anthropic" | "openai" | "compat";
 
@@ -25,32 +24,27 @@ export interface ProviderKeys {
   };
 }
 
-/** Treats an empty string as unset, so `KEY=` in an env file means "not configured". */
-const optionalVar = <T extends z.ZodType>(schema: T) =>
-  z.preprocess((v) => (v === "" ? undefined : v), schema.optional());
+/** Provider variables as the hosts' env schemas name them, after parsing. */
+export interface ProviderEnv {
+  ANTHROPIC_API_KEY?: string;
+  OPENAI_API_KEY?: string;
+  OPENAI_COMPATIBLE_NAME?: string;
+  OPENAI_COMPATIBLE_BASE_URL?: string;
+  OPENAI_COMPATIBLE_API_KEY?: string;
+}
 
-/** Provider variables. Hosts spread `.shape` into their own env schema. */
-export const providerEnvSchema = z.object({
-  ANTHROPIC_API_KEY: optionalVar(z.string()),
-  OPENAI_API_KEY: optionalVar(z.string()),
-  /** Any OpenAI-compatible endpoint, used by `compat:<model>` ids. NAME labels it in traces. */
-  OPENAI_COMPATIBLE_NAME: optionalVar(z.string()),
-  OPENAI_COMPATIBLE_BASE_URL: optionalVar(z.url()),
-  OPENAI_COMPATIBLE_API_KEY: optionalVar(z.string()),
-});
+/** `KEY=` in an env file means "not configured". */
+const unsetIfEmpty = (value: string | undefined) => value || undefined;
 
-export type ProviderEnv = z.infer<typeof providerEnvSchema>;
-
-/** Maps a host's already-parsed env to provider keys. Empty strings count as unset. */
+/** Maps a host's parsed env to provider keys. */
 export function providerKeysFromEnv(env: ProviderEnv): ProviderKeys {
-  const value = (v: string | undefined) => v || undefined;
   return {
-    anthropic: { apiKey: value(env.ANTHROPIC_API_KEY) },
-    openai: { apiKey: value(env.OPENAI_API_KEY) },
+    anthropic: { apiKey: unsetIfEmpty(env.ANTHROPIC_API_KEY) },
+    openai: { apiKey: unsetIfEmpty(env.OPENAI_API_KEY) },
     compat: {
-      name: value(env.OPENAI_COMPATIBLE_NAME),
-      baseURL: value(env.OPENAI_COMPATIBLE_BASE_URL),
-      apiKey: value(env.OPENAI_COMPATIBLE_API_KEY),
+      name: unsetIfEmpty(env.OPENAI_COMPATIBLE_NAME),
+      baseURL: unsetIfEmpty(env.OPENAI_COMPATIBLE_BASE_URL),
+      apiKey: unsetIfEmpty(env.OPENAI_COMPATIBLE_API_KEY),
     },
   };
 }

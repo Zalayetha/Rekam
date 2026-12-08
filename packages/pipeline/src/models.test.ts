@@ -1,11 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  createModelRegistry,
-  liveModels,
-  modelFor,
-  providerEnvSchema,
-  providerKeysFromEnv,
-} from "./models.ts";
+import { createModelRegistry, liveModels, modelFor, providerKeysFromEnv } from "./models.ts";
 
 describe("createModelRegistry", () => {
   it("resolves models only for providers whose keys were given", () => {
@@ -87,18 +81,5 @@ describe("providerKeysFromEnv", () => {
     expect(() => registry.languageModel("anthropic:claude-haiku-5-5")).toThrow(/anthropic/);
     expect(registry.languageModel("openai:gpt-5").provider).toContain("openai");
     expect(registry.languageModel("compat:llama-4").provider).toContain("groq");
-  });
-});
-
-describe("providerEnvSchema", () => {
-  it("accepts the empty values that .env.example ships with", () => {
-    const parsed = providerEnvSchema.parse({
-      ANTHROPIC_API_KEY: "",
-      OPENAI_COMPATIBLE_NAME: "",
-      OPENAI_COMPATIBLE_BASE_URL: "",
-      OPENAI_COMPATIBLE_API_KEY: "",
-    });
-
-    expect(parsed).toEqual({});
   });
 });
