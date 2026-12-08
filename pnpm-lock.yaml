@@ -295,6 +295,9 @@ importers:
       '@neondatabase/serverless':
         specifier: ^1.2.2
         version: 1.2.2
+      dotenv:
+        specifier: ^18.0.10
+        version: 18.0.10
       drizzle-orm:
         specifier: ^0.45.4
         version: 0.45.4(@cloudflare/workers-types@5.20261207.1)(@neondatabase/serverless@1.2.2)(@opentelemetry/api@1.9.1)
@@ -320,6 +323,9 @@ importers:
       ai:
         specifier: ^7.1.1
         version: 7.1.1(zod@4.6.7)
+      dotenv:
+        specifier: ^18.0.10
+        version: 18.0.10
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -2171,6 +2177,11 @@ packages:
   dotenv@16.3.1:
     resolution: {integrity: sha512-IPzF4w4/Rd94bA9imS68tZBaYyBWSCE47V1RGuMrB94iyTOIEwRmVL2x/4An+6mETpLrKJ5hQkB8W4kFAadeIQ==}
     engines: {node: '>=12'}
+
+  dotenv@18.0.10:
+    resolution: {integrity: sha512-89FAA1xchzK2mxVWdr5F/0rldwiueXs6zJM86rO66EzekR1iBdiXRthyG+m5GvkJaFH3C2LESzamTkgndmLT2A==}
+    engines: {node: '>=12'}
+    hasBin: true
 
   drizzle-kit@0.31.11:
     resolution: {integrity: sha512-YCYqxTLIB2OCqf6w9/Vef13baBVbwQIPcbT4Y56AfO6B9ajZhDhD8Jkveg/hJvT/iuMloKD/IYYkyMMNhr7Kqg==}
@@ -4318,6 +4329,8 @@ snapshots:
   devtools-protocol@0.0.1182435: {}
 
   dotenv@16.3.1: {}
+
+  dotenv@18.0.10: {}
 
   drizzle-kit@0.31.11:
     dependencies:

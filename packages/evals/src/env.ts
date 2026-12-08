@@ -1,10 +1,7 @@
-import { existsSync } from "node:fs";
+// Loads the file named by DOTENV_CONFIG_PATH (the package scripts point it at the
+// repo-root .env.local). Variables already set in the shell win.
+import "dotenv/config";
 import { z } from "zod";
-
-for (const name of [".env.local", ".env"]) {
-  const file = new URL(`../../../${name}`, import.meta.url);
-  if (existsSync(file)) process.loadEnvFile(file);
-}
 
 export const env = z
   .object({

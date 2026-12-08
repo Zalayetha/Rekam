@@ -9,12 +9,13 @@
   },
   "scripts": {
     "typecheck": "tsc -p .",
-    "generate": "drizzle-kit generate",
-    "migrate": "drizzle-kit migrate",
-    "studio": "drizzle-kit studio"
+    "generate": "DOTENV_CONFIG_PATH=../../.env.local drizzle-kit generate",
+    "migrate": "DOTENV_CONFIG_PATH=../../.env.local drizzle-kit migrate",
+    "studio": "DOTENV_CONFIG_PATH=../../.env.local drizzle-kit studio"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
+    "dotenv": "^18.0.10",
     "drizzle-orm": "^0.45.4",
     "zod": "^4.6.7"
   },
