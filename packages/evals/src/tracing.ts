@@ -1,19 +1,13 @@
-import { OpenTelemetry } from "@ai-sdk/otel";
-import { LangfuseSpanProcessor } from "@langfuse/otel";
-import { NodeTracerProvider } from "@opentelemetry/sdk-trace-node";
-import { registerTelemetry } from "ai";
+import { setupTracing } from "@rekam/pipeline";
 import { env } from "./env.ts";
 
-/** Registers Langfuse as the OTel exporter and AI SDK telemetry for Node runs. */
+/** Sends eval runs to Langfuse under the `eval` environment. */
 export function startTracing() {
-  const processor = new LangfuseSpanProcessor({
+  return setupTracing({
     publicKey: env.LANGFUSE_PUBLIC_KEY,
     secretKey: env.LANGFUSE_SECRET_KEY,
     baseUrl: env.LANGFUSE_BASE_URL,
     environment: "eval",
+    exportMode: "batched",
   });
-  const provider = new NodeTracerProvider({ spanProcessors: [processor] });
-  provider.register();
-  registerTelemetry(new OpenTelemetry());
-  return { shutdown: () => provider.shutdown() };
 }

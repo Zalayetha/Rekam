@@ -1,15 +1,16 @@
 import { app } from "./app.ts";
 import { envSchema, type Bindings } from "./env.ts";
-import { ensureTracing, flushTracing } from "./tracing.ts";
+import { ensureTracing } from "./tracing.ts";
 
 export default {
   async fetch(request, rawEnv, ctx) {
     const env = envSchema.parse(rawEnv);
-    ensureTracing(env);
+    const tracing = ensureTracing(env);
     try {
       return await app.fetch(request, rawEnv, ctx);
     } finally {
-      flushTracing(ctx);
+      // Flush after the response, without delaying it.
+      if (tracing) ctx.waitUntil(tracing.flush());
     }
   },
 } satisfies ExportedHandler<Bindings>;
