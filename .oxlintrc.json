@@ -9,7 +9,7 @@
   "env": { "browser": true, "node": true, "es2024": true },
   "rules": {
     "no-console": "off",
-    "import/no-unassigned-import": ["warn", { "allow": ["**/*.css"] }],
+    "import/no-unassigned-import": ["warn", { "allow": ["**/*.css", "dotenv/config"] }],
     "import/no-cycle": "error",
     "react/react-in-jsx-scope": "off",
     "typescript/no-explicit-any": "error",
