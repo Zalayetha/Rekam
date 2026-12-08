@@ -1,14 +1,70 @@
-import { anthropic } from "@ai-sdk/anthropic";
-import { openai } from "@ai-sdk/openai";
-import { createProviderRegistry } from "ai";
+import { createAnthropic } from "@ai-sdk/anthropic";
+import { createOpenAI } from "@ai-sdk/openai";
+import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
+import type { LanguageModel } from "ai";
+
+export const providerNames = ["anthropic", "openai", "compat"] as const;
+export type ProviderName = (typeof providerNames)[number];
+
+/** A model id such as `anthropic:claude-sonnet-5-5` or `compat:qwen/qwen3-32b`. */
+export type ModelId = `${ProviderName}:${string}`;
 
 /**
- * Model registry. Ids look like `anthropic:claude-sonnet-5-5`.
- * Providers read their keys from ANTHROPIC_API_KEY / OPENAI_API_KEY.
+ * Provider keys, passed in by the host. The pipeline never reads `process.env`.
+ * A provider is registered only when its keys are non-empty.
  */
-export const registry = createProviderRegistry({ anthropic, openai });
+export interface ProviderKeys {
+  anthropic?: { apiKey?: string };
+  openai?: { apiKey?: string };
+  /** Any OpenAI-compatible endpoint (OpenRouter, Together, Groq, local vLLM, ...). */
+  compat?: {
+    /** Label shown in traces, e.g. `openrouter`. */
+    name?: string;
+    baseURL?: string;
+    apiKey?: string;
+  };
+}
 
-export type ModelId = Parameters<typeof registry.languageModel>[0];
+export interface ModelRegistry {
+  languageModel(id: ModelId): Exclude<LanguageModel, string>;
+}
+
+type Factory = (modelId: string) => Exclude<LanguageModel, string>;
+
+export function createModelRegistry(keys: ProviderKeys): ModelRegistry {
+  const factories: Partial<Record<ProviderName, Factory>> = {};
+
+  if (keys.anthropic?.apiKey) {
+    const anthropic = createAnthropic({ apiKey: keys.anthropic.apiKey });
+    factories.anthropic = (id) => anthropic(id);
+  }
+  if (keys.openai?.apiKey) {
+    const openai = createOpenAI({ apiKey: keys.openai.apiKey });
+    factories.openai = (id) => openai(id);
+  }
+  if (keys.compat?.baseURL && keys.compat.apiKey) {
+    const compat = createOpenAICompatible({
+      name: keys.compat.name || "compat",
+      baseURL: keys.compat.baseURL,
+      apiKey: keys.compat.apiKey,
+    });
+    factories.compat = (id) => compat(id);
+  }
+
+  return {
+    languageModel(id) {
+      const separator = id.indexOf(":");
+      const provider = id.slice(0, separator) as ProviderName;
+      const factory = factories[provider];
+      if (!factory) {
+        throw new Error(
+          `Model "${id}" needs provider "${provider}", which is not configured. Set its keys.`,
+        );
+      }
+      return factory(id.slice(separator + 1));
+    },
+  };
+}
 
 export const pipelineStages = [
   "factExtraction",
@@ -38,7 +94,3 @@ export const finalModels: ModelConfig = {
   redFlagDetector: "anthropic:claude-sonnet-5-5",
   evidenceVerifier: "anthropic:claude-haiku-5-5",
 };
-
-export function modelFor(config: ModelConfig, stage: PipelineStage) {
-  return registry.languageModel(config[stage]);
-}
