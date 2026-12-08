@@ -39,12 +39,12 @@ ICD coding is limited to the **144 diagnoses** that BPJS primary-care (FKTP) doc
 ### Consult screen and replay
 
 1. As a doctor, I want to see the patient chat and the copilot panel side by side, so that I can follow the conversation and the AI output together.
-2. As a reviewer, I want to pick a seeded synthetic consult from a list, so that I can see Rekam on realistic cases without setting anything up.
-3. As a reviewer, I want to replay a seeded consult message by message, so that I can watch the copilot update as the chat goes on.
-4. As a reviewer, I want to type new messages as the patient, so that I can test Rekam on my own scenarios.
-5. As a reviewer, I want to pause, step and restart a replay, so that I can look at the copilot state at any point.
-6. As a reviewer, I want a "reset demo" button, so that I can go back to a clean state after trying things.
-7. As a reviewer, I want to use the app without logging in, signed in as a seeded "dr. Demo", so that I reach the product in seconds.
+2. As a visitor, I want to pick a seeded synthetic consult from a list, so that I can see Rekam on realistic cases without setting anything up.
+3. As a visitor, I want to replay a seeded consult message by message, so that I can watch the copilot update as the chat goes on.
+4. As a visitor, I want to type new messages as the patient, so that I can test Rekam on my own scenarios.
+5. As a visitor, I want to pause, step and restart a replay, so that I can look at the copilot state at any point.
+6. As a visitor, I want a "reset demo" button, so that I can go back to a clean state after trying things.
+7. As a visitor, I want to use the app without logging in, signed in as a seeded "dr. Demo", so that I reach the product in seconds.
 8. As a doctor, I want each chat message numbered, so that evidence links point to exact lines.
 
 ### Live fact extraction
@@ -96,7 +96,7 @@ ICD coding is limited to the **144 diagnoses** that BPJS primary-care (FKTP) doc
 ### FHIR export
 
 40. As a doctor or integrator, I want to export a signed note as a FHIR R4 bundle (Encounter, Condition, Composition, Patient reference), so that it could be sent to SATUSEHAT.
-41. As a reviewer, I want to view the FHIR bundle in a readable viewer and download it as JSON, so that I can check its structure.
+41. As a visitor, I want to view the FHIR bundle in a readable viewer and download it as JSON, so that I can check its structure.
 42. As an integrator, I want the bundle to follow SATUSEHAT conventions (ICD-10 code system, Indonesian terms), so that it shows real integration knowledge.
 
 ### Medication safety check (stretch)
@@ -115,7 +115,7 @@ ICD coding is limited to the **144 diagnoses** that BPJS primary-care (FKTP) doc
 ### MCP tools
 
 50. As an AI engineer, I want the medical tools (`search_icd10`, `lookup_drug`, `check_interactions`, `build_fhir_bundle`) served by a standalone MCP server, so that the pipeline and any MCP client can use them.
-51. As a reviewer, I want to connect Claude Desktop or another MCP client to the Rekam MCP server, so that I can see the tools are reusable outside the app.
+51. As a visitor, I want to connect Claude Desktop or another MCP client to the Rekam MCP server, so that I can see the tools are reusable outside the app.
 52. As an AI engineer, I want each MCP tool to have a typed input and output schema, so that agents call them reliably.
 
 ### Observability (Langfuse)
@@ -141,7 +141,7 @@ ICD coding is limited to the **144 diagnoses** that BPJS primary-care (FKTP) doc
 65. As an AI engineer, I want case cards stored as a Langfuse dataset and each eval as a Langfuse dataset run, so that I can compare runs side by side.
 66. As an AI engineer, I want `pnpm eval` to score ICD top-1 and top-3 accuracy, red-flag recall, unsupported-claim rate, SOAP completeness, latency and cost, so that one command measures quality.
 67. As an AI engineer, I want red-flag recall reported separately and treated as the primary safety metric, so that missed emergencies are never averaged away.
-68. As an AI engineer, I want each eval run to export a Markdown report to the repo, so that reviewers see results without a Langfuse account.
+68. As an AI engineer, I want each eval run to export a Markdown report to the repo, so that visitors see results without a Langfuse account.
 69. As an AI engineer, I want to run evals across at least two models, so that I can show the quality, cost and latency trade-off.
 
 ### Portfolio package
@@ -151,7 +151,7 @@ ICD coding is limited to the **144 diagnoses** that BPJS primary-care (FKTP) doc
 72. As a hiring manager, I want an eval report with honest numbers, including documentation time measured on 10 cases (manual writing vs. copilot plus review), so that the claims are credible.
 73. As a hiring manager, I want a 2–3 minute walkthrough video, so that I understand the product without running it.
 74. As a product lead at a telehealth company, I want a one-page pitch in Indonesian and English, so that I can see the business case.
-75. As a reviewer, I want the README to say whether a clinician reviewed sample notes, so that I know how far the output has been validated.
+75. As a visitor, I want the README to say whether a clinician reviewed sample notes, so that I know how far the output has been validated.
 
 ---
 
