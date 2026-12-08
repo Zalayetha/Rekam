@@ -5,6 +5,11 @@ export const envSchema = z.object({
   DATABASE_URL: z.string().min(1),
   ANTHROPIC_API_KEY: z.string().optional(),
   OPENAI_API_KEY: z.string().optional(),
+  /** Any OpenAI-compatible endpoint, used by `compat:<model>` ids. NAME labels it in traces. */
+  OPENAI_COMPATIBLE_NAME: z.string().optional(),
+  // Blank is allowed: .env.example ships `OPENAI_COMPATIBLE_BASE_URL=`.
+  OPENAI_COMPATIBLE_BASE_URL: z.url().or(z.literal("")).optional(),
+  OPENAI_COMPATIBLE_API_KEY: z.string().optional(),
   LANGFUSE_PUBLIC_KEY: z.string().optional(),
   LANGFUSE_SECRET_KEY: z.string().optional(),
   LANGFUSE_BASE_URL: z.url().default("https://cloud.langfuse.com"),
