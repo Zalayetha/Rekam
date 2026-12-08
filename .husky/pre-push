@@ -1,0 +1,1 @@
+pnpm typecheck && pnpm --filter @rekam/prompts check-versions

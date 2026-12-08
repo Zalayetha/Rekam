@@ -1,0 +1,14 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "rekam-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "vars": {
+    "LANGFUSE_BASE_URL": "https://cloud.langfuse.com",
+    "CORS_ORIGIN": "http://localhost:5173",
+  },
+  // Secrets (wrangler secret put / .dev.vars): ANTHROPIC_API_KEY, OPENAI_API_KEY,
+  // LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, DATABASE_URL, QDRANT_URL, QDRANT_API_KEY
+}
