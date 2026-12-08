@@ -11,10 +11,7 @@
     "eval": "tsx src/run.ts"
   },
   "dependencies": {
-    "@ai-sdk/otel": "^1.0.191",
     "@langfuse/client": "^6.2.0",
-    "@langfuse/otel": "^6.2.0",
-    "@opentelemetry/sdk-trace-node": "^2.12.0",
     "@rekam/pipeline": "workspace:*",
     "@rekam/prompts": "workspace:*",
     "ai": "^7.1.1",

@@ -9,9 +9,8 @@ export interface PipelineTraceInfo {
 
 /**
  * Wraps one pipeline run in a single Langfuse trace. AI SDK calls inside `fn`
- * become child spans once the host has registered `@ai-sdk/otel` and a tracer
- * provider with the Langfuse span processor (see apps/api and packages/evals).
- * Without a registered provider this is a no-op.
+ * become child spans once the host has called `setupTracing`. Without it this
+ * is a no-op.
  */
 export function withPipelineTrace<T>(
   info: PipelineTraceInfo,

@@ -212,24 +212,9 @@ importers:
 
   apps/api:
     dependencies:
-      '@ai-sdk/otel':
-        specifier: ^1.0.191
-        version: 1.0.191(zod@4.6.7)
       '@hono/zod-validator':
         specifier: ^0.9.1
         version: 0.9.1(hono@4.13.23)(zod@4.6.7)
-      '@langfuse/otel':
-        specifier: ^6.2.0
-        version: 6.2.0(@opentelemetry/api@1.9.1)(@opentelemetry/core@2.12.1(@opentelemetry/api@1.9.1))(@opentelemetry/exporter-trace-otlp-http@0.223.2(@opentelemetry/api@1.9.1))(@opentelemetry/otlp-exporter-base@0.223.2(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.12.1(@opentelemetry/api@1.9.1))
-      '@opentelemetry/api':
-        specifier: ~1.9.1
-        version: 1.9.1
-      '@opentelemetry/context-async-hooks':
-        specifier: ^2.12.1
-        version: 2.12.1(@opentelemetry/api@1.9.1)
-      '@opentelemetry/sdk-trace-base':
-        specifier: ^2.12.0
-        version: 2.12.1(@opentelemetry/api@1.9.1)
       '@rekam/db':
         specifier: workspace:*
         version: link:../../packages/db
@@ -323,18 +308,9 @@ importers:
 
   packages/evals:
     dependencies:
-      '@ai-sdk/otel':
-        specifier: ^1.0.191
-        version: 1.0.191(zod@4.6.7)
       '@langfuse/client':
         specifier: ^6.2.0
         version: 6.2.0(@opentelemetry/api@1.9.1)
-      '@langfuse/otel':
-        specifier: ^6.2.0
-        version: 6.2.0(@opentelemetry/api@1.9.1)(@opentelemetry/core@2.12.1(@opentelemetry/api@1.9.1))(@opentelemetry/exporter-trace-otlp-http@0.223.2(@opentelemetry/api@1.9.1))(@opentelemetry/otlp-exporter-base@0.223.2(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.12.1(@opentelemetry/api@1.9.1))
-      '@opentelemetry/sdk-trace-node':
-        specifier: ^2.12.0
-        version: 2.12.1(@opentelemetry/api@1.9.1)
       '@rekam/pipeline':
         specifier: workspace:*
         version: link:../pipeline
@@ -379,12 +355,24 @@ importers:
       '@ai-sdk/openai-compatible':
         specifier: ^3.0.100
         version: 3.0.100(zod@4.6.7)
+      '@ai-sdk/otel':
+        specifier: ^1.0.191
+        version: 1.0.191(zod@4.6.7)
+      '@langfuse/otel':
+        specifier: ^6.2.0
+        version: 6.2.0(@opentelemetry/api@1.9.1)(@opentelemetry/core@2.12.1(@opentelemetry/api@1.9.1))(@opentelemetry/exporter-trace-otlp-http@0.223.2(@opentelemetry/api@1.9.1))(@opentelemetry/otlp-exporter-base@0.223.2(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.12.1(@opentelemetry/api@1.9.1))
       '@langfuse/tracing':
         specifier: ^6.2.0
         version: 6.2.0(@opentelemetry/api@1.9.1)
       '@opentelemetry/api':
         specifier: ~1.9.1
         version: 1.9.1
+      '@opentelemetry/context-async-hooks':
+        specifier: ^2.12.1
+        version: 2.12.1(@opentelemetry/api@1.9.1)
+      '@opentelemetry/sdk-trace-base':
+        specifier: ^2.12.1
+        version: 2.12.1(@opentelemetry/api@1.9.1)
       '@rekam/mcp-medical':
         specifier: workspace:*
         version: link:../mcp-medical
@@ -1351,12 +1339,6 @@ packages:
 
   '@opentelemetry/sdk-trace-base@2.12.1':
     resolution: {integrity: sha512-CMrcqFxTikYmYQCuHToBO4kQvWIseRk2ztzWidTd7VutIxj1rljvJZCZnFPJEGNOS7FvaSmRL21Jeuu3/wrCAQ==}
-    engines: {node: ^18.19.0 || >=20.6.0}
-    peerDependencies:
-      '@opentelemetry/api': ~1.9.1
-
-  '@opentelemetry/sdk-trace-node@2.12.1':
-    resolution: {integrity: sha512-nRe0mimXZHknAEW2PKN9VbmML+93il5okotyDIUMhgYJ0QPM999fsh7djH6HDheyAbXO/C24t/B4fOQbNap8Vw==}
     engines: {node: ^18.19.0 || >=20.6.0}
     peerDependencies:
       '@opentelemetry/api': ~1.9.1
@@ -3805,13 +3787,6 @@ snapshots:
       '@opentelemetry/resources': 2.12.1(@opentelemetry/api@1.9.1)
       '@opentelemetry/sdk-trace': 2.12.1(@opentelemetry/api@1.9.1)
       '@opentelemetry/semantic-conventions': 1.45.0
-
-  '@opentelemetry/sdk-trace-node@2.12.1(@opentelemetry/api@1.9.1)':
-    dependencies:
-      '@opentelemetry/api': 1.9.1
-      '@opentelemetry/context-async-hooks': 2.12.1(@opentelemetry/api@1.9.1)
-      '@opentelemetry/core': 2.12.1(@opentelemetry/api@1.9.1)
-      '@opentelemetry/sdk-trace-base': 2.12.1(@opentelemetry/api@1.9.1)
 
   '@opentelemetry/sdk-trace@2.12.1(@opentelemetry/api@1.9.1)':
     dependencies:
