@@ -8,8 +8,6 @@ export const envSchema = z.object({
   LANGFUSE_PUBLIC_KEY: z.string().optional(),
   LANGFUSE_SECRET_KEY: z.string().optional(),
   LANGFUSE_BASE_URL: z.url().default("https://cloud.langfuse.com"),
-  /** Langfuse environment label. Set to `production` in the deployed Worker. */
-  LANGFUSE_ENVIRONMENT: z.enum(["development", "production"]).default("development"),
   QDRANT_URL: z.string().optional(),
   QDRANT_API_KEY: z.string().optional(),
   CORS_ORIGIN: z.string().default("http://localhost:5173"),

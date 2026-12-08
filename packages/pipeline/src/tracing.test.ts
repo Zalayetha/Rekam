@@ -1,7 +1,7 @@
 import { InMemorySpanExporter, SimpleSpanProcessor } from "@opentelemetry/sdk-trace-base";
 import { generateText } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stageTelemetry, withPipelineTrace, type PipelineTraceInfo } from "./telemetry.ts";
 import { setupTracing, type Tracing } from "./tracing.ts";
 
@@ -25,17 +25,17 @@ const traceInfo: PipelineTraceInfo = {
   promptVersions: ["fact-extractor@v1"],
 };
 
+// Tracing registers process-wide and can't be set up twice, so the file shares one setup.
+const exporter = new InMemorySpanExporter();
+let tracing: Tracing;
+beforeAll(() => {
+  tracing = setupTracing({ spanProcessor: new SimpleSpanProcessor(exporter) });
+});
+afterEach(() => exporter.reset());
+afterAll(() => tracing.shutdown());
+
 describe("setupTracing", () => {
-  let tracing: Tracing | undefined;
-  afterEach(async () => {
-    await tracing?.shutdown();
-    tracing = undefined;
-  });
-
   it("puts a model call made inside a pipeline run into that run's trace", async () => {
-    const exporter = new InMemorySpanExporter();
-    tracing = setupTracing({ spanProcessor: new SimpleSpanProcessor(exporter) });
-
     const traceId = await withPipelineTrace(traceInfo, async (id) => {
       await generateText({
         model: mockModel(),
@@ -47,20 +47,41 @@ describe("setupTracing", () => {
     await tracing.flush();
 
     const spans = exporter.getFinishedSpans();
-    expect(spans.length).toBeGreaterThan(1);
     expect(new Set(spans.map((s) => s.spanContext().traceId))).toEqual(new Set([traceId]));
 
-    const allAttributes = spans.flatMap((s) => Object.values(s.attributes));
-    expect(allAttributes).toContain("rekam.factExtraction");
-
     const root = spans.find((s) => s.name === "pipeline.live");
-    expect(JSON.stringify(root?.attributes)).toContain("consult-1");
-    expect(JSON.stringify(root?.attributes)).toContain("fact-extractor@v1");
+    expect(root?.attributes).toMatchObject({
+      "session.id": "consult-1",
+      "langfuse.trace.tags": ["mode:live", "fact-extractor@v1"],
+      "langfuse.trace.metadata.consultId": '"consult-1"',
+      "langfuse.trace.metadata.mode": '"live"',
+    });
+
+    const stage = spans.find((s) => s.attributes["gen_ai.agent.name"] === "rekam.factExtraction");
+    expect(stage).toBeDefined();
+    // The stage span sits under the pipeline run's root span.
+    const byId = new Map(spans.map((s) => [s.spanContext().spanId, s]));
+    let ancestor = stage;
+    while (ancestor && ancestor !== root) {
+      ancestor = byId.get(ancestor.parentSpanContext?.spanId ?? "");
+    }
+    expect(ancestor).toBe(root);
   });
 
-  it("returns the same handle when called twice", () => {
-    const processor = new SimpleSpanProcessor(new InMemorySpanExporter());
-    tracing = setupTracing({ spanProcessor: processor });
-    expect(setupTracing({ spanProcessor: processor })).toBe(tracing);
+  it("returns the same handle when called twice, and exports each span once", async () => {
+    expect(setupTracing({ spanProcessor: new SimpleSpanProcessor(exporter) })).toBe(tracing);
+
+    await withPipelineTrace(traceInfo, () =>
+      generateText({
+        model: mockModel(),
+        prompt: "hi",
+        telemetry: stageTelemetry("factExtraction"),
+      }),
+    );
+    await tracing.flush();
+
+    const names = exporter.getFinishedSpans().map((s) => s.name);
+    expect(names.filter((n) => n === "pipeline.live")).toHaveLength(1);
+    expect(names.filter((n) => n.startsWith("invoke_agent"))).toHaveLength(1);
   });
 });

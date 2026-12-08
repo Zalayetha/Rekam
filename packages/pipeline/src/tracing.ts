@@ -5,12 +5,14 @@ import { AsyncLocalStorageContextManager } from "@opentelemetry/context-async-ho
 import { BasicTracerProvider, type SpanProcessor } from "@opentelemetry/sdk-trace-base";
 import { registerTelemetry } from "ai";
 
+/** Langfuse environment label, so each source of traffic can be filtered apart. */
+export type LangfuseEnvironment = "development" | "eval" | "smoke" | "production";
+
 export interface LangfuseTracingOptions {
   publicKey: string;
   secretKey: string;
   baseUrl?: string;
-  /** Langfuse environment label: development, eval, smoke or production. */
-  environment: string;
+  environment: LangfuseEnvironment;
   /** "immediate" exports each span as it ends (Workers); "batched" groups them (Node). */
   exportMode?: "immediate" | "batched";
 }
@@ -21,12 +23,11 @@ export type TracingOptions = LangfuseTracingOptions | { spanProcessor: SpanProce
 export interface Tracing {
   /** Export pending spans. On Workers, pass this to `waitUntil`. */
   flush(): Promise<void>;
-  /** Flush, then unregister, so `setupTracing` can be called again. */
+  /** Flush and stop exporting. For process exit: tracing can't be set up again afterwards. */
   shutdown(): Promise<void>;
 }
 
 let current: Tracing | undefined;
-let telemetryRegistered = false;
 
 /**
  * Sends AI SDK telemetry and pipeline traces to Langfuse. Works on Node and
@@ -47,23 +48,22 @@ export function setupTracing(options: TracingOptions): Tracing {
           exportMode: options.exportMode,
         });
   const provider = new BasicTracerProvider({ spanProcessors: [processor] });
-  context.setGlobalContextManager(new AsyncLocalStorageContextManager().enable());
-  trace.setGlobalTracerProvider(provider);
-  // registerTelemetry appends to a global list, so add the integration only once.
-  if (!telemetryRegistered) {
-    registerTelemetry(new OpenTelemetry());
-    telemetryRegistered = true;
+  // Both return false when something else already registered one. Spans would then
+  // go to that other setup or lose their parent, so fail loudly instead.
+  if (!context.setGlobalContextManager(new AsyncLocalStorageContextManager().enable())) {
+    throw new Error("setupTracing: an OpenTelemetry context manager is already registered.");
   }
+  if (!trace.setGlobalTracerProvider(provider)) {
+    throw new Error("setupTracing: an OpenTelemetry tracer provider is already registered.");
+  }
+  // registerTelemetry appends to a global list, so add the integration only once.
+  registerTelemetry(new OpenTelemetry());
 
-  const handle: Tracing = {
+  current = {
     flush: () => provider.forceFlush(),
-    async shutdown() {
-      await provider.shutdown();
-      trace.disable();
-      context.disable();
-      current = undefined;
-    },
+    // Global registrations stay in place: the AI SDK and Langfuse keep the tracers
+    // they were given, so a second setup in the same process would not reach them.
+    shutdown: () => provider.shutdown(),
   };
-  current = handle;
-  return handle;
+  return current;
 }

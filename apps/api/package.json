@@ -15,7 +15,6 @@
   },
   "dependencies": {
     "@hono/zod-validator": "^0.9.1",
-    "@opentelemetry/api": "~1.9.0",
     "@rekam/db": "workspace:*",
     "@rekam/pipeline": "workspace:*",
     "ai": "^7.1.1",

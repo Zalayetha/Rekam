@@ -215,9 +215,6 @@ importers:
       '@hono/zod-validator':
         specifier: ^0.9.1
         version: 0.9.1(hono@4.13.23)(zod@4.6.7)
-      '@opentelemetry/api':
-        specifier: ~1.9.1
-        version: 1.9.1
       '@rekam/db':
         specifier: workspace:*
         version: link:../../packages/db
