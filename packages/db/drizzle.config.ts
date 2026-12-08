@@ -1,10 +1,7 @@
-import { existsSync } from "node:fs";
+// Loads the file named by DOTENV_CONFIG_PATH: the package scripts point it at the
+// repo-root .env.local, which `neon env pull` writes.
+import "dotenv/config";
 import { defineConfig } from "drizzle-kit";
-
-// `neon deploy` / `neon env pull` write .env.local; .env wins if both define a key.
-for (const file of ["../../.env.local", "../../.env"]) {
-  if (existsSync(file)) process.loadEnvFile(file);
-}
 
 // Migrations use the direct (non-pooled) connection; the app uses the pooled DATABASE_URL.
 const url = process.env.DATABASE_URL_UNPOOLED ?? process.env.DATABASE_URL;
