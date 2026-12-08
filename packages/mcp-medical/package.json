@@ -1,0 +1,25 @@
+{
+  "name": "@rekam/mcp-medical",
+  "version": "0.0.0",
+  "private": true,
+  "bin": {
+    "rekam-mcp-medical": "./src/stdio.ts"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "start": "tsx src/stdio.ts",
+    "inspect": "npx @modelcontextprotocol/inspector tsx src/stdio.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@qdrant/js-client-rest": "^1.20.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15"
+  }
+}

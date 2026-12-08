@@ -1,0 +1,56 @@
+packages:
+  - apps/*
+  - packages/*
+minimumReleaseAgeExclude:
+  - "@cloudflare/workers-types@5.20261207.1"
+  - "@cloudflare/workers-utils@0.62.0"
+  - "@oxfmt/binding-android-arm-eabi@0.82.0"
+  - "@oxfmt/binding-android-arm64@0.82.0"
+  - "@oxfmt/binding-darwin-arm64@0.82.0"
+  - "@oxfmt/binding-darwin-x64@0.82.0"
+  - "@oxfmt/binding-freebsd-x64@0.82.0"
+  - "@oxfmt/binding-linux-arm-gnueabihf@0.82.0"
+  - "@oxfmt/binding-linux-arm-musleabihf@0.82.0"
+  - "@oxfmt/binding-linux-arm64-gnu@0.82.0"
+  - "@oxfmt/binding-linux-arm64-musl@0.82.0"
+  - "@oxfmt/binding-linux-ppc64-gnu@0.82.0"
+  - "@oxfmt/binding-linux-riscv64-gnu@0.82.0"
+  - "@oxfmt/binding-linux-riscv64-musl@0.82.0"
+  - "@oxfmt/binding-linux-s390x-gnu@0.82.0"
+  - "@oxfmt/binding-linux-x64-gnu@0.82.0"
+  - "@oxfmt/binding-linux-x64-musl@0.82.0"
+  - "@oxfmt/binding-openharmony-arm64@0.82.0"
+  - "@oxfmt/binding-win32-arm64-msvc@0.82.0"
+  - "@oxfmt/binding-win32-ia32-msvc@0.82.0"
+  - "@oxfmt/binding-win32-x64-msvc@0.82.0"
+  - "@oxlint/binding-android-arm-eabi@1.97.0"
+  - "@oxlint/binding-android-arm64@1.97.0"
+  - "@oxlint/binding-darwin-arm64@1.97.0"
+  - "@oxlint/binding-darwin-x64@1.97.0"
+  - "@oxlint/binding-freebsd-x64@1.97.0"
+  - "@oxlint/binding-linux-arm-gnueabihf@1.97.0"
+  - "@oxlint/binding-linux-arm-musleabihf@1.97.0"
+  - "@oxlint/binding-linux-arm64-gnu@1.97.0"
+  - "@oxlint/binding-linux-arm64-musl@1.97.0"
+  - "@oxlint/binding-linux-ppc64-gnu@1.97.0"
+  - "@oxlint/binding-linux-riscv64-gnu@1.97.0"
+  - "@oxlint/binding-linux-riscv64-musl@1.97.0"
+  - "@oxlint/binding-linux-s390x-gnu@1.97.0"
+  - "@oxlint/binding-linux-x64-gnu@1.97.0"
+  - "@oxlint/binding-linux-x64-musl@1.97.0"
+  - "@oxlint/binding-openharmony-arm64@1.97.0"
+  - "@oxlint/binding-win32-arm64-msvc@1.97.0"
+  - "@oxlint/binding-win32-ia32-msvc@1.97.0"
+  - "@oxlint/binding-win32-x64-msvc@1.97.0"
+  - miniflare@5.20261203.0-beta
+  - oxfmt@0.82.0
+  - oxlint@1.97.0
+  - wrangler@4.171.1
+
+allowBuilds:
+  esbuild: true
+  workerd: true
+
+# One copy of the OTel API, so the AI SDK, Langfuse and the tracer provider share a global.
+overrides:
+  "@opentelemetry/api": "~1.9.1"

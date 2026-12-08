@@ -1,0 +1,17 @@
+import { existsSync } from "node:fs";
+import { z } from "zod";
+
+for (const name of [".env.local", ".env"]) {
+  const file = new URL(`../../../${name}`, import.meta.url);
+  if (existsSync(file)) process.loadEnvFile(file);
+}
+
+export const env = z
+  .object({
+    ANTHROPIC_API_KEY: z.string().min(1),
+    OPENAI_API_KEY: z.string().optional(),
+    LANGFUSE_PUBLIC_KEY: z.string().startsWith("pk-lf-"),
+    LANGFUSE_SECRET_KEY: z.string().startsWith("sk-lf-"),
+    LANGFUSE_BASE_URL: z.url().default("https://cloud.langfuse.com"),
+  })
+  .parse(process.env);

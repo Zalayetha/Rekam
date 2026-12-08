@@ -244,22 +244,22 @@ ICD coding is limited to the **144 diagnoses** that BPJS primary-care (FKTP) doc
 
 ### Build order (AI first)
 
-| Day | Work |
-|---|---|
-| 1 | Monorepo, db schema, Neon/Qdrant/Langfuse setup, Workers tracing spike, 144-diagnosis → ICD-10 list |
-| 2 | ICD index enrichment and hybrid search, MCP `search_icd10` and `build_fhir_bundle` |
-| 3 | 50 case cards, transcript generation, red-flag rule list |
-| 4 | Fact extraction with evidence, eval harness on Langfuse datasets |
-| 5 | ICD coder and red-flag checker, first eval run |
-| 6 | SOAP writer and evidence verifier, full eval, prompt iteration |
-| 7 | Hono API: replay, live, streamed generate, persistence |
-| 8 | React screen: chat plus live facts and alerts |
-| 9 | Streamed SOAP and ICD panel, evidence highlighting |
-| 10 | Review, edit and sign-off; edit storage and Langfuse scores; FHIR viewer |
-| 11 | Deploy; two-model eval comparison; medication check (stretch) |
-| 12 | Hard cases, error states, final evals |
-| 13 | README, diagram, eval report, UU PDP section, one-pager (ID/EN) |
-| 14 | Video, polish, spare time |
+| Day | Work                                                                                                |
+| --- | --------------------------------------------------------------------------------------------------- |
+| 1   | Monorepo, db schema, Neon/Qdrant/Langfuse setup, Workers tracing spike, 144-diagnosis → ICD-10 list |
+| 2   | ICD index enrichment and hybrid search, MCP `search_icd10` and `build_fhir_bundle`                  |
+| 3   | 50 case cards, transcript generation, red-flag rule list                                            |
+| 4   | Fact extraction with evidence, eval harness on Langfuse datasets                                    |
+| 5   | ICD coder and red-flag checker, first eval run                                                      |
+| 6   | SOAP writer and evidence verifier, full eval, prompt iteration                                      |
+| 7   | Hono API: replay, live, streamed generate, persistence                                              |
+| 8   | React screen: chat plus live facts and alerts                                                       |
+| 9   | Streamed SOAP and ICD panel, evidence highlighting                                                  |
+| 10  | Review, edit and sign-off; edit storage and Langfuse scores; FHIR viewer                            |
+| 11  | Deploy; two-model eval comparison; medication check (stretch)                                       |
+| 12  | Hard cases, error states, final evals                                                               |
+| 13  | README, diagram, eval report, UU PDP section, one-pager (ID/EN)                                     |
+| 14  | Video, polish, spare time                                                                           |
 
 **Cut order if behind:** medication check → English output → FHIR viewer (keep JSON download) → live per-message extraction → second model.
 **Never cut:** evals, evidence links, red flags, sign-off.
@@ -317,7 +317,7 @@ The UI is checked by hand plus one happy-path end-to-end smoke check before depl
 
 ## Further Notes
 
-- **Privacy and compliance (README section):** all data is synthetic. Sending traces to hosted Langfuse is acceptable *only because of that*. In production: self-host Langfuse on infrastructure in Indonesia, mask or redact personal details in recorded inputs and outputs, keep data in-region, and follow UU PDP (Law 27/2022) and Ministry of Health rules on electronic medical records.
+- **Privacy and compliance (README section):** all data is synthetic. Sending traces to hosted Langfuse is acceptable _only because of that_. In production: self-host Langfuse on infrastructure in Indonesia, mask or redact personal details in recorded inputs and outputs, keep data in-region, and follow UU PDP (Law 27/2022) and Ministry of Health rules on electronic medical records.
 - **Headline metric must be measured, not borrowed:** documentation time on 10 test cases (manual note plus coding vs. copilot draft plus review), reported next to the eval numbers.
 - **Clinician review:** try to get one doctor to review 5 generated notes around days 11–12 and quote them. If that isn't possible, state plainly that no clinician has validated the output.
 - **Positioning:** the same tools and FHIR output carry over to Saudi Arabia (NPHIES also uses FHIR). The English output option supports this story without new work.

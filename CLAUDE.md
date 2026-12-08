@@ -1,6 +1,21 @@
 # Rekam
 
+## Layout
+
+pnpm monorepo. `apps/web` (Vite + React + shadcn/ui), `apps/api` (Hono on Cloudflare Workers), `packages/pipeline` (AI pipeline: no HTTP or DB code), `packages/mcp-medical` (MCP server), `packages/evals`, `packages/db` (Drizzle + Neon), `packages/prompts` (versioned prompts). Spec: `docs/PRD.md`.
+
+## Commands
+
+- `pnpm check`: format check, lint, typecheck and unit tests. Run it before you finish a change.
+- `pnpm format` (oxfmt) and `pnpm lint:fix` (oxlint).
+- `pnpm test` (vitest, `*.test.ts` next to the source) and `pnpm test:e2e` (Playwright, `e2e/`).
+- `pnpm --filter @rekam/prompts check-versions`: fails if a prompt's text changed but its version did not. After you bump a version on purpose, run it with `-- --update`.
+
 ## Conventions
+
+- **Imports**: relative imports use the `.ts` extension. Workspace packages export their TypeScript source directly, with no build step.
+- **Telemetry**: AI SDK v7 records telemetry once an integration is registered (`registerTelemetry(new OpenTelemetry())` from `@ai-sdk/otel`). Pass `telemetry: stageTelemetry(stage)`, not `experimental_telemetry`. Wrap each pipeline run in `withPipelineTrace`.
+- **OpenTelemetry**: `@opentelemetry/api` is pinned to a single version in `pnpm-workspace.yaml`. Don't add a second copy.
 
 - **Validation**: validate data with `zod` schemas.
 - **Model calls**: make every LLM call through the Vercel AI SDK (`ai` package), with the model chosen per pipeline stage.
