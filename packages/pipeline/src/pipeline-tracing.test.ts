@@ -101,6 +101,7 @@ describe("pipeline tracing", () => {
         transcript: [{ index: 0, role: "patient", text: "Dok tenggorokan sakit 2 hari." }],
         ai,
         mcpClient,
+        models: { factExtraction: "mock:model" },
       });
 
       await tracing.flush();
@@ -109,6 +110,12 @@ describe("pipeline tracing", () => {
       const root = spans.find((s) => s.name === "pipeline.final");
       expect(root).toBeDefined();
       expect(result.metadata.traceId).toBe(root?.spanContext().traceId);
+      expect(root?.attributes).toMatchObject({
+        "session.id": "consult-trace-1",
+        "langfuse.trace.metadata.consultId": '"consult-trace-1"',
+        "langfuse.trace.metadata.mode": '"final"',
+        "langfuse.trace.metadata.factExtraction": '"mock:model"',
+      });
 
       const stageNames = new Set(
         spans

@@ -79,13 +79,15 @@ function collectEvidence(facts: readonly ClinicalFact[]): EvidenceRef[] {
 
 function isPediatric(output: FactExtractionOutput): boolean {
   const { ageYears, ageMonths } = output.patient;
-  if (ageMonths !== null && ageMonths < 60) return true;
+  if (ageYears !== null && ageYears >= 18) return false;
   if (ageYears !== null && ageYears < 18) return true;
+  if (ageMonths !== null && ageMonths < 216) return true;
   return false;
 }
 
 function isInfantUnder3Months(output: FactExtractionOutput): boolean {
   const { ageYears, ageMonths } = output.patient;
+  if (ageYears !== null && ageYears >= 0.25) return false;
   if (ageMonths !== null && ageMonths < 3) return true;
   if (ageYears !== null && ageYears < 0.25) return true;
   return false;
@@ -184,8 +186,7 @@ export const RED_FLAG_RULES: readonly RedFlagRuleDefinition[] = [
       if (!isInfantUnder3Months(out)) return null;
       const feverFacts = matchingFacts(present, /\bdemam\b|\bpanas\b|\bfever\b|\bfebris\b/);
       if ((out.vitals.tempC !== null && out.vitals.tempC >= 38) || feverFacts.length > 0) {
-        const refs = collectEvidence(feverFacts.length > 0 ? feverFacts : present);
-        return refs.length > 0 ? refs : null;
+        return collectEvidence(feverFacts.length > 0 ? feverFacts : present);
       }
       return null;
     },
@@ -220,11 +221,10 @@ export const RED_FLAG_RULES: readonly RedFlagRuleDefinition[] = [
         (out.vitals.bpDiastolic !== null && out.vitals.bpDiastolic >= 90);
       const neuroHits = matchingFacts(
         present,
-        /pandangan kabur|nyeri kepala hebat|nyeri ulu hati|preeklamsia|hipertensi dalam kehamilan/,
+        /pandangan kabur|nyeri kepala hebat|nyeri ulu hati|epigastrium|epigastric|preeklamsia|hipertensi dalam kehamilan/,
       );
       if (highBp || neuroHits.length >= 2) {
-        const refs = collectEvidence(neuroHits.length > 0 ? neuroHits : present);
-        return refs.length > 0 ? refs : null;
+        return collectEvidence(neuroHits.length > 0 ? neuroHits : present);
       }
       return null;
     },
@@ -272,7 +272,7 @@ export const RED_FLAG_RULES: readonly RedFlagRuleDefinition[] = [
       const fever = matchingFacts(present, /\bdemam\b|\bpanas\b|\bfever\b|\bdengue\b/);
       const warning = matchingFacts(
         present,
-        /perdarahan gusi|gusi berdarah|mimisan|perdarahan mukosa|nyeri ulu hati|nyeri perut|muntah berulang|akral dingin/,
+        /perdarahan gusi|gusi berdarah|mimisan|perdarahan mukosa|nyeri ulu hati|epigastrium|epigastric|nyeri perut|muntah berulang|akral dingin/,
       );
       if (fever.length > 0 && warning.length > 0) {
         return collectEvidence([...fever, ...warning]);
@@ -331,8 +331,7 @@ export const RED_FLAG_RULES: readonly RedFlagRuleDefinition[] = [
         /sesak napas berat|bicara terputus|saturasi oksigen rendah|spo2.*(?:8\d|9[0-3])|sianosis/,
       );
       if (lowSpo2 || distress.length > 0) {
-        const refs = collectEvidence(distress.length > 0 ? distress : present);
-        return refs.length > 0 ? refs : null;
+        return collectEvidence(distress.length > 0 ? distress : present);
       }
       return null;
     },
@@ -430,8 +429,7 @@ export const RED_FLAG_RULES: readonly RedFlagRuleDefinition[] = [
         (out.vitals.bpSystolic !== null && out.vitals.bpSystolic >= 180) ||
         (out.vitals.bpDiastolic !== null && out.vitals.bpDiastolic >= 120);
       if (!crisisBp) return null;
-      const refs = collectEvidence(present);
-      return refs.length > 0 ? refs : null;
+      return collectEvidence(present);
     },
   },
 ];
@@ -443,7 +441,7 @@ export function evaluateRedFlagRules(facts: FactExtractionOutput): PipelineRedFl
 
   for (const rule of RED_FLAG_RULES) {
     const evidence = rule.match(facts, presentFacts);
-    if (!evidence || evidence.length === 0) continue;
+    if (evidence === null) continue;
     triggered.push({
       source: "rule",
       ruleId: rule.id,

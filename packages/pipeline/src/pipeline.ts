@@ -20,6 +20,7 @@ import {
 import type { DeepPartial } from "ai";
 import { z } from "zod";
 import type { AiClient } from "./ai-client.ts";
+import type { PipelineStage } from "./models.ts";
 import { evaluateRedFlagRules, mergeRedFlags, type PipelineRedFlag } from "./red-flag-rules.ts";
 import { withPipelineTrace } from "./telemetry.ts";
 import type { Transcript } from "./transcript.ts";
@@ -31,7 +32,7 @@ export interface McpToolCaller {
 export interface PipelineMetadata {
   traceId: string;
   promptVersions: string[];
-  stageLatenciesMs: Record<string, number>;
+  stageLatenciesMs: Partial<Record<PipelineStage, number>>;
   totalLatencyMs: number;
 }
 
@@ -130,11 +131,38 @@ async function retrieveIcdCandidates(
   return searchIcd10OutputSchema.parse(JSON.parse(textPart.text)).candidates;
 }
 
-function areEvidenceRefsInBounds(refs: readonly EvidenceRef[], transcriptLength: number): boolean {
-  return (
-    refs.length > 0 &&
-    refs.every((ref) => ref.from >= 0 && ref.to >= ref.from && ref.to < transcriptLength)
-  );
+function areEvidenceRefsInBounds(
+  refs: readonly EvidenceRef[],
+  validIndices: ReadonlySet<number>,
+): boolean {
+  if (refs.length === 0) return false;
+  return refs.every((ref) => {
+    if (ref.from < 0 || ref.to < ref.from) return false;
+    for (let idx = ref.from; idx <= ref.to; idx += 1) {
+      if (!validIndices.has(idx)) return false;
+    }
+    return true;
+  });
+}
+
+async function runFactExtractionStage(
+  input: LivePipelineInput,
+  language: OutputLanguage,
+  stageLatenciesMs: Partial<Record<PipelineStage, number>>,
+): Promise<FactExtractionOutput> {
+  const start = Date.now();
+  const facts = await input.ai.generate({
+    stage: "factExtraction",
+    system: factExtractorPrompt.system,
+    prompt: buildFactExtractorPrompt({
+      transcript: input.transcript,
+      language,
+      patientContext: input.patientContext,
+    }),
+    schema: factExtractorPrompt.schema,
+  });
+  stageLatenciesMs.factExtraction = Date.now() - start;
+  return facts;
 }
 
 interface TrackedClaim {
@@ -153,7 +181,7 @@ export async function runLivePipeline(input: LivePipelineInput): Promise<LivePip
   const language = input.language ?? "id";
   const promptVersions = [factExtractorPrompt.id, redFlagDetectorPrompt.id];
   const startedAt = Date.now();
-  const stageLatenciesMs: Record<string, number> = {};
+  const stageLatenciesMs: Partial<Record<PipelineStage, number>> = {};
 
   return withPipelineTrace(
     {
@@ -163,19 +191,7 @@ export async function runLivePipeline(input: LivePipelineInput): Promise<LivePip
       promptVersions,
     },
     async (traceId) => {
-      const factStart = Date.now();
-      const facts = await input.ai.generate({
-        stage: "factExtraction",
-        system: factExtractorPrompt.system,
-        prompt: buildFactExtractorPrompt({
-          transcript: input.transcript,
-          language,
-          patientContext: input.patientContext,
-        }),
-        schema: factExtractorPrompt.schema,
-      });
-      stageLatenciesMs.factExtraction = Date.now() - factStart;
-
+      const facts = await runFactExtractionStage(input, language, stageLatenciesMs);
       const ruleFlags = evaluateRedFlagRules(facts);
 
       const rfStart = Date.now();
@@ -222,7 +238,7 @@ export async function runFinalPipeline(input: FinalPipelineInput): Promise<Final
     evidenceVerifierPrompt.id,
   ];
   const startedAt = Date.now();
-  const stageLatenciesMs: Record<string, number> = {};
+  const stageLatenciesMs: Partial<Record<PipelineStage, number>> = {};
 
   return withPipelineTrace(
     {
@@ -233,18 +249,7 @@ export async function runFinalPipeline(input: FinalPipelineInput): Promise<Final
     },
     async (traceId) => {
       // Stage 1: Fact extraction
-      const factStart = Date.now();
-      const facts = await input.ai.generate({
-        stage: "factExtraction",
-        system: factExtractorPrompt.system,
-        prompt: buildFactExtractorPrompt({
-          transcript: input.transcript,
-          language,
-          patientContext: input.patientContext,
-        }),
-        schema: factExtractorPrompt.schema,
-      });
-      stageLatenciesMs.factExtraction = Date.now() - factStart;
+      const facts = await runFactExtractionStage(input, language, stageLatenciesMs);
 
       // Stage 2 (parallel): SOAP writer, ICD coder (via MCP search_icd10), Red-flag checker
       const soapPromise = (async () => {
@@ -325,7 +330,6 @@ export async function runFinalPipeline(input: FinalPipelineInput): Promise<Final
 
       const redFlagPromise = (async () => {
         const start = Date.now();
-        const ruleFlags = evaluateRedFlagRules(facts);
         const aiOutput = await input.ai.generate({
           stage: "redFlagDetector",
           system: redFlagDetectorPrompt.system,
@@ -333,14 +337,10 @@ export async function runFinalPipeline(input: FinalPipelineInput): Promise<Final
           schema: redFlagDetectorPrompt.schema,
         });
         stageLatenciesMs.redFlagDetector = Date.now() - start;
-        return { ruleFlags, aiFlags: aiOutput.redFlags };
+        return aiOutput.redFlags;
       })();
 
-      const [soap, icd, { ruleFlags, aiFlags }] = await Promise.all([
-        soapPromise,
-        icdPromise,
-        redFlagPromise,
-      ]);
+      const [soap, icd, aiFlags] = await Promise.all([soapPromise, icdPromise, redFlagPromise]);
 
       // Stage 3: Deterministic evidence bounds check + AI Evidence Verifier
       const allClaims: TrackedClaim[] = [
@@ -392,12 +392,13 @@ export async function runFinalPipeline(input: FinalPipelineInput): Promise<Final
       const removedIds = new Set<string>();
       const inBoundsClaims: TrackedClaim[] = [];
 
+      const validIndices = new Set(input.transcript.map((m) => m.index));
       for (const claim of allClaims) {
-        if (!areEvidenceRefsInBounds(claim.evidence, input.transcript.length)) {
+        if (!areEvidenceRefsInBounds(claim.evidence, validIndices)) {
           removedIds.add(claim.id);
           removedClaims.push({
             ...claim,
-            reason: `Evidence reference out of transcript bounds (0..${input.transcript.length - 1}).`,
+            reason: "Evidence reference points outside transcript message indices.",
           });
         } else {
           inBoundsClaims.push(claim);
@@ -447,13 +448,14 @@ export async function runFinalPipeline(input: FinalPipelineInput): Promise<Final
         suggestions: icd.suggestions.filter((_s, i) => !removedIds.has(`icd:${i}`)),
       };
       const cleanedAiFlags = aiFlags.filter((_rf, i) => !removedIds.has(`redFlag:${i}`));
+      const verifiedRuleFlags = evaluateRedFlagRules(cleanedFacts);
 
       return {
         mode: "final",
         facts: cleanedFacts,
         soap: cleanedSoap,
         icd: cleanedIcd,
-        redFlags: mergeRedFlags(ruleFlags, cleanedAiFlags),
+        redFlags: mergeRedFlags(verifiedRuleFlags, cleanedAiFlags),
         verification: {
           totalClaimCount: allClaims.length,
           unsupportedClaimCount: removedClaims.length,

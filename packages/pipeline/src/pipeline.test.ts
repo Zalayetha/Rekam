@@ -229,7 +229,7 @@ describe("runFinalPipeline", () => {
           {
             // Invented code NOT in search_icd10 candidate set — must be dropped!
             code: "Z99",
-            description: "Hallucinated code",
+            description: "Unsupported code outside candidate set",
             rank: 2,
             role: "secondary",
             reason: "Invented",
@@ -288,7 +288,7 @@ describe("runFinalPipeline", () => {
       expect(result.mode).toBe("final");
       expect(partials.length).toBeGreaterThan(0);
 
-      // Candidate-set enforcement dropped hallucinated Z99, kept A91
+      // Candidate-set enforcement dropped unsupported Z99, kept A91
       expect(result.icd.suggestions.map((s) => s.code)).toEqual(["A91"]);
       expect(result.icd.droppedInvalidCodes).toEqual(["Z99"]);
       expect(result.icd.candidates.some((c) => c.code === "A91")).toBe(true);
