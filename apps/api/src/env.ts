@@ -16,6 +16,8 @@ export const envSchema = z.object({
   QDRANT_URL: z.string().optional(),
   QDRANT_API_KEY: z.string().optional(),
   CORS_ORIGIN: z.string().default("http://localhost:5173"),
+  /** Enables dev-only debug routes (e.g. POST /api/debug/trace). Set only in .env.local. */
+  ENABLE_DEBUG_ROUTES: z.enum(["true", "false"]).or(z.literal("")).optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;
