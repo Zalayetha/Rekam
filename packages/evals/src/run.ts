@@ -1,9 +1,9 @@
 /**
- * `pnpm eval [--golden | --tuning | --benchmark] [--case <id>] [--model <provider:model>] [--limit <n>] [--no-report]`
+ * `pnpm eval [--golden | --tuning | --benchmark | --all] [--case <id>] [--model <provider:model>] [--limit <n>] [--no-report]`
  *
- * Runs `runFinalPipeline` across the chosen eval split, grades every case
- * deterministically, attaches scores to each Langfuse trace, and writes a
- * Markdown report under `packages/evals/reports/`.
+ * Runs `runFinalPipeline` across the chosen eval split (or all 52 cases with
+ * `--all`), grades every case deterministically, attaches scores to each
+ * Langfuse trace, and writes a Markdown report under `packages/evals/reports/`.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -33,6 +33,7 @@ const { values: args } = parseArgs({
     tuning: { type: "boolean", default: false },
     golden: { type: "boolean", default: false },
     benchmark: { type: "boolean", default: false },
+    all: { type: "boolean", default: false },
     case: { type: "string" },
     model: { type: "string" },
     limit: { type: "string" },
@@ -40,7 +41,13 @@ const { values: args } = parseArgs({
   },
 });
 
-const split: EvalSplit = args.benchmark ? "benchmark" : args.golden ? "golden" : "tuning";
+const split: EvalSplit | "all" = args.all
+  ? "all"
+  : args.benchmark
+    ? "benchmark"
+    : args.golden
+      ? "golden"
+      : "tuning";
 
 const modelConfig: ModelConfig = args.model
   ? {
