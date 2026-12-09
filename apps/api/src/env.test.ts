@@ -22,4 +22,20 @@ describe("envSchema", () => {
 
     expect(result.success).toBe(false);
   });
+
+  it("accepts ENABLE_DEBUG_ROUTES as true, false, blank, or omitted, and rejects other values", () => {
+    for (const value of ["true", "false", "", undefined]) {
+      const result = envSchema.safeParse({
+        DATABASE_URL: "postgres://localhost/rekam",
+        ENABLE_DEBUG_ROUTES: value,
+      });
+      expect(result.success, `value=${String(value)}`).toBe(true);
+    }
+
+    const invalid = envSchema.safeParse({
+      DATABASE_URL: "postgres://localhost/rekam",
+      ENABLE_DEBUG_ROUTES: "yes",
+    });
+    expect(invalid.success).toBe(false);
+  });
 });

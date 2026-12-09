@@ -9,4 +9,28 @@ describe("api", () => {
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ ok: true, service: "rekam-api" });
   });
+
+  it.each([undefined, "", "false"])(
+    "returns 404 for /api/debug/trace when ENABLE_DEBUG_ROUTES is %j",
+    async (flag) => {
+      const res = await app.request(
+        "/api/debug/trace",
+        { method: "POST" },
+        { ...env, ENABLE_DEBUG_ROUTES: flag },
+      );
+      expect(res.status).toBe(404);
+      expect(await res.json()).toEqual({ error: "not_found" });
+    },
+  );
+
+  it("runs a traced mock AI call and returns a traceId when ENABLE_DEBUG_ROUTES is true", async () => {
+    const res = await app.request(
+      "/api/debug/trace",
+      { method: "POST" },
+      { ...env, ENABLE_DEBUG_ROUTES: "true" },
+    );
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { traceId: string };
+    expect(body.traceId).toMatch(/^[0-9a-f]{32}$/);
+  });
 });

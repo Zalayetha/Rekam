@@ -1,10 +1,24 @@
 import { zValidator } from "@hono/zod-validator";
 import { createDb, schema } from "@rekam/db";
+import { createAiClient, withPipelineTrace } from "@rekam/pipeline";
+import { MockLanguageModelV4 } from "ai/test";
 import { eq, sql } from "drizzle-orm";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { z } from "zod";
 import type { Bindings } from "./env.ts";
+
+const debugMockModel = new MockLanguageModelV4({
+  doGenerate: {
+    content: [{ type: "text", text: "ok" }],
+    finishReason: { unified: "stop", raw: "stop" },
+    usage: {
+      inputTokens: { total: 3, noCache: 3, cacheRead: 0, cacheWrite: 0 },
+      outputTokens: { total: 1, text: 1, reasoning: 0 },
+    },
+    warnings: [],
+  },
+});
 
 export const app = new Hono<{ Bindings: Bindings }>()
   .use("/api/*", async (c, next) => cors({ origin: c.env.CORS_ORIGIN })(c, next))
@@ -29,6 +43,26 @@ export const app = new Hono<{ Bindings: Bindings }>()
     const { id } = c.req.valid("param");
     const row = await db.query.consult.findFirst({ where: eq(schema.consult.id, id) });
     return row ? c.json(row) : c.json({ error: "not_found" }, 404);
+  })
+  .post("/api/debug/trace", async (c) => {
+    if (c.env.ENABLE_DEBUG_ROUTES !== "true") {
+      return c.json({ error: "not_found" }, 404);
+    }
+    const consultId = `debug-${crypto.randomUUID()}`;
+    const ai = createAiClient(() => debugMockModel);
+    const traceId = await withPipelineTrace(
+      {
+        consultId,
+        mode: "live",
+        models: { factExtraction: "mock:debug" },
+        promptVersions: ["debug@v1"],
+      },
+      async (id) => {
+        await ai.generate({ stage: "factExtraction", prompt: "Workers tracing check." });
+        return id;
+      },
+    );
+    return c.json({ traceId });
   });
 
 /** Typed client contract for the web app (hono/client). */
