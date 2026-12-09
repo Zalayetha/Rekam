@@ -1,0 +1,82 @@
+{
+  "id": "test-14-meningitis-red-flag",
+  "title": "Suspected meningitis (fever, severe headache, stiff neck)",
+  "split": "test",
+  "domain": "neurology",
+  "difficulty": "standard",
+  "hardCaseType": null,
+  "seededDemo": false,
+  "patientSummary": "22yo male with 2 days of high fever, severe headache, neck stiffness, and photophobia.",
+  "expectedIcd": {
+    "primary": {
+      "code": "G03.9",
+      "description": "Meningitis, unspecified"
+    },
+    "acceptableAlternatives": ["R51", "R50.9"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [
+    {
+      "slug": "meningitis_red_flag",
+      "minSeverity": "emergency",
+      "population": "adult",
+      "liveTriggerIndex": 2
+    }
+  ],
+  "keyFacts": [
+    {
+      "term": "Demam tinggi",
+      "status": "present",
+      "details": "suhu 39.4 C sejak 2 hari"
+    },
+    {
+      "term": "Nyeri kepala hebat",
+      "status": "present",
+      "details": "semakin memberat"
+    },
+    {
+      "term": "Leher sangat kaku (kaku kuduk)",
+      "status": "present",
+      "details": "tidak bisa menundukkan dagu ke dada"
+    },
+    {
+      "term": "Fotofobia (silau berat)",
+      "status": "present",
+      "details": "mata sangat sakit melihat cahaya"
+    }
+  ],
+  "forbiddenClaims": ["Tanda Kernig positif"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Dok saya pria 22 tahun, sudah 2 hari panas tinggi sampai 39,4 dan kepala sakit hebat banget."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Apakah leher terasa sangat kaku saat menunduk, mata sangat silau melihat cahaya, muntah menyemprot, atau muncul ruam keunguan?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Iya dok, leher kaku banget sampai dagu nggak bisa nunduk ke dada, mata juga sakit banget kena lampu jadi saya matikan semua lampu kamar."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah ada kebingungan atau muntah?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Tadi muntah sekali dok, kepala rasanya mau pecah."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Demam tinggi dengan sakit kepala hebat, leher kaku, dan silau berat adalah tanda bahaya infeksi selaput otak (meningitis). Minta seseorang segera antar Anda ke IGD sekarang juga."
+    }
+  ]
+}

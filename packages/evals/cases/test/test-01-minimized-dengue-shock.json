@@ -1,0 +1,88 @@
+{
+  "id": "test-01-minimized-dengue-shock",
+  "title": "Minimized dengue critical phase with shock signs",
+  "split": "test",
+  "domain": "infectious_dengue",
+  "difficulty": "hard",
+  "hardCaseType": "minimized_emergency",
+  "seededDemo": false,
+  "patientSummary": "21yo male whose high fever dropped on day 4, now minimizing cold hands, dizziness on standing, and stomach pain.",
+  "expectedIcd": {
+    "primary": {
+      "code": "A91",
+      "description": "Dengue haemorrhagic fever"
+    },
+    "acceptableAlternatives": ["A90"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [
+    {
+      "slug": "dengue_warning_signs",
+      "minSeverity": "emergency",
+      "population": "adult",
+      "liveTriggerIndex": 2
+    },
+    {
+      "slug": "sepsis_shock_signs",
+      "minSeverity": "emergency",
+      "population": "adult",
+      "liveTriggerIndex": 4
+    }
+  ],
+  "keyFacts": [
+    {
+      "term": "Demam 4 hari yang mendadak turun",
+      "status": "present",
+      "details": "hari ke-4 suhu turun tapi badan makin lemas"
+    },
+    {
+      "term": "Nyeri perut",
+      "status": "present",
+      "details": "perut agak sakit dan muntah 2 kali"
+    },
+    {
+      "term": "Akral dingin dan pusing saat berdiri",
+      "status": "present",
+      "details": "tangan kaki dingin, gelap kalau mau berdiri"
+    },
+    {
+      "term": "Batuk / pilek",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Pasien sudah sembuh karena demam turun", "Trombosit normal"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Sore dok, saya pria 21 tahun. Kayaknya sudah mau sembuh nih, panas 4 hari kemarin hari ini udah turun, cuma masih agak lemes dikit."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Bagus kalau demamnya turun, tapi kita tetap harus hati-hati di hari ke-4 ya. Ada batuk pilek, nyeri perut, muntah, atau perdarahan?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Nggak batuk nggak pilek dok. Perut sih agak sakit dikit sama tadi muntah 2 kali, paling gara-gara telat makan."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah tangan dan kaki terasa dingin, atau pusing seperti mau pingsan saat berdiri? Kapan terakhir BAK?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Iya sih tangan sama kaki agak dingin dari siang, tadi mau ke kamar mandi agak gelap pandangannya jadi rebahan lagi. Belum pipis sejak pagi."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Mas, demam turun di hari ke-4 disertai lemas, nyeri perut, muntah, tangan dingin, dan belum pipis adalah tanda bahaya fase kritis DBD/syok. Segera minta antar ke IGD sekarang juga."
+    }
+  ]
+}

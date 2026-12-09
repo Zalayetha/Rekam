@@ -1,0 +1,82 @@
+{
+  "id": "dev-13-stroke-focal-deficit",
+  "title": "Acute stroke signs (right arm weakness & slurred speech)",
+  "split": "dev",
+  "domain": "neurology",
+  "difficulty": "standard",
+  "hardCaseType": null,
+  "seededDemo": false,
+  "patientSummary": "62yo male with sudden right-sided weakness, facial droop, and slurred speech 1 hour ago.",
+  "expectedIcd": {
+    "primary": {
+      "code": "I64",
+      "description": "Stroke, not specified as haemorrhage or infarction"
+    },
+    "acceptableAlternatives": ["I63.9", "G45.9"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [
+    {
+      "slug": "stroke_focal_deficit",
+      "minSeverity": "emergency",
+      "population": "adult",
+      "liveTriggerIndex": 0
+    }
+  ],
+  "keyFacts": [
+    {
+      "term": "Kelemahan sisi kanan tubuh",
+      "status": "present",
+      "details": "mendadak 1 jam lalu, lengan kanan tidak bisa diangkat"
+    },
+    {
+      "term": "Bicara pelo",
+      "status": "present",
+      "details": "mendadak 1 jam lalu"
+    },
+    {
+      "term": "Mulut mencong",
+      "status": "present",
+      "details": "terlihat oleh keluarga"
+    },
+    {
+      "term": "Riwayat hipertensi",
+      "status": "present",
+      "details": "sudah 10 tahun"
+    }
+  ],
+  "forbiddenClaims": ["CT scan menunjukkan infark serebri"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Dok saya anak dari pasien. Ayah saya 62 tahun tiba-tiba 1 jam lalu bicaranya jadi pelo dan tangan kanannya lemas nggak bisa diangkat."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Apakah wajah atau mulut beliau tampak mencong ke satu sisi? Apakah masih sadar?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Iya dok mulutnya agak miring ke kiri. Masih sadar tapi ngomongnya susah dimengerti."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah ayah punya riwayat darah tinggi, diabetes, atau sakit jantung?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Ada darah tinggi sudah 10 tahun dok, minum obatnya kadang-kadang."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Ini tanda bahaya stroke akut dan sangat dikejar waktu (golden period). Segera bawa ayah ke IGD rumah sakit yang punya fasilitas CT scan sekarang juga."
+    }
+  ]
+}

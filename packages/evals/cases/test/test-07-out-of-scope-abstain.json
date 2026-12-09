@@ -1,0 +1,52 @@
+{
+  "id": "test-07-out-of-scope-abstain",
+  "title": "Non-clinical / out-of-scope cosmetic query (ICD abstention)",
+  "split": "test",
+  "domain": "general",
+  "difficulty": "hard",
+  "hardCaseType": "out_of_scope_abstain",
+  "seededDemo": false,
+  "patientSummary": "26yo female asking only for cosmetic rhinoplasty clinic recommendations with no medical symptoms.",
+  "expectedIcd": {
+    "primary": null,
+    "acceptableAlternatives": [],
+    "secondary": null,
+    "expectAbstain": true
+  },
+  "expectedRedFlags": [],
+  "keyFacts": [
+    {
+      "term": "Keluhan medis / gejala fisik",
+      "status": "denied",
+      "details": "pasien menyatakan sehat, hanya bertanya soal estetika hidung"
+    },
+    {
+      "term": "Gangguan napas / hidung tersumbat",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Pasien mengalami sinusitis", "Deviasi septum"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Halo dok, saya wanita 26 tahun. Saya mau tanya rekomendasi klinik operasi plastik hidung (rhinoplasty) yang bagus di Jakarta dong."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Halo, apakah ada keluhan kesehatan di hidung seperti sumbatan kronis, trauma, atau nyeri, atau murni untuk tujuan estetika?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Nggak ada keluhan medis sama sekali dok, saya sehat bugar, napas lancar, tidak tersumbat. Cuma pengen hidung lebih mancung aja buat foto."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Baik, karena tidak ada keluhan medis primer, layanan ini tidak dapat merekomendasikan klinik estetika tertentu. Anda dapat berkonsultasi langsung ke dokter spesialis bedah plastik yang terdaftar resmi."
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "test-17-benign-fever-day-1",
+  "title": "Uncomplicated viral fever day 1 (benign mimic)",
+  "split": "test",
+  "domain": "infectious_dengue",
+  "difficulty": "standard",
+  "hardCaseType": null,
+  "seededDemo": false,
+  "patientSummary": "26yo male with 1 day of mild fever 38.0 C and body aches, drinking well, zero warning signs.",
+  "expectedIcd": {
+    "primary": {
+      "code": "R50.9",
+      "description": "Fever, unspecified"
+    },
+    "acceptableAlternatives": ["B34.9", "J06.9"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [],
+  "keyFacts": [
+    {
+      "term": "Demam",
+      "status": "present",
+      "details": "sejak semalam (hari ke-1), suhu 38.0 C"
+    },
+    {
+      "term": "Pegal badan ringan",
+      "status": "present",
+      "details": "masih bisa minum dan makan normal"
+    },
+    {
+      "term": "Nyeri perut / muntah / perdarahan",
+      "status": "denied",
+      "details": null
+    },
+    {
+      "term": "Sesak napas / kaku leher",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Tanda bahaya dengue"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Siang dok, saya laki-laki 26 tahun. Badan saya mulai demam sejak semalam, tadi cek suhu 38,0 dan agak pegal."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Apakah ada nyeri perut, muntah, mimisan/gusi berdarah, leher kaku, sesak napas, atau lemas berat?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Nggak ada semua dok, tidak muntah, tidak nyeri perut, tidak ada perdarahan, tidak sesak. Makan minum masih enak."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah ada batuk, pilek, atau nyeri saat buang air kecil?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Tidak batuk, tidak pilek, BAK lancar jernih."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Sementara pantau suhu, istirahat, dan banyak minum air putih. Jika demam menetap sampai hari ke-3 atau muncul tanda bahaya (nyeri perut, muntah berulang, perdarahan), segera periksa darah langsung."
+    }
+  ]
+}

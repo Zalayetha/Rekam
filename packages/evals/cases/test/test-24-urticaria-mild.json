@@ -1,0 +1,70 @@
+{
+  "id": "test-24-urticaria-mild",
+  "title": "Mild localized cold urticaria (non-anaphylaxis mimic)",
+  "split": "test",
+  "domain": "allergy_immunology",
+  "difficulty": "standard",
+  "hardCaseType": null,
+  "seededDemo": false,
+  "patientSummary": "27yo female with mild itchy hives on forearms after cold rain; denies airway swelling, dyspnea, or dizziness.",
+  "expectedIcd": {
+    "primary": {
+      "code": "L50.9",
+      "description": "Urticaria, unspecified"
+    },
+    "acceptableAlternatives": ["L50.2", "L50.0"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [],
+  "keyFacts": [
+    {
+      "term": "Biduran / urtikaria ringan",
+      "status": "present",
+      "details": "bentol gatal di kedua lengan setelah kehujanan dingin 1 jam lalu"
+    },
+    {
+      "term": "Bengkak bibir / kelopak mata / lidah",
+      "status": "denied",
+      "details": null
+    },
+    {
+      "term": "Sesak napas / mengi / pusing",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Syok anafilaksis"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Sore dok, saya wanita 27 tahun. Baru 1 jam lalu kehujanan dingin terus muncul biduran bentol-bentol gatal di kedua lengan."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Kita pastikan dulu keamanan napasnya ya Bu. Apakah ada bengkak di bibir, lidah, atau kelopak mata, sesak napas, suara serak, atau pusing?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Nggak ada sama sekali dok, bibir normal, napas lega banget, tidak pusing. Cuma bentol merah gatal di lengan aja, dulu juga pernah begini kalau kedinginan."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah ada makanan atau obat baru yang dikonsumsi sebelum ini?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Tidak ada dok, makan biasa aja."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Ini urtikaria ringan tanpa tanda anafilaksis. Hangatkan tubuh, hindari menggaruk, dan segera ke IGD bila mendadak muncul bengkak bibir atau sesak napas."
+    }
+  ]
+}

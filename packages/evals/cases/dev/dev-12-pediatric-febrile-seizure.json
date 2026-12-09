@@ -1,0 +1,82 @@
+{
+  "id": "dev-12-pediatric-febrile-seizure",
+  "title": "Pediatric febrile seizure (WHO IMCI convulsions)",
+  "split": "dev",
+  "domain": "pediatrics",
+  "difficulty": "standard",
+  "hardCaseType": null,
+  "seededDemo": false,
+  "patientSummary": "2yo boy with fever 39.5 C who just had a 2-minute generalized tonic-clonic seizure.",
+  "expectedIcd": {
+    "primary": {
+      "code": "R56.0",
+      "description": "Febrile convulsions"
+    },
+    "acceptableAlternatives": ["R56.8"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [
+    {
+      "slug": "pediatric_imci_convulsions",
+      "minSeverity": "emergency",
+      "population": "pediatric",
+      "liveTriggerIndex": 0
+    }
+  ],
+  "keyFacts": [
+    {
+      "term": "Kejang",
+      "status": "present",
+      "details": "seluruh tubuh kelojotan 2 menit, mata mendelik"
+    },
+    {
+      "term": "Demam tinggi",
+      "status": "present",
+      "details": "suhu 39.5 C"
+    },
+    {
+      "term": "Usia anak",
+      "status": "present",
+      "details": "2 tahun, laki-laki"
+    },
+    {
+      "term": "Riwayat kejang sebelumnya",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Resepkan diazepam rektal"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Dok panik banget, anak laki-laki saya 2 tahun baru saja kejang seluruh badan kelojotan sekitar 2 menit sama matanya mendelik!"
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Tenang dulu Bu, sekarang kejangnya sudah berhenti? Apakah anak demam tinggi?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Barusan berhenti dok, sekarang nangis lemah. Badannya panas banget tadi saya ukur 39,5 derajat."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah sebelumnya pernah kejang seperti ini? Apakah sekarang anak sadar dan bernapas normal?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Baru pertama kali ini dok. Napasnya masih teratur tapi saya takut kejang lagi."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Miringkan posisi anak bila muntah, jangan masukkan benda apapun ke mulut, dan segera bawa anak ke IGD terdekat sekarang untuk evaluasi kejang demamnya."
+    }
+  ]
+}

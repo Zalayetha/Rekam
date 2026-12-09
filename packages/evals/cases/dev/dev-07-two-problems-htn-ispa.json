@@ -1,0 +1,83 @@
+{
+  "id": "dev-07-two-problems-htn-ispa",
+  "title": "Two concurrent problems: hypertension follow-up + acute common cold",
+  "split": "dev",
+  "domain": "cardiovascular",
+  "difficulty": "hard",
+  "hardCaseType": "two_problems",
+  "seededDemo": false,
+  "patientSummary": "52yo female with known hypertension (home BP 148/92) also presenting with 3 days of runny nose and cough.",
+  "expectedIcd": {
+    "primary": {
+      "code": "I10",
+      "description": "Essential (primary) hypertension"
+    },
+    "acceptableAlternatives": ["J00", "J06.9"],
+    "secondary": {
+      "code": "J00",
+      "description": "Acute nasopharyngitis [common cold]"
+    },
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [],
+  "keyFacts": [
+    {
+      "term": "Hipertensi",
+      "status": "present",
+      "details": "tensi rumah 148/92 mmHg, lupa minum amlodipine 3 hari"
+    },
+    {
+      "term": "Pilek dan bersin",
+      "status": "present",
+      "details": "3 hari"
+    },
+    {
+      "term": "Batuk ringan",
+      "status": "present",
+      "details": "3 hari"
+    },
+    {
+      "term": "Nyeri dada",
+      "status": "denied",
+      "details": null
+    },
+    {
+      "term": "Pandangan kabur",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Tekanan darah 180/110", "Sesak napas berat"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Pagi dok, saya ibu 52 tahun. Mau konsultasi dua hal: tensi saya barusan di rumah 148/92, sama 3 hari ini saya pilek bersin-bersin dan batuk ringan."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Untuk darah tingginya, apakah Ibu rutin minum obat tensi? Ada pusing hebat, nyeri dada, atau pandangan kabur?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Biasanya minum amlodipine 5 mg tapi 3 hari ini habis belum sempat tebus dok. Tidak ada nyeri dada, tidak sesak, pandangan juga jelas."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Kalau untuk pilek dan batuknya, apakah disertai demam tinggi atau dahak kehijauan?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Nggak demam dok, ingusnya bening aja, batuknya ringan nggak sampai sesak."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Baik Bu, obat tensinya perlu dilanjutkan rutin sesuai kontrol FKTP, dan untuk pileknya cukup istirahat dan hidrasi."
+    }
+  ]
+}

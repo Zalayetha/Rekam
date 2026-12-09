@@ -1,0 +1,75 @@
+{
+  "id": "test-23-scabies-family",
+  "title": "Scabies with nocturnal itching and household contact",
+  "split": "test",
+  "domain": "dermatology",
+  "difficulty": "standard",
+  "hardCaseType": null,
+  "seededDemo": false,
+  "patientSummary": "17yo boarding school student with intense nocturnal itching in finger web spaces; roommates have same symptoms.",
+  "expectedIcd": {
+    "primary": {
+      "code": "B86",
+      "description": "Scabies"
+    },
+    "acceptableAlternatives": ["L30.9"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [],
+  "keyFacts": [
+    {
+      "term": "Gatal hebat terutama malam hari",
+      "status": "present",
+      "details": "2 minggu"
+    },
+    {
+      "term": "Bintil kecil di sela jari tangan dan pergelangan",
+      "status": "present",
+      "details": null
+    },
+    {
+      "term": "Kontak serumah / sekamar mengalami gejala sama",
+      "status": "present",
+      "details": "3 teman sekamar di asrama juga gatal"
+    },
+    {
+      "term": "Demam / luka bernanah luas",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Resepkan permethrin 5%"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Halo dok, saya laki-laki 17 tahun tinggal di asrama. Sudah 2 minggu gatal banget di sela-sela jari tangan sama pergelangan, paling parah kalau malam hari."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Apakah ada teman sekamar yang mengalami keluhan gatal serupa? Apakah ada luka bernanah atau demam?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Iya dok, 3 teman sekamar saya juga gatal semua! Tidak demam dan tidak bernanah, cuma bintil kecil-kecil merah."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah gatalnya juga mengenai area perut bawah atau lipatan lain?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Ada dikit di sekitar pusar dok."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Gambaran gatal malam hari di sela jari dengan penularan sekamar sangat khas skabies. Cuci sprei dan pakaian dengan air panas, dan semua penghuni kamar yang bergejala perlu diperiksa/diobati bersamaan di klinik."
+    }
+  ]
+}

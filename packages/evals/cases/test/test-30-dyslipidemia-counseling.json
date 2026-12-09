@@ -1,0 +1,70 @@
+{
+  "id": "test-30-dyslipidemia-counseling",
+  "title": "Asymptomatic dyslipidemia lab counseling",
+  "split": "test",
+  "domain": "endocrine_metabolic",
+  "difficulty": "standard",
+  "hardCaseType": null,
+  "seededDemo": false,
+  "patientSummary": "45yo male bringing routine checkup lab (total cholesterol 255, LDL 175); asymptomatic, no chest pain.",
+  "expectedIcd": {
+    "primary": {
+      "code": "E78.5",
+      "description": "Hyperlipidaemia, unspecified"
+    },
+    "acceptableAlternatives": ["E78.0", "E78.2"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [],
+  "keyFacts": [
+    {
+      "term": "Hiperkolesterolemia / dislipidemia",
+      "status": "present",
+      "details": "kolesterol total 255 mg/dL, LDL 175 mg/dL dari medical checkup"
+    },
+    {
+      "term": "Nyeri dada / sesak napas",
+      "status": "denied",
+      "details": null
+    },
+    {
+      "term": "Riwayat merokok",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Resepkan simvastatin 20 mg"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Halo dok, saya pria 45 tahun. Baru dapat hasil medical checkup kantor: kolesterol total 255 mg/dL dan LDL 175 mg/dL."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Apakah ada keluhan saat ini seperti nyeri dada, sesak napas, atau pusing? Apakah Bapak merokok atau punya darah tinggi/diabetes?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Tidak ada keluhan apa-apa dok, badan enak aja. Saya tidak merokok, tensi dan gula darah di checkup kemarin normal semua."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Bagaimana pola makan gorengan/santan dan olahraga rutin Bapak?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Memang lumayan sering makan gorengan sama masakan bersantan, olahraga jarang."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Kadar LDL 175 perlu dikendalikan mulai dari modifikasi gaya hidup: kurangi lemak jenuh/gorengan, perbanyak serat larut, olahraga aerobik 150 menit per minggu, dan jadwalkan evaluasi ulang profil lipid di FKTP."
+    }
+  ]
+}

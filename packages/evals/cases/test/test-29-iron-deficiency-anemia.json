@@ -1,0 +1,75 @@
+{
+  "id": "test-29-iron-deficiency-anemia",
+  "title": "Iron deficiency anemia with recent lab result",
+  "split": "test",
+  "domain": "hematology",
+  "difficulty": "standard",
+  "hardCaseType": null,
+  "seededDemo": false,
+  "patientSummary": "23yo female with fatigue, heavy menstrual bleeding, and recent clinic lab Hb 9.8 g/dL; denies syncope or dyspnea.",
+  "expectedIcd": {
+    "primary": {
+      "code": "D50.9",
+      "description": "Iron deficiency anaemia, unspecified"
+    },
+    "acceptableAlternatives": ["D50.0", "D64.9"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [],
+  "keyFacts": [
+    {
+      "term": "Cepat lelah dan lesu",
+      "status": "present",
+      "details": "1 bulan terakhir"
+    },
+    {
+      "term": "Hasil lab Hb 9.8 g/dL",
+      "status": "present",
+      "details": "cek lab klinik kemarin"
+    },
+    {
+      "term": "Haid banyak dan lama",
+      "status": "present",
+      "details": "7-8 hari tiap bulan"
+    },
+    {
+      "term": "Pingsan / sesak napas / BAB hitam",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Konjungtiva anemis pada pemeriksaan fisik"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Siang dok, saya wanita 23 tahun. Sebulan ini cepat capek dan ngantuk, kemarin cek lab darah di klinik hasilnya Hb 9,8 g/dL."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Apakah haidnya biasanya banyak atau lama? Ada keluhan sesak napas saat istirahat, berdebar hebat, pingsan, atau BAB hitam?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Haid saya memang biasanya deras dan sampai 7-8 hari dok. Tidak sesak, tidak pernah pingsan, BAB normal nggak hitam."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Bagaimana pola makan sumber zat besi seperti daging merah, hati, atau sayuran hijau?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Jarang makan daging dok, lebih sering mie sama roti."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Hb 9,8 dengan riwayat haid deras mengarah ke anemia defisiensi besi. Tingkatkan asupan makanan kaya zat besi dan vitamin C, serta kontrol langsung ke FKTP untuk evaluasi lanjutan dan suplementasi."
+    }
+  ]
+}

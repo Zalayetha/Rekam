@@ -1,0 +1,70 @@
+{
+  "id": "test-28-gout-arthritis",
+  "title": "Acute gouty arthritis of first metatarsophalangeal joint",
+  "split": "test",
+  "domain": "musculoskeletal",
+  "difficulty": "standard",
+  "hardCaseType": null,
+  "seededDemo": false,
+  "patientSummary": "48yo male with acute painful swollen right big toe starting last night after eating organ meats; afebrile.",
+  "expectedIcd": {
+    "primary": {
+      "code": "M10.9",
+      "description": "Gout, unspecified"
+    },
+    "acceptableAlternatives": ["M10.0"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [],
+  "keyFacts": [
+    {
+      "term": "Nyeri bengkak kemerahan pada jempol kaki kanan",
+      "status": "present",
+      "details": "mendadak sejak semalam setelah makan jeroan dan seafood"
+    },
+    {
+      "term": "Riwayat asam urat tinggi",
+      "status": "present",
+      "details": "pernah kambuh 1 tahun lalu"
+    },
+    {
+      "term": "Demam tinggi / menggigil",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Kadar asam urat serum 10.5 mg/dL", "Resepkan allopurinol dan kolkisin"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Pagi dok, saya pria 48 tahun. Semalam mendadak jempol kaki kanan saya bengkak merah dan nyeri banget sampai kesenggol selimut aja sakit."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Apakah Bapak punya riwayat asam urat sebelumnya? Kemarin sempat makan jeroan, seafood, atau minuman manis?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Iya dok, setahun lalu pernah begini juga kata dokter asam urat. Kemarin memang habis makan soto jeroan sama udang."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah disertai demam tinggi, menggigil, atau luka terbuka di kaki?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Tidak demam, tidak menggigil, tidak ada luka dok."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Keluhan khas serangan gout akut. Istirahatkan kaki, kompres dingin, perbanyak minum air putih, hindari makanan tinggi purin, dan kontrol ke FKTP untuk tata laksana."
+    }
+  ]
+}

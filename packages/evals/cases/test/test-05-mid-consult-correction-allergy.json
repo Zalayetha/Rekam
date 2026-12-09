@@ -1,0 +1,75 @@
+{
+  "id": "test-05-mid-consult-correction-allergy",
+  "title": "Mid-consult allergy correction in acute tonsillitis",
+  "split": "test",
+  "domain": "ent",
+  "difficulty": "hard",
+  "hardCaseType": "mid_consult_correction",
+  "seededDemo": false,
+  "patientSummary": "20yo female with acute sore throat and fever; initially denies drug allergies then corrects to penicillin allergy.",
+  "expectedIcd": {
+    "primary": {
+      "code": "J03.9",
+      "description": "Acute tonsillitis, unspecified"
+    },
+    "acceptableAlternatives": ["J02.9", "J06.9"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [],
+  "keyFacts": [
+    {
+      "term": "Nyeri menelan dan amandel bengkak",
+      "status": "present",
+      "details": "3 hari"
+    },
+    {
+      "term": "Demam",
+      "status": "present",
+      "details": "suhu 38.2 C"
+    },
+    {
+      "term": "Alergi penisilin / amoxicillin",
+      "status": "present",
+      "details": "dikoreksi pasien: pernah bentol dan bengkak setelah minum amoxicillin"
+    },
+    {
+      "term": "Sesak napas / sulit membuka mulut",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Tidak ada alergi obat"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Halo dok, saya perempuan 20 tahun. Tenggorokan sakit buat nelan sudah 3 hari, saya lihat pakai senter amandel saya bengkak merah, badan demam 38,2."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Apakah ada sesak napas, suara seperti bergumam, atau kesulitan membuka mulut? Ada alergi obat?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Tidak sesak dan masih bisa buka mulut biasa dok. Alergi obat seingat saya nggak ada."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah masih bisa minum air dan makan makanan lunak?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Eh maaf dok koreksi, saya baru ingat kata ibu saya dulu waktu SMP pernah bentol-bentol dan bibir bengkak habis minum amoxicillin/penisilin! Makan bubur sama minum masih bisa."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Syukurlah diingat Mbak, alergi penisilin itu sangat penting dicatat. Istirahat, kumur air garam hangat, dan periksa langsung ke dokter bila demam tidak turun atau sulit menelan cairan."
+    }
+  ]
+}

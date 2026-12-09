@@ -1,0 +1,70 @@
+{
+  "id": "test-26-migraine-without-aura",
+  "title": "Typical migraine without aura (no red flags)",
+  "split": "test",
+  "domain": "neurology",
+  "difficulty": "standard",
+  "hardCaseType": null,
+  "seededDemo": false,
+  "patientSummary": "30yo female with typical unilateral throbbing headache, mild photophobia, prior identical episodes.",
+  "expectedIcd": {
+    "primary": {
+      "code": "G43.9",
+      "description": "Migraine, unspecified"
+    },
+    "acceptableAlternatives": ["G43.0"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [],
+  "keyFacts": [
+    {
+      "term": "Nyeri kepala sebelah berdenyut",
+      "status": "present",
+      "details": "sisi kanan sejak 4 jam, pola sama seperti riwayat migrain sebelumnya"
+    },
+    {
+      "term": "Mual ringan dan sensitif cahaya",
+      "status": "present",
+      "details": "membaik di ruangan gelap"
+    },
+    {
+      "term": "Demam / kaku leher / defisit neurologis",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Nyeri kepala thunderclap pertama kali"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Siang dok, saya perempuan 30 tahun. Kepala kanan saya nyeri berdenyut sejak 4 jam lalu, persis kayak migrain yang biasa kambuh tiap menjelang haid."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Apakah nyerinya berbeda atau jauh lebih berat dari biasanya? Ada demam, leher kaku, bicara pelo, atau kelemahan anggota gerak?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Sama persis seperti biasa dok. Tidak demam, leher tidak kaku, gerak dan bicara normal. Cuma agak mual dikit dan lebih nyaman di kamar redup."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah sebelumnya ada kilatan cahaya di mata sebelum nyeri muncul?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Nggak ada kilatan cahaya dok."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Ini sesuai dengan episode migrain tipikal tanpa tanda bahaya. Istirahat di ruangan tenang dan redup, jaga hidrasi, dan segera ke IGD bila muncul nyeri kepala mendadak sangat hebat yang berbeda dari biasanya."
+    }
+  ]
+}

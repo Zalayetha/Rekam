@@ -1,0 +1,70 @@
+{
+  "id": "dev-18-tinea-corporis",
+  "title": "Tinea corporis fungal skin infection",
+  "split": "dev",
+  "domain": "dermatology",
+  "difficulty": "standard",
+  "hardCaseType": null,
+  "seededDemo": false,
+  "patientSummary": "33yo male with 2-week itchy annular scaly rash on forearm worsening with sweat.",
+  "expectedIcd": {
+    "primary": {
+      "code": "B35.4",
+      "description": "Tinea corporis"
+    },
+    "acceptableAlternatives": ["B35.9"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [],
+  "keyFacts": [
+    {
+      "term": "Ruam merah melingkar bersisik",
+      "status": "present",
+      "details": "di lengan bawah, tepi lebih merah, 2 minggu"
+    },
+    {
+      "term": "Gatal memberat saat berkeringat",
+      "status": "present",
+      "details": null
+    },
+    {
+      "term": "Demam / bernanah",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Pemeriksaan KOH menunjukkan hifa sejati"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Halo dok, saya pria 33 tahun. Ada bercak merah melingkar di lengan bawah sudah 2 minggu, pinggirannya lebih merah dan agak bersisik."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Apakah terasa gatal terutama saat berkeringat? Apakah meluas atau keluar nanah?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Iya dok gatal banget kalau lagi keringatan. Tidak bernanah dan saya tidak demam."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah sudah diolesi salep tertentu atau ada anggota keluarga yang mengalami hal serupa?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Belum diolesi apa-apa dok, di rumah nggak ada yang kena."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Gambaran ruam melingkar gatal saat berkeringat khas infeksi jamur kulit (tinea). Jaga area tetap kering dan hindari berbagi handuk."
+    }
+  ]
+}

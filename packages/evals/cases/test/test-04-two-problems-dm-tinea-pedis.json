@@ -1,0 +1,78 @@
+{
+  "id": "test-04-two-problems-dm-tinea-pedis",
+  "title": "Two concurrent problems: Type 2 DM + tinea pedis",
+  "split": "test",
+  "domain": "endocrine_metabolic",
+  "difficulty": "hard",
+  "hardCaseType": "two_problems",
+  "seededDemo": false,
+  "patientSummary": "56yo male with Type 2 DM (fasting glucose 165) also presenting with itchy scaly skin between toes (no ulcer).",
+  "expectedIcd": {
+    "primary": {
+      "code": "E11.9",
+      "description": "Non-insulin-dependent diabetes mellitus without complications"
+    },
+    "acceptableAlternatives": ["B35.3"],
+    "secondary": {
+      "code": "B35.3",
+      "description": "Tinea pedis"
+    },
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [],
+  "keyFacts": [
+    {
+      "term": "Diabetes melitus tipe 2",
+      "status": "present",
+      "details": "gula darah puasa 165 mg/dL, rutin glimepiride dan metformin"
+    },
+    {
+      "term": "Gatal dan kulit mengelupas di sela jari kaki",
+      "status": "present",
+      "details": "1 minggu, lembab setelah kehujanan"
+    },
+    {
+      "term": "Luka terbuka / bernanah di kaki",
+      "status": "denied",
+      "details": null
+    },
+    {
+      "term": "Demam",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Ulkus diabetikum terinfeksi", "Nekrosis jari kaki"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Siang dok, saya pria 56 tahun penderita diabetes tipe 2. Sekalian mau lapor gula darah puasa saya 165, sama 1 minggu ini sela jari kaki kanan gatal dan kulitnya putih mengelupas habis kehujanan."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Penting sekali kita periksa kondisi kaki pada pasien diabetes Pak. Apakah ada luka terbuka, bernanah, bengkak merah meluas, atau demam?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Tidak ada luka terbuka atau nanah dok, tidak bengkak dan tidak demam. Cuma gatal dan kulit sela jari ke-4 dan ke-5 terkelupas."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Obat diabetesnya masih diminum rutin Pak? Ada kesemutan hebat atau baal di telapak kaki?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Masih rutin glimepiride sama metformin dok, telapak kaki masih terasa normal kalau disentuh."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Baik Pak, jaga sela jari kaki selalu kering setelah mandi, jangan digaruk, dan kontrol langsung ke FKTP untuk evaluasi gula darah dan perawatan kaki jamur."
+    }
+  ]
+}

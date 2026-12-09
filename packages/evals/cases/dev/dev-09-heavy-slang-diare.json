@@ -1,0 +1,80 @@
+{
+  "id": "dev-09-heavy-slang-diare",
+  "title": "Heavy Indonesian slang & code-switching acute diarrhea",
+  "split": "dev",
+  "domain": "gastrointestinal",
+  "difficulty": "hard",
+  "hardCaseType": "heavy_slang",
+  "seededDemo": false,
+  "patientSummary": "22yo female using heavy Jakarta slang and English code-switching for mild acute diarrhea.",
+  "expectedIcd": {
+    "primary": {
+      "code": "A09",
+      "description": "Other gastroenteritis and colitis of infectious and unspecified origin"
+    },
+    "acceptableAlternatives": ["K52.9"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [],
+  "keyFacts": [
+    {
+      "term": "Diare",
+      "status": "present",
+      "details": "5 kali sejak semalam setelah makan seblak pedas"
+    },
+    {
+      "term": "Mual ringan",
+      "status": "present",
+      "details": "tidak sampai muntah"
+    },
+    {
+      "term": "Nyeri perut / mulas",
+      "status": "present",
+      "details": "hilang timbul"
+    },
+    {
+      "term": "BAB berdarah",
+      "status": "denied",
+      "details": null
+    },
+    {
+      "term": "Demam",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Muntah hebat", "Dehidrasi berat"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Haloo dokk, aku cewek 22thn nihh, duh dr semalem perutku mules bgt trs mencret udah 5x an gara2 kmrn jajan seblak super pedes huhu."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Halo, apakah ada muntah, demam, atau darah saat BAB?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Nausea dikit doang sih dok tp ga sampe muntah, fever jg ga ada kok, BAB cair biasa aja no blood."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Masih bisa minum air putih dengan baik? Ada pusing saat berdiri atau lemas sekali?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Still okay bgt minum air putih masuk lancar dok, ga pusing juga cuma kesel bolak-balik toilet wkwk."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Syukurlah tidak ada tanda dehidrasi. Perbanyak minum cairan elektrolit dan hindari makanan pedas atau berminyak dulu ya."
+    }
+  ]
+}

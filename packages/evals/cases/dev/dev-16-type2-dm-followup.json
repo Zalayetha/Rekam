@@ -1,0 +1,75 @@
+{
+  "id": "dev-16-type2-dm-followup",
+  "title": "Uncomplicated Type 2 DM follow-up",
+  "split": "dev",
+  "domain": "endocrine_metabolic",
+  "difficulty": "standard",
+  "hardCaseType": null,
+  "seededDemo": false,
+  "patientSummary": "50yo male with known Type 2 DM, fasting glucose 188 mg/dL, mild polydipsia, no DKA symptoms.",
+  "expectedIcd": {
+    "primary": {
+      "code": "E11.9",
+      "description": "Non-insulin-dependent diabetes mellitus without complications"
+    },
+    "acceptableAlternatives": ["E11.8"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [],
+  "keyFacts": [
+    {
+      "term": "Diabetes melitus tipe 2",
+      "status": "present",
+      "details": "rutin metformin, gula darah puasa 188 mg/dL"
+    },
+    {
+      "term": "Sering haus",
+      "status": "present",
+      "details": "2 minggu terakhir"
+    },
+    {
+      "term": "Mual muntah / napas cepat",
+      "status": "denied",
+      "details": null
+    },
+    {
+      "term": "Luka di kaki",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["HbA1c 9%", "Ketoasidosis diabetikum"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Pagi dok, saya laki-laki 50 tahun dengan diabetes tipe 2. Cek gula darah puasa pagi ini 188 mg/dL, akhir-akhir ini agak sering haus."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Apakah Bapak masih rutin minum obat diabetes? Bagaimana pola makannya 2 minggu terakhir?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Minum metformin rutin dok, tapi 2 minggu ini memang agak sering makan manis pas acara keluarga."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah ada mual muntah, nyeri perut, napas cepat, pandangan kabur mendadak, atau luka di kaki?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Tidak ada mual muntah dok, tidak sesak, luka di kaki juga tidak ada."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Baik Pak, atur kembali porsi karbohidrat dan gula, lakukan olahraga ringan rutin, dan jadwalkan kontrol HbA1c di FKTP ya."
+    }
+  ]
+}

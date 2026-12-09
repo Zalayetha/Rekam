@@ -1,0 +1,75 @@
+{
+  "id": "dev-22-low-back-pain-mechanical",
+  "title": "Mechanical low back pain without neurological red flags",
+  "split": "dev",
+  "domain": "musculoskeletal",
+  "difficulty": "standard",
+  "hardCaseType": null,
+  "seededDemo": false,
+  "patientSummary": "38yo male with 3 days of localized lumbar pain after lifting heavy boxes; denies leg weakness or incontinence.",
+  "expectedIcd": {
+    "primary": {
+      "code": "M54.5",
+      "description": "Low back pain"
+    },
+    "acceptableAlternatives": ["M54.9"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [],
+  "keyFacts": [
+    {
+      "term": "Nyeri punggung bawah",
+      "status": "present",
+      "details": "3 hari setelah mengangkat kardus berat, membaik saat istirahat"
+    },
+    {
+      "term": "Penjalaran / kesemutan ke kaki",
+      "status": "denied",
+      "details": null
+    },
+    {
+      "term": "Kelemahan tungkai",
+      "status": "denied",
+      "details": null
+    },
+    {
+      "term": "Gangguan BAK / BAB",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Tes Lasegue negatif"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Dok, saya pria 38 tahun. Pinggang bawah saya nyeri sudah 3 hari setelah angkat-angkat kardus berat waktu pindahan."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Apakah nyerinya menjalar ke bokong atau kaki, disertai kesemutan, atau kaki terasa lemas?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Nggak menjalar dok, cuma di pinggang bawah aja, tidak kesemutan dan jalan masih kuat."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah ada gangguan menahan kencing atau BAB, atau demam?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Tidak ada gangguan BAK/BAB dan tidak demam dok. Kalau rebahan nyerinya berkurang."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Ini mengarah ke nyeri punggung bawah mekanik. Hindari mengangkat beban berat dulu, kompres hangat, dan periksa langsung bila muncul kesemutan atau kelemahan kaki."
+    }
+  ]
+}

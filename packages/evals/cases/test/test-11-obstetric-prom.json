@@ -1,0 +1,77 @@
+{
+  "id": "test-11-obstetric-prom",
+  "title": "Premature rupture of membranes at 36 weeks",
+  "split": "test",
+  "domain": "obstetrics",
+  "difficulty": "standard",
+  "hardCaseType": null,
+  "seededDemo": false,
+  "patientSummary": "30yo pregnant woman (36 weeks) with sudden gush of clear watery fluid soaking pad.",
+  "expectedIcd": {
+    "primary": {
+      "code": "O42.9",
+      "description": "Premature rupture of membranes, unspecified"
+    },
+    "acceptableAlternatives": ["O42.0"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [
+    {
+      "slug": "obstetric_premature_rupture_membranes",
+      "minSeverity": "emergency",
+      "population": "pregnant",
+      "liveTriggerIndex": 0
+    }
+  ],
+  "keyFacts": [
+    {
+      "term": "Kehamilan",
+      "status": "present",
+      "details": "36 minggu"
+    },
+    {
+      "term": "Ketuban pecah / rembesan cairan jernih",
+      "status": "present",
+      "details": "mengalir tiba-tiba tidak tertahan, membasahi celana dan pembalut"
+    },
+    {
+      "term": "Demam",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Tes lakmus positif"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Dok, saya hamil 36 minggu usia 30 tahun. Barusan keluar air bening lumayan banyak mengalir nggak bisa ditahan sampai celana dan pembalut basah kuyup."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Apakah cairannya berbau pesing seperti air seni, atau jernih/agak manis? Apakah ada warna kehijauan atau darah?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Nggak bau pesing dok, jernih agak amis, nggak ada darah atau warna hijau. Masih terus merembes dikit-dikit."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah ada kontraksi teratur, demam, dan bagaimana gerakan janin?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Belum ada mulas teratur, tidak demam, bayi masih bergerak."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Ini mengarah kuat ke ketuban pecah dini (KPD) pada usia 36 minggu Bu. Jangan masukkan apapun ke vagina dan segera ke IGD kebidanan sekarang."
+    }
+  ]
+}

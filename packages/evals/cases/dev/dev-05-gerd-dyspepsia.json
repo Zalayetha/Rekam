@@ -1,0 +1,75 @@
+{
+  "id": "dev-05-gerd-dyspepsia",
+  "title": "Routine GERD / dyspepsia with reflux symptoms",
+  "split": "dev",
+  "domain": "gastrointestinal",
+  "difficulty": "standard",
+  "hardCaseType": null,
+  "seededDemo": true,
+  "patientSummary": "34yo female with 2 weeks of heartburn and sour taste after spicy meals; denies melena or weight loss.",
+  "expectedIcd": {
+    "primary": {
+      "code": "K21.9",
+      "description": "Gastro-oesophageal reflux disease without oesophagitis"
+    },
+    "acceptableAlternatives": ["K30", "K29.7"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [],
+  "keyFacts": [
+    {
+      "term": "Nyeri ulu hati / rasa panas di dada",
+      "status": "present",
+      "details": "2 minggu, memberat setelah makan pedas dan berbaring"
+    },
+    {
+      "term": "Rasa asam di mulut",
+      "status": "present",
+      "details": "terutama malam hari"
+    },
+    {
+      "term": "BAB hitam / muntah darah",
+      "status": "denied",
+      "details": null
+    },
+    {
+      "term": "Penurunan berat badan",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Nyeri tekan epigastrium pada palpasi", "Resepkan omeprazole"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Siang dok, saya perempuan 34 tahun. Sudah 2 minggu ini ulu hati perih dan dada terasa panas terutama habis makan pedas atau langsung tiduran."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Apakah ada rasa asam atau pahit naik ke mulut, mual, atau sulit menelan?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Iya dok, sering terasa asam di mulut kalau malam. Mual ringan aja, tidak sulit menelan."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah pernah muntah darah, BAB hitam pekat, atau berat badan turun drastis?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Tidak pernah dok, BAB normal, berat badan juga stabil. Memang akhir-akhir ini sering telat makan dan minum kopi."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Baik Bu, sementara hindari makan pedas/kopi, makan porsi kecil tapi sering, dan jangan langsung berbaring 2-3 jam setelah makan."
+    }
+  ]
+}
