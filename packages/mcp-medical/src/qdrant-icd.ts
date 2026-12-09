@@ -1,14 +1,21 @@
+import { z } from "zod";
+import { deterministicUuid } from "./fhir-bundle.ts";
 import {
   entryToSearchText,
+  icdScopeSchema,
   loadFktpCatalog,
+  whoIcdCodeSchema,
   type IcdCatalogEntry,
-  type IcdScope,
 } from "./icd-catalog.ts";
-import { buildSparseVector, type IcdSearchCandidate, type IcdSearcher } from "./icd-searcher.ts";
+import {
+  buildSparseVector,
+  icdSearchCandidateSchema,
+  type IcdSearchCandidate,
+  type IcdSearcher,
+} from "./icd-searcher.ts";
 
 export const QDRANT_ICD_COLLECTION = "rekam_fktp_icd10";
 export const DEFAULT_EMBEDDING_MODEL = "text-embedding-3-small";
-export const DEFAULT_VECTOR_SIZE = 1536;
 
 export type EmbedTextsFn = (texts: string[]) => Promise<number[][]>;
 
@@ -17,6 +24,48 @@ export interface OpenAiEmbedderOptions {
   baseUrl?: string;
   model?: string;
   fetchFn?: typeof fetch;
+}
+
+const embeddingResponseSchema = z.object({
+  data: z.array(
+    z.object({
+      index: z.number().int().nonnegative(),
+      embedding: z.array(z.number()),
+    }),
+  ),
+});
+
+const qdrantPointSchema = z.object({
+  id: z.union([z.number(), z.string()]),
+  score: z.number(),
+  payload: z
+    .object({
+      code: whoIcdCodeSchema,
+      description: z.string().min(1),
+      indonesianName: z.string().min(1),
+      scope: icdScopeSchema,
+    })
+    .optional(),
+});
+
+const qdrantQueryResponseSchema = z.object({
+  result: z
+    .object({
+      points: z.array(qdrantPointSchema).default([]),
+    })
+    .optional(),
+});
+
+async function assertOkResponse(res: Response, label: string, allowedStatuses: number[] = []) {
+  if (res.ok || allowedStatuses.includes(res.status)) return;
+  const body = await res.text();
+  throw new Error(`${label} failed (HTTP ${res.status}): ${body.slice(0, 200)}`);
+}
+
+function qdrantHeaders(apiKey?: string): Record<string, string> {
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (apiKey) headers["api-key"] = apiKey;
+  return headers;
 }
 
 /**
@@ -37,16 +86,13 @@ export function createOpenAiEmbedder(options: OpenAiEmbedderOptions): EmbedTexts
       },
       body: JSON.stringify({ model, input: texts }),
     });
-    if (!res.ok) {
-      const body = await res.text();
-      throw new Error(`Embedding request failed (HTTP ${res.status}): ${body.slice(0, 200)}`);
-    }
-    const json = (await res.json()) as { data: { index: number; embedding: number[] }[] };
-    return json.data.toSorted((a, b) => a.index - b.index).map((item) => item.embedding);
+    await assertOkResponse(res, "Embedding request");
+    const parsed = embeddingResponseSchema.parse(await res.json());
+    return parsed.data.toSorted((a, b) => a.index - b.index).map((item) => item.embedding);
   };
 }
 
-export interface QdrantIcdSearcherOptions {
+export interface QdrantConnectionOptions {
   qdrantUrl: string;
   qdrantApiKey?: string;
   collection?: string;
@@ -54,32 +100,11 @@ export interface QdrantIcdSearcherOptions {
   fetchFn?: typeof fetch;
 }
 
-interface QdrantQueryResponse {
-  result?: {
-    points?: {
-      id: number | string;
-      score: number;
-      payload?: {
-        code?: string;
-        description?: string;
-        indonesianName?: string;
-        scope?: IcdScope;
-      };
-    }[];
-  };
-}
-
-function qdrantHeaders(apiKey?: string): Record<string, string> {
-  const headers: Record<string, string> = { "Content-Type": "application/json" };
-  if (apiKey) headers["api-key"] = apiKey;
-  return headers;
-}
-
 /**
  * Qdrant hybrid RAG searcher combining dense embeddings and deterministic
  * sparse vectors via Qdrant's native RRF prefetch fusion.
  */
-export function createQdrantIcdSearcher(options: QdrantIcdSearcherOptions): IcdSearcher {
+export function createQdrantIcdSearcher(options: QdrantConnectionOptions): IcdSearcher {
   const baseUrl = options.qdrantUrl.replace(/\/+$/, "");
   const collection = options.collection ?? QDRANT_ICD_COLLECTION;
   const fetchFn = options.fetchFn ?? fetch;
@@ -106,40 +131,30 @@ export function createQdrantIcdSearcher(options: QdrantIcdSearcherOptions): IcdS
           with_payload: true,
         }),
       });
+      await assertOkResponse(res, "Qdrant query");
 
-      if (!res.ok) {
-        const body = await res.text();
-        throw new Error(`Qdrant query failed (HTTP ${res.status}): ${body.slice(0, 200)}`);
-      }
-
-      const json = (await res.json()) as QdrantQueryResponse;
-      const points = json.result?.points ?? [];
+      const parsed = qdrantQueryResponseSchema.parse(await res.json());
       const candidates: IcdSearchCandidate[] = [];
-      for (const point of points) {
-        const p = point.payload;
-        if (!p?.code || !p.description || !p.indonesianName || !p.scope) continue;
-        candidates.push({
-          code: p.code,
-          description: p.description,
-          indonesianName: p.indonesianName,
-          scope: p.scope,
-          score: Number(point.score.toFixed(4)),
-        });
+      for (const point of parsed.result?.points ?? []) {
+        if (!point.payload) continue;
+        candidates.push(
+          icdSearchCandidateSchema.parse({
+            code: point.payload.code,
+            description: point.payload.description,
+            indonesianName: point.payload.indonesianName,
+            scope: point.payload.scope,
+            score: Number(point.score.toFixed(4)),
+          }),
+        );
       }
       return candidates;
     },
   };
 }
 
-export interface IngestFktpToQdrantOptions {
-  qdrantUrl: string;
-  qdrantApiKey?: string;
-  collection?: string;
-  vectorSize?: number;
-  embed: EmbedTextsFn;
+export interface IngestFktpToQdrantOptions extends QdrantConnectionOptions {
   entries?: readonly IcdCatalogEntry[];
   batchSize?: number;
-  fetchFn?: typeof fetch;
 }
 
 export interface IngestResult {
@@ -149,20 +164,40 @@ export interface IngestResult {
 
 /**
  * Idempotently ensures the Qdrant hybrid collection exists (dense + sparse
- * named vectors) and upserts all structured FKTP WHO ICD-10 records.
+ * named vectors, sizing dense vectors from the actual embedding output) and
+ * upserts all structured FKTP WHO ICD-10 records using stable code-derived UUIDs.
  */
 export async function ingestFktpToQdrant(
   options: IngestFktpToQdrantOptions,
 ): Promise<IngestResult> {
   const baseUrl = options.qdrantUrl.replace(/\/+$/, "");
   const collection = options.collection ?? QDRANT_ICD_COLLECTION;
-  const vectorSize = options.vectorSize ?? DEFAULT_VECTOR_SIZE;
   const entries = options.entries ?? loadFktpCatalog();
+  if (entries.length === 0) return { collection, upsertedCount: 0 };
+
   const batchSize = options.batchSize ?? 64;
   const fetchFn = options.fetchFn ?? fetch;
   const headers = qdrantHeaders(options.qdrantApiKey);
 
-  // Create collection if missing (Qdrant returns 409 if it already exists, which is fine)
+  const batches: (readonly IcdCatalogEntry[])[] = [];
+  for (let i = 0; i < entries.length; i += batchSize) {
+    batches.push(entries.slice(i, i + batchSize));
+  }
+
+  // Embed all batches first so we know the exact dense vector dimension for any embedding model
+  const embeddedBatches = await Promise.all(
+    batches.map(async (items) => {
+      const texts = items.map(entryToSearchText);
+      const embeddings = await options.embed(texts);
+      return { items, texts, embeddings };
+    }),
+  );
+
+  const vectorSize = embeddedBatches[0]?.embeddings[0]?.length;
+  if (!vectorSize) {
+    throw new Error("Embedding provider returned an empty vector.");
+  }
+
   const createRes = await fetchFn(`${baseUrl}/collections/${collection}`, {
     method: "PUT",
     headers,
@@ -175,24 +210,12 @@ export async function ingestFktpToQdrant(
       },
     }),
   });
-  if (!createRes.ok && createRes.status !== 409) {
-    const body = await createRes.text();
-    throw new Error(
-      `Qdrant collection setup failed (HTTP ${createRes.status}): ${body.slice(0, 200)}`,
-    );
-  }
-
-  const batches: { startIndex: number; items: readonly IcdCatalogEntry[] }[] = [];
-  for (let i = 0; i < entries.length; i += batchSize) {
-    batches.push({ startIndex: i, items: entries.slice(i, i + batchSize) });
-  }
+  await assertOkResponse(createRes, "Qdrant collection setup", [409]);
 
   await Promise.all(
-    batches.map(async ({ startIndex, items }) => {
-      const texts = items.map(entryToSearchText);
-      const embeddings = await options.embed(texts);
+    embeddedBatches.map(async ({ items, texts, embeddings }) => {
       const points = items.map((entry, idx) => ({
-        id: startIndex + idx + 1,
+        id: deterministicUuid(`icd10:${entry.code}`),
         vector: {
           dense: embeddings[idx],
           sparse: buildSparseVector(texts[idx] ?? ""),
@@ -211,10 +234,7 @@ export async function ingestFktpToQdrant(
         headers,
         body: JSON.stringify({ points }),
       });
-      if (!upsertRes.ok) {
-        const body = await upsertRes.text();
-        throw new Error(`Qdrant upsert failed (HTTP ${upsertRes.status}): ${body.slice(0, 200)}`);
-      }
+      await assertOkResponse(upsertRes, "Qdrant upsert");
     }),
   );
 
@@ -230,23 +250,31 @@ export interface QdrantSearcherEnv {
   EMBEDDING_MODEL?: string;
 }
 
+/** Builds an embedder from standard env vars, or `undefined` if no key is configured. */
+export function createEmbedderFromEnv(env: QdrantSearcherEnv): EmbedTextsFn | undefined {
+  const useCompat = Boolean(env.OPENAI_COMPATIBLE_BASE_URL && env.OPENAI_COMPATIBLE_API_KEY);
+  const apiKey = useCompat ? env.OPENAI_COMPATIBLE_API_KEY : env.OPENAI_API_KEY;
+  if (!apiKey) return undefined;
+
+  return createOpenAiEmbedder({
+    apiKey,
+    baseUrl: useCompat ? env.OPENAI_COMPATIBLE_BASE_URL || undefined : undefined,
+    model: env.EMBEDDING_MODEL || DEFAULT_EMBEDDING_MODEL,
+  });
+}
+
 /**
  * Returns a Qdrant hybrid searcher when Qdrant and embedding keys are configured,
  * or `undefined` so callers can fall back to the local BM25 searcher.
  */
 export function createQdrantSearcherFromEnv(env: QdrantSearcherEnv): IcdSearcher | undefined {
   if (!env.QDRANT_URL) return undefined;
-  const useCompat = Boolean(env.OPENAI_COMPATIBLE_BASE_URL && env.OPENAI_COMPATIBLE_API_KEY);
-  const apiKey = useCompat ? env.OPENAI_COMPATIBLE_API_KEY : env.OPENAI_API_KEY;
-  if (!apiKey) return undefined;
+  const embed = createEmbedderFromEnv(env);
+  if (!embed) return undefined;
 
   return createQdrantIcdSearcher({
     qdrantUrl: env.QDRANT_URL,
     qdrantApiKey: env.QDRANT_API_KEY || undefined,
-    embed: createOpenAiEmbedder({
-      apiKey,
-      baseUrl: useCompat ? env.OPENAI_COMPATIBLE_BASE_URL : undefined,
-      model: env.EMBEDDING_MODEL || DEFAULT_EMBEDDING_MODEL,
-    }),
+    embed,
   });
 }

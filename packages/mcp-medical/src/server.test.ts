@@ -1,21 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
 import { createInProcessClient } from "./client.ts";
+import { deterministicUuid, fhirBundleOutputSchema } from "./fhir-bundle.ts";
+import { whoIcdCodeSchema } from "./icd-catalog.ts";
 import {
   createQdrantIcdSearcher,
   ingestFktpToQdrant,
   QDRANT_ICD_COLLECTION,
 } from "./qdrant-icd.ts";
-import { SERVER_NAME } from "./server.ts";
-
-interface SearchIcdResult {
-  candidates: {
-    code: string;
-    description: string;
-    indonesianName: string;
-    scope: "fktp_144" | "fktp_emergency_referral";
-    score: number;
-  }[];
-}
+import { searchIcd10OutputSchema, SERVER_NAME } from "./server.ts";
 
 function parseToolJson<T>(
   result: Awaited<ReturnType<Awaited<ReturnType<typeof createInProcessClient>>["callTool"]>>,
@@ -40,40 +32,40 @@ describe("mcp-medical server", () => {
         name: "search_icd10",
         arguments: { query: "panas tinggi 4 hari gusi berdarah nyeri ulu hati", limit: 5 },
       });
-      const dengue = parseToolJson<SearchIcdResult>(dengueRes);
+      const dengue = searchIcd10OutputSchema.parse(parseToolJson(dengueRes));
       expect(dengue.candidates.length).toBeGreaterThan(0);
       expect(dengue.candidates.length).toBeLessThanOrEqual(5);
       expect(dengue.candidates.some((c) => c.code === "A91" || c.code === "A90")).toBe(true);
       for (const c of dengue.candidates) {
-        expect(c.code).toMatch(/^[A-Z][0-9]{2}(\.[0-9A-Z])?$/);
+        expect(whoIcdCodeSchema.safeParse(c.code).success).toBe(true);
       }
 
       const utiRes = await client.callTool({
         name: "search_icd10",
         arguments: { query: "anyang-anyangan perih saat buang air kecil", limit: 5 },
       });
-      const uti = parseToolJson<SearchIcdResult>(utiRes);
+      const uti = searchIcd10OutputSchema.parse(parseToolJson(utiRes));
       expect(uti.candidates.some((c) => c.code === "N39.0")).toBe(true);
 
       const diarrheaRes = await client.callTool({
         name: "search_icd10",
         arguments: { query: "anak mencret cair 8 kali lemes", limit: 5 },
       });
-      const diarrhea = parseToolJson<SearchIcdResult>(diarrheaRes);
+      const diarrhea = searchIcd10OutputSchema.parse(parseToolJson(diarrheaRes));
       expect(diarrhea.candidates.some((c) => c.code === "A09")).toBe(true);
     } finally {
       await client.close();
     }
   });
 
-  it("search_icd10 with Qdrant hybrid searcher sends dense + sparse RRF prefetch query and maps candidates", async () => {
+  it("search_icd10 with Qdrant hybrid searcher sends dense + sparse RRF prefetch query and validates candidates", async () => {
     const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(
       new Response(
         JSON.stringify({
           result: {
             points: [
               {
-                id: 1,
+                id: deterministicUuid("icd10:A91"),
                 score: 0.91,
                 payload: {
                   code: "A91",
@@ -105,7 +97,7 @@ describe("mcp-medical server", () => {
         name: "search_icd10",
         arguments: { query: "demam berdarah gusi berdarah", limit: 3 },
       });
-      const parsed = parseToolJson<SearchIcdResult>(res);
+      const parsed = searchIcd10OutputSchema.parse(parseToolJson(res));
       expect(parsed.candidates).toEqual([
         {
           code: "A91",
@@ -134,21 +126,24 @@ describe("mcp-medical server", () => {
     }
   });
 
-  it("ingestFktpToQdrant creates collection with dense+sparse vectors and upserts points", async () => {
+  it("ingestFktpToQdrant creates dense+sparse collection, upserts stable UUID points, and tolerates 409 re-runs", async () => {
+    let call = 0;
     const fetchMock = vi.fn<typeof fetch>().mockImplementation(async () => {
-      return new Response(JSON.stringify({ status: "ok" }), {
-        status: 200,
+      call += 1;
+      // Simulate collection already existing (409) on first call, ok on upsert
+      const status = call === 1 ? 409 : 200;
+      return new Response(JSON.stringify({ status: status === 409 ? "already_exists" : "ok" }), {
+        status,
         headers: { "Content-Type": "application/json" },
       });
     });
     const embedMock = vi
       .fn<(texts: string[]) => Promise<number[][]>>()
-      .mockImplementation(async (texts) => texts.map(() => [0.5, 0.5]));
+      .mockImplementation(async (texts) => texts.map(() => [0.5, 0.25, 0.75]));
 
     const result = await ingestFktpToQdrant({
       qdrantUrl: "https://qdrant.example.test",
       qdrantApiKey: "test-key",
-      vectorSize: 2,
       embed: embedMock,
       fetchFn: fetchMock,
       entries: [
@@ -163,13 +158,35 @@ describe("mcp-medical server", () => {
     });
 
     expect(result).toEqual({ collection: QDRANT_ICD_COLLECTION, upsertedCount: 1 });
-    expect(fetchMock.mock.calls.length).toBeGreaterThanOrEqual(2);
-    const urls = fetchMock.mock.calls.map(([u]) => String(u));
-    expect(urls.some((u) => u.endsWith(`/collections/${QDRANT_ICD_COLLECTION}`))).toBe(true);
-    expect(urls.some((u) => u.includes(`/collections/${QDRANT_ICD_COLLECTION}/points`))).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+
+    const [createUrl, createInit] = fetchMock.mock.calls[0] ?? [];
+    expect(String(createUrl)).toBe(
+      `https://qdrant.example.test/collections/${QDRANT_ICD_COLLECTION}`,
+    );
+    expect(JSON.parse(String(createInit?.body))).toEqual({
+      vectors: { dense: { size: 3, distance: "Cosine" } },
+      sparse_vectors: { sparse: { modifier: "idf" } },
+    });
+
+    const [upsertUrl, upsertInit] = fetchMock.mock.calls[1] ?? [];
+    expect(String(upsertUrl)).toBe(
+      `https://qdrant.example.test/collections/${QDRANT_ICD_COLLECTION}/points?wait=true`,
+    );
+    const upsertBody = JSON.parse(String(upsertInit?.body)) as {
+      points: {
+        id: string;
+        vector: { dense: number[]; sparse: { indices: number[]; values: number[] } };
+        payload: { code: string };
+      }[];
+    };
+    expect(upsertBody.points[0]?.id).toBe(deterministicUuid("icd10:J06.9"));
+    expect(upsertBody.points[0]?.vector.dense).toEqual([0.5, 0.25, 0.75]);
+    expect(upsertBody.points[0]?.vector.sparse.indices.length).toBeGreaterThan(0);
+    expect(upsertBody.points[0]?.payload.code).toBe("J06.9");
   });
 
-  it("build_fhir_bundle produces a SATUSEHAT-shaped FHIR R4 Bundle with Composition, Encounter, and Condition", async () => {
+  it("build_fhir_bundle produces a validated SATUSEHAT FHIR R4 Bundle with RFC 4122 UUIDs", async () => {
     const client = await createInProcessClient();
     try {
       const res = await client.callTool({
@@ -195,31 +212,27 @@ describe("mcp-medical server", () => {
         },
       });
 
-      const { bundle } = parseToolJson<{
-        bundle: {
-          resourceType: string;
-          type: string;
-          entry: {
-            fullUrl: string;
-            resource: {
-              resourceType: string;
-              code?: { coding?: { system?: string; code?: string }[] };
-              section?: { title?: string }[];
-            };
-          }[];
-        };
-      }>(res);
+      const { bundle } = fhirBundleOutputSchema.parse(parseToolJson(res));
 
       expect(bundle.resourceType).toBe("Bundle");
       expect(bundle.type).toBe("document");
       expect(bundle.entry[0]?.resource.resourceType).toBe("Composition");
       expect(bundle.entry.some((e) => e.resource.resourceType === "Encounter")).toBe(true);
-      const condition = bundle.entry.find((e) => e.resource.resourceType === "Condition")?.resource;
-      expect(condition?.code?.coding?.[0]).toMatchObject({
+
+      const conditionEntry = bundle.entry.find((e) => e.resource.resourceType === "Condition");
+      if (conditionEntry?.resource.resourceType !== "Condition") {
+        throw new Error("Expected a Condition resource in bundle");
+      }
+      expect(conditionEntry.resource.code.coding[0]).toMatchObject({
         system: "http://hl7.org/fhir/sid/icd-10",
         code: "J06.9",
       });
-      expect(bundle.entry[0]?.resource.section?.map((s) => s.title)).toEqual([
+
+      const composition = bundle.entry[0]?.resource;
+      if (composition?.resourceType !== "Composition") {
+        throw new Error("Expected Composition as first bundle entry");
+      }
+      expect(composition.section.map((s) => s.title)).toEqual([
         "Subjective",
         "Objective",
         "Assessment",

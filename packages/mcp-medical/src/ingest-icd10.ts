@@ -7,7 +7,7 @@
  */
 import { z } from "zod";
 import { loadFktpCatalog } from "./icd-catalog.ts";
-import { createOpenAiEmbedder, DEFAULT_EMBEDDING_MODEL, ingestFktpToQdrant } from "./qdrant-icd.ts";
+import { createEmbedderFromEnv, ingestFktpToQdrant } from "./qdrant-icd.ts";
 
 const env = z
   .object({
@@ -20,9 +20,8 @@ const env = z
   })
   .parse(process.env);
 
-const useCompat = Boolean(env.OPENAI_COMPATIBLE_BASE_URL && env.OPENAI_COMPATIBLE_API_KEY);
-const apiKey = useCompat ? env.OPENAI_COMPATIBLE_API_KEY : env.OPENAI_API_KEY;
-if (!apiKey) {
+const embed = createEmbedderFromEnv(env);
+if (!embed) {
   console.error(
     "Missing embedding API key: set OPENAI_API_KEY (or OPENAI_COMPATIBLE_BASE_URL + OPENAI_COMPATIBLE_API_KEY).",
   );
@@ -30,12 +29,6 @@ if (!apiKey) {
 }
 
 const entries = loadFktpCatalog();
-const embed = createOpenAiEmbedder({
-  apiKey,
-  baseUrl: useCompat ? env.OPENAI_COMPATIBLE_BASE_URL || undefined : undefined,
-  model: env.EMBEDDING_MODEL || DEFAULT_EMBEDDING_MODEL,
-});
-
 console.log(`Ingesting ${entries.length} FKTP WHO ICD-10 records into ${env.QDRANT_URL}…`);
 const result = await ingestFktpToQdrant({
   qdrantUrl: env.QDRANT_URL,
