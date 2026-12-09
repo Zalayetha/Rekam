@@ -16,6 +16,7 @@
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
     "eval": "pnpm --filter @rekam/evals eval",
     "eval:sync": "pnpm --filter @rekam/evals sync-datasets",
+    "rag:ingest": "pnpm --filter @rekam/rag ingest:icd10",
     "db:generate": "pnpm --filter @rekam/db generate",
     "db:migrate": "pnpm --filter @rekam/db migrate",
     "prepare": "husky"

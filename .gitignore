@@ -20,3 +20,9 @@ playwright/.cache/
 
 .DS_Store
 .neon
+
+# raw reference PDFs (generated JSON is committed instead)
+packages/mcp-medical/data/*.pdf
+packages/mcp-medical/data/raw/
+packages/rag/data/*.pdf
+packages/rag/data/raw/
