@@ -1,0 +1,2187 @@
+[
+  {
+    "code": "A01.0",
+    "description": "Typhoid fever",
+    "indonesianName": "Demam Tifoid (Tipes)",
+    "synonyms": [
+      "tipes",
+      "tifoid",
+      "demam sore malam",
+      "lidah pahit",
+      "susah bab",
+      "demam 6 hari",
+      "▪ Demam turun naik terutama sore dan malam hari dengan pola intermiten dan kenaikan suhu step- ladder. Demam tinggi dapatterjadi terus menerus (demam kontinu) hingga minggu kedua. ▪ Sakit kepala (pusing-pusing) yang sering dirasakan di area"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "A06.0",
+    "description": "Acute amoebic dysentery",
+    "indonesianName": "Disentri Basiler Dan Disentri Amuba",
+    "synonyms": [
+      "• Sakit perut terutama sebelah kiri dan buang air besar encer secara terus menerus bercampur lendir dan darah • Muntah-muntah • Sakit kepala • Bentuk yang berat (fulminating cases) biasanya disebabkan oleh S. dysentriae dengan gejalanya tim"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "A09",
+    "description": "Other gastroenteritis and colitis of infectious and unspecified origin",
+    "indonesianName": "Gastroenteritis Akut (Diare Akut)",
+    "synonyms": [
+      "diare",
+      "mencret",
+      "bab cair",
+      "mulas",
+      "muntaber",
+      "dehidrasi",
+      "mata cekung",
+      "lemes anak",
+      "tidak mau minum"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "A15",
+    "description": "Respiratory tuberculosis, bacteriologically and histologically confirmed",
+    "indonesianName": "Tuberkulosis (TB)",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "A16",
+    "description": "Respiratory tuberculosis, not confirmed bacteriologically or histologically",
+    "indonesianName": "Tuberkulosis (TB)",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "A18.4",
+    "description": "Tuberculosis of skin and subcutaneous tissue",
+    "indonesianName": "Skrofuloderma",
+    "synonyms": [
+      "Skrofuloderma biasanya dimulai dengan pembesaran kelenjar getah bening tanpa tanda-tanda radang akut. Mula-mula hanya beberapa kelenjar diserang, lalu makin banyak sampai terjadi abses memecah dan menjadi fistel kemudian meluas menjadi ulku"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "A27.9",
+    "description": "Leptospirosis, unspecified",
+    "indonesianName": "Leptospirosis",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "A30",
+    "description": "Leprosy [Hansen disease]",
+    "indonesianName": "Lepra",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "A33",
+    "description": "Tetanus Neonatorum",
+    "indonesianName": "Tetanus Neonatorum",
+    "synonyms": [
+      "Gejala klinis timbul setelah toksin mencapai susunan saraf. Masa inkubasi umumnya berkisar antara 3-10 hari. Trismus akibat spasme otot masseter ditemukan pada lebih dari separuh penderita, diikuti kekauan otot leher, kesulitan menelan dan "
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "A35",
+    "description": "Other tetanus",
+    "indonesianName": "Tetanus",
+    "synonyms": [
+      "Manifestasi klinis tetanus bervariasi dari kekakuan otot setempat, trismus, sampai kejang yang hebat. Manifestasi klinis tetanus terdiri atas 4 macam yaitu: a. Tetanus lokal Gejalanya meliputi kekakuan dan spasme yang menetap disertai rasa "
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "A46",
+    "description": "Erysipelas",
+    "indonesianName": "Erisipelas",
+    "synonyms": [
+      "Terdapat gejala konstitusi seperti demam dan malaise sebelum terjadinya lesi pada kulit. Gejala umum pada lesi didapatkan gatal, rasa terbakar, nyeri dan bengkak. Didahului trauma atau riwayat faringitis."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "A51",
+    "description": "Early syphilis",
+    "indonesianName": "SIFILIS",
+    "synonyms": [
+      "Pada afek primer, keluhan hanya berupa lesi tanpa nyeri di bagian predileksi. Pada sifilis sekunder, gejalanya antara lain: • Ruam atau beruntus pada kulit, dan dapat menjadi luka, merah atau coklat kemerahan, ukuran dapat bervariasi, di ma"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "A51.0",
+    "description": "Primary genital syphilis",
+    "indonesianName": "SIFILIS",
+    "synonyms": [
+      "Pada afek primer, keluhan hanya berupa lesi tanpa nyeri di bagian predileksi. Pada sifilis sekunder, gejalanya antara lain: • Ruam atau beruntus pada kulit, dan dapat menjadi luka, merah atau coklat kemerahan, ukuran dapat bervariasi, di ma"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "A52",
+    "description": "Late syphilis",
+    "indonesianName": "SIFILIS",
+    "synonyms": [
+      "Pada afek primer, keluhan hanya berupa lesi tanpa nyeri di bagian predileksi. Pada sifilis sekunder, gejalanya antara lain: • Ruam atau beruntus pada kulit, dan dapat menjadi luka, merah atau coklat kemerahan, ukuran dapat bervariasi, di ma"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "A53.9",
+    "description": "Syphilis, unspecified",
+    "indonesianName": "SIFILIS",
+    "synonyms": [
+      "Pada afek primer, keluhan hanya berupa lesi tanpa nyeri di bagian predileksi. Pada sifilis sekunder, gejalanya antara lain: • Ruam atau beruntus pada kulit, dan dapat menjadi luka, merah atau coklat kemerahan, ukuran dapat bervariasi, di ma"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "A54.9",
+    "description": "Gonococcal infection, unspecified",
+    "indonesianName": "Gonore",
+    "synonyms": [
+      "Keluhan utama berhubungan erat dengan infeksi pada organ genital yang terkena. Pada pria, keluhan tersering adalah kencing nanah. Gejala diawali oleh rasa panas dan gatal di distal uretra, disusul dengan disuria, polakisuria dan keluarnya n"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "A66.0",
+    "description": "Initial lesions of yaws",
+    "indonesianName": "Frambusia/Yaws/Patek",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "A82.9",
+    "description": "Rabies, Unspecified",
+    "indonesianName": "Rabies",
+    "synonyms": [],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "A90",
+    "description": "Dengue fever [classical dengue]",
+    "indonesianName": "Demam Dengue",
+    "synonyms": [
+      "demam dengue",
+      "dbd",
+      "panas tinggi",
+      "nyeri belakang mata",
+      "pegal sendi",
+      "demam 3 hari",
+      "• Demam tinggi, mendadak, terus menerus selama 2 – 7 hari. • Manifestasi perdarahan, seperti: bintik-bintik merah di kulit, mimisan, gusi berdarah, muntah berdarah, atau buang air besar berdarah. • Gejala nyeri kepala, mialgia, artralgia, n"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "A91",
+    "description": "Dengue haemorrhagic fever",
+    "indonesianName": "Demam Berdarah Dengue (DBD)",
+    "synonyms": [
+      "demam berdarah",
+      "dbd",
+      "panas tinggi",
+      "gusi berdarah",
+      "mimisan",
+      "nyeri ulu hati",
+      "nyeri perut",
+      "muntah berulang",
+      "bintik merah",
+      "fase kritis",
+      "tangan dingin",
+      "• Demam tinggi, mendadak, terus menerus selama 2 – 7 hari. • Manifestasi perdarahan, seperti: bintik-bintik merah di kulit, mimisan, gusi berdarah, muntah berdarah, atau buang air besar berdarah. • Gejala nyeri kepala, mialgia, artralgia, n"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "B00.9",
+    "description": "Herpesviral infection, unspecified",
+    "indonesianName": "Herpes Simpleks",
+    "synonyms": [
+      "Infeksi primer HSV-1 biasanya terjadi pada anak dan subklinis pada 90% kasus, biasanya ditemukan perioral. Pada 10% sisanya, dapat terjadi gingivostomatitis akut. Infeksi primer HSV-2 terjadi setelah kontak seksual pada remaja dan dewasa, m"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B01.9",
+    "description": "Varicella without complication (Varicella NOS)",
+    "indonesianName": "Varisela",
+    "synonyms": [
+      "Demam, malaise, dan nyeri kepala. Kemudian disusul timbulnya lesi kulit berupa papul eritem yang dalam waktu beberapa jam berubah menjadi vesikel. Biasanya disertai rasa gatal."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B02.9",
+    "description": "Zoster without complication",
+    "indonesianName": "Herpes Zoster",
+    "synonyms": [
+      "Nyeri radikular dan gatal terjadi sebelum erupsi. Keluhan dapat disertai dengan gejala prodromal sistemik berupa demam, pusing, dan malaise. Setelah itu timbul gejala kulit kemerahan yang dalam waktu singkat menjadi vesikel berkelompok deng"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B05.9",
+    "description": "Measles without complication (Measles NOS)",
+    "indonesianName": "Morbili",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B07",
+    "description": "Viral warts",
+    "indonesianName": "VERUKA VULGARIS",
+    "synonyms": ["Adanya kutil pada kulit dan mukosa."],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B08.1",
+    "description": "Molluscum contagiosum",
+    "indonesianName": "Moluskum Kontagiosum",
+    "synonyms": [
+      "Adanya kelainan kulit berupa papul miliar. Masa inkubasi berlangsung satu sampai beberapa minggu."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B15",
+    "description": "Acute Hepatitis A",
+    "indonesianName": "Hepatitis A",
+    "synonyms": [
+      "a. Demam b. Mata dan kulit kuning c. Penurunan nafsu makan d. Nyeri otot dan sendi e. Lemah, letih, dan lesu. f. Mual dan muntah g. Warna urine seperti teh h. Tinja seperti dempul"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B16",
+    "description": "Acute Hepatitis B",
+    "indonesianName": "Hepatitis A",
+    "synonyms": [
+      "a. Umumnya tidak menimbulkan gejala terutama pada anak-anak. b. Gejala timbul apabila seseorang telah terinfeksi sela ma 6 minggu, antara lain: 1) gangguan gastrointestinal, seperti: malaise, anoreksia, mual dan muntah; 2) gejala flu: batuk"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "B26",
+    "description": "Mumps",
+    "indonesianName": "Parotitis",
+    "synonyms": [
+      "• Parotitis mumps • Pembengkakan pada area di depan telinga hingga rahang bawah • Bengkak berlangsung tiba-tiba • Rasa nyeri pada area yang bengkak • Onset akut, biasanya < 7 hari • Gejala konstitusional: malaise, anoreksia, demam • Biasany"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B34.2",
+    "description": "Corona Virus Infection, unspecified",
+    "indonesianName": "Corona Virus Disease 2019 (COVID-19)",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B35",
+    "description": "Dermatophytosis",
+    "indonesianName": "DERMATOFITOSIS",
+    "synonyms": [
+      "Pada sebagian besar infeksi dermatofita, pasien datang dengan bercak merah bersisik yang gatal. Adanya riwayat kontak dengan orang yang mengalami dermatofitosis."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B35.0",
+    "description": "Tinea barbae and tinea Capitis",
+    "indonesianName": "DERMATOFITOSIS",
+    "synonyms": [
+      "Pada sebagian besar infeksi dermatofita, pasien datang dengan bercak merah bersisik yang gatal. Adanya riwayat kontak dengan orang yang mengalami dermatofitosis."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B35.1",
+    "description": "Tinea unguium",
+    "indonesianName": "DERMATOFITOSIS",
+    "synonyms": [
+      "Pada sebagian besar infeksi dermatofita, pasien datang dengan bercak merah bersisik yang gatal. Adanya riwayat kontak dengan orang yang mengalami dermatofitosis."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B35.2",
+    "description": "Tinea manuum",
+    "indonesianName": "DERMATOFITOSIS",
+    "synonyms": [
+      "Pada sebagian besar infeksi dermatofita, pasien datang dengan bercak merah bersisik yang gatal. Adanya riwayat kontak dengan orang yang mengalami dermatofitosis."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B35.3",
+    "description": "Tinea pedis",
+    "indonesianName": "Tinea Pedis (Kutu Air)",
+    "synonyms": [
+      "kutu air",
+      "jamur kaki",
+      "sela jari kaki gatal",
+      "kulit kaki mengelupas",
+      "tinea pedis",
+      "Pada sebagian besar infeksi dermatofita, pasien datang dengan bercak merah bersisik yang gatal. Adanya riwayat kontak dengan orang yang mengalami dermatofitosis."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B35.4",
+    "description": "Tinea corporis",
+    "indonesianName": "Tinea Korporis (Kurap Badan)",
+    "synonyms": [
+      "kurap",
+      "jamur kulit",
+      "ruam merah melingkar",
+      "bersisik",
+      "gatal berkeringat",
+      "tinea",
+      "Pada sebagian besar infeksi dermatofita, pasien datang dengan bercak merah bersisik yang gatal. Adanya riwayat kontak dengan orang yang mengalami dermatofitosis."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B35.5",
+    "description": "Tinea imbricate",
+    "indonesianName": "DERMATOFITOSIS",
+    "synonyms": [
+      "Pada sebagian besar infeksi dermatofita, pasien datang dengan bercak merah bersisik yang gatal. Adanya riwayat kontak dengan orang yang mengalami dermatofitosis."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B35.6",
+    "description": "Tinea cruris",
+    "indonesianName": "DERMATOFITOSIS",
+    "synonyms": [
+      "Pada sebagian besar infeksi dermatofita, pasien datang dengan bercak merah bersisik yang gatal. Adanya riwayat kontak dengan orang yang mengalami dermatofitosis."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B35.8",
+    "description": "Other dermatophytoses",
+    "indonesianName": "DERMATOFITOSIS",
+    "synonyms": [
+      "Pada sebagian besar infeksi dermatofita, pasien datang dengan bercak merah bersisik yang gatal. Adanya riwayat kontak dengan orang yang mengalami dermatofitosis."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B36.0",
+    "description": "Pityriasis versicolor",
+    "indonesianName": "PITIRIASIS VERSIKOLOR/ TINEA VERSIKOLOR",
+    "synonyms": [
+      "Pasien pada umumnya datang berobat karena tampak bercak putih pada kulitnya. Keluhan gatal ringan muncul terutama saat berkeringat, namun sebagian besar pasien asimptomatik."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B37.9",
+    "description": "Candidiasis unspecified",
+    "indonesianName": "Kandidiasis Mulut",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B54",
+    "description": "Unspecified malaria",
+    "indonesianName": "Malaria",
+    "synonyms": [
+      "Demam hilang timbul, pada saat demam hilang disertai dengan menggigil, berkeringat, dapat disertai dengan sakit kepala, nyeri otot dan persendian, nafsu makan menurun, sakit perut, mual muntah, dan diare."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B68.9",
+    "description": "Taeniasis",
+    "indonesianName": "Taeniasis",
+    "synonyms": [
+      "Gejala klinis taeniasis sangat bervariasi dan tidak khas. Sebagian kasus tidak menunjukkan gejala (asimptomatis). Gejala klinis dapat timbul sebagai akibat iritasi mukosa usus atau toksin yang dihasilkan cacing. Gejala tersebut antara lain:"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B70",
+    "description": "Lymphadenitis Acute",
+    "indonesianName": "Limfadenitis",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B74",
+    "description": "Filariasis",
+    "indonesianName": "Filariasis",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B74.0",
+    "description": "Filariasis due to Wuchereria bancrofti",
+    "indonesianName": "Filariasis",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B74.1",
+    "description": "Filariasis due to Brugia malayi",
+    "indonesianName": "Filariasis",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B74.2",
+    "description": "Filariasis due to Brugia timori",
+    "indonesianName": "Filariasis",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B76.9",
+    "description": "Hookworm disease, unspecified",
+    "indonesianName": "CUTANEUS LARVA MIGRANS",
+    "synonyms": [
+      "Pasien mengeluh gatal dan panas pada tempat infeksi. Pada awal infeksi, lesi berbentuk papul yang kemudian diikuti dengan lesi berbentuk linear atau berkelok-kelok yang terus menjalar memanjang. Keluhan dirasakan muncul sekitar empat hari s"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B78.9",
+    "description": "Strongyloidiasis",
+    "indonesianName": "Strongiloidiasis",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B85.0",
+    "description": "Pediculosis due to Pediculus humanus capitis",
+    "indonesianName": "Pedikulosis Kapitis",
+    "synonyms": [
+      "Gejala yang paling sering timbul adalah gatal di kepala akibat reaksi hipersensitivitas terhadap saliva kutu saat makan maupun terhadap feses kutu. Gejala dapat pula asimptomatik"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B85.3",
+    "description": "Pthiriasis",
+    "indonesianName": "Pedikulosis Pubis",
+    "synonyms": [
+      "Gatal di daerah pubis dan sekitarnya, dapat meluas sampai ke daerah abdomen dan dada. Gejala patognomonik lainnya adalah adanya black dot yaitu bercak-bercak hitam yang tampak jelas pada celana dalam berwarna putih yang dilihat penderita pa"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "B86",
+    "description": "Scabies",
+    "indonesianName": "Skabies (Kudis)",
+    "synonyms": [
+      "skabies",
+      "kudis",
+      "gatal malam hari",
+      "sela jari tangan gatal",
+      "asrama",
+      "menular sekamar"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "D17.9",
+    "description": "Benign lipomatous neoplasm",
+    "indonesianName": "LIPOMA",
+    "synonyms": [
+      "Benjolan di kulit tanpa disertai nyeri. Biasanya tanpa gejala apa-apa (asimptomatik). Hanya dikeluhkan timbulnya benjolan yang membesar perlahan dalam waktu yang lama. Bisa menimbulkan gejala nyeri jika tumbuh dengan menekan saraf. Untuk te"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "D50",
+    "description": "Iron deficiency anaemia",
+    "indonesianName": "Anemia Defisiensi Besi Pada Kehamilan",
+    "synonyms": [
+      "• Badan lemah, lesu • Mudah lelah • Mata berkunang-kunang • Tampak pucat • Telinga mendenging • Pica: keinginan untuk memakan bahan-bahan yang tidak lazim"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "D50.9",
+    "description": "Iron deficiency anaemia, unspecified",
+    "indonesianName": "Anemia Defisiensi Besi",
+    "synonyms": ["anemia", "kurang darah", "hb rendah", "cepat lelah", "lesu", "haid deras"],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "E05.9",
+    "description": "Tirotoksikosis unspecified",
+    "indonesianName": "Tirotoksikosis",
+    "synonyms": [
+      "Pasien dengan tirotoksikosis memiliki gejala antara lain: • Berdebar-debar • Tremor • Iritabilitas • Intoleran terhadap panas • Keringat berlebihan • Penurunan berat badan • Peningkatan rasa lapar (nafsu makan bertambah) • Diare • Gangguan "
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "E11",
+    "description": "Non-insulin-dependent diabetes mellitus",
+    "indonesianName": "Diabetes Mellitus Tipe 2",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "E11.9",
+    "description": "Non-insulin-dependent diabetes mellitus without complications",
+    "indonesianName": "Diabetes Melitus Tipe 2",
+    "synonyms": [
+      "diabetes",
+      "kencing manis",
+      "gula darah tinggi",
+      "sering haus",
+      "metformin",
+      "dm tipe 2"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "E16.2",
+    "description": "hypoglycaemia unspecified",
+    "indonesianName": "Hipoglikemia",
+    "synonyms": [
+      "Tanda dan gejala hipoglikemia dapat bervariasi pada setiap individu dari yang ringan sampai berat, sebagai berikut: a. Rasa gemetar b. Perasaan lapar c. Pusing d. Keringat dingin e. Jantung berdebar f. Gelisah g. Penurunan kesadaran bahkan "
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "E40",
+    "description": "Kwashiorkor b",
+    "indonesianName": "Malnutrisi Energi Protein (MEP)",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "E41",
+    "description": "Nutritional marasmus c",
+    "indonesianName": "Malnutrisi Energi Protein (MEP)",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "E42",
+    "description": "Marasmic Kwashiorkor d",
+    "indonesianName": "Malnutrisi Energi Protein (MEP)",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "E44",
+    "description": "protein energy malnutrition of moderate and mild degree e",
+    "indonesianName": "Malnutrisi Energi Protein (MEP)",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "E45",
+    "description": "Retarded Development Following Protein-Energy Malnutrition. Include Nutritional Short Stature/ Nutritional Stunting/ Physical Retardation Due To Malnutrition",
+    "indonesianName": "STUNTING",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "E66.9",
+    "description": "obesity unspecified",
+    "indonesianName": "Obesitas",
+    "synonyms": [
+      "Biasanya pasien datang bukan dengan keluhan kelebihan berat badan namun dengan adanya gejala dari risiko kesehatan yang timbul. Penyebab • Ketidakseimbangnya asupan energi dengan tingkatan aktifitas fisik. • Faktor-faktor yang harus diperti"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "E78.5",
+    "description": "Hyperlipidaemia, unspecified",
+    "indonesianName": "Dislipidemia (Kolesterol Tinggi)",
+    "synonyms": [
+      "kolesterol tinggi",
+      "dislipidemia",
+      "ldl tinggi",
+      "hiperkolesterolemia",
+      "Pada umumnya dislipidemia tidak bergejala dan biasanya ditemukan pada saat pasien melakukan pemeriksaan rutin kesehatan (medical check-up)."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "E79.0",
+    "description": "Hyperuricemia without signs of inflammatory arthritis and tophaceous disease",
+    "indonesianName": "Hiperurisemia-Gout Arthritis",
+    "synonyms": [
+      "• Bengkak pada sendi • Nyeri sendi yang mendadak, biasanya timbul pada malam hari. • Bengkak disertai rasa panas dan kemerahan. • Demam, menggigil, dan nyeri badan. Apabila serangan pertama, 90% kejadian hanya pada 1 sendi dan keluhan dapat"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "F03",
+    "description": "91 Unspecified Dementia with Behavioral Distrubance",
+    "indonesianName": "Demensia",
+    "synonyms": [],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "F20",
+    "description": "Chronic Psychotic Disorder",
+    "indonesianName": "Gangguan Psikotik",
+    "synonyms": [
+      "Pasien mungkin datang dengan keluhan: • Sulit berpikir/sulit berkonsentrasi • Tidak dapat tidur, tidak mau makan • Perasaan gelisah, tidak dapat tenang, ketakutan • Bicara kacau yang tidak dapat dimengerti • Mendengar suara orang yang tidak"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "F20.0",
+    "description": "Skizofrenia paranoid •",
+    "indonesianName": "Gangguan Skizofrenia Tanpa Penyulit",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "F20.1",
+    "description": "Skizofrenia hebefrenik •",
+    "indonesianName": "Gangguan Skizofrenia Tanpa Penyulit",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "F20.2",
+    "description": "Skizofrenia katatonik •",
+    "indonesianName": "Gangguan Skizofrenia Tanpa Penyulit",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "F20.3",
+    "description": "Skizofrenia tak terinci •",
+    "indonesianName": "Gangguan Skizofrenia Tanpa Penyulit",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "F20.4",
+    "description": "Depresi pasca skizofrenia •",
+    "indonesianName": "Gangguan Skizofrenia Tanpa Penyulit",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "F20.5",
+    "description": "Skizofrenia residual •",
+    "indonesianName": "Gangguan Skizofrenia Tanpa Penyulit",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "F20.6",
+    "description": "Skizofrenia simpleks •",
+    "indonesianName": "Gangguan Skizofrenia Tanpa Penyulit",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "F32.0",
+    "description": "Major depressive disorder, single episode, mild",
+    "indonesianName": "Gangguan Depresi Ringan-Sedang",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "F32.1",
+    "description": "Major depressive disorder, single episode, moderate",
+    "indonesianName": "Gangguan Depresi Ringan-Sedang",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "F32.2",
+    "description": "Severe depressive episode without psychotic symptoms",
+    "indonesianName": "Episode Depresif Berat",
+    "synonyms": [
+      "depresi berat",
+      "putus asa",
+      "ide bunuh diri",
+      "mengakhiri hidup",
+      "insomnia berat",
+      "hampa"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "F41.2",
+    "description": "Mixed anxiety and depressive disorder",
+    "indonesianName": "Gangguan Campuran Anxietas Dan Depresi",
+    "synonyms": [],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "F45.9",
+    "description": "Somatoform Disorder",
+    "indonesianName": "Gangguan Somatoform",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "F51",
+    "description": "Non-Organic Sleep Disorder",
+    "indonesianName": "Gangguan Tidur Non Organik",
+    "synonyms": [],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "G03.9",
+    "description": "Meningitis, unspecified",
+    "indonesianName": "Meningitis",
+    "synonyms": [
+      "meningitis",
+      "demam tinggi leher kaku",
+      "kaku kuduk",
+      "sakit kepala hebat",
+      "silau berat",
+      "fotofobia"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "G40.9",
+    "description": "Epilepsy, unspecified",
+    "indonesianName": "EPILEPSI",
+    "synonyms": [],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "G43.9",
+    "description": "Migraine, unspecified",
+    "indonesianName": "Migrain",
+    "synonyms": [
+      "migrain",
+      "sakit kepala sebelah",
+      "nyeri kepala berdenyut",
+      "sensitif cahaya",
+      "Suatu serangan migren dapat menyebabkan sebagian atau seluruh tanda dan gejala, sebagai berikut: • Nyeri moderat sampai berat, kebanyakan penderita migren merasakan nyeri hanya pada satu sisi kepala, namun sebagian merasakan nyeri pada kedu"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "G44.2",
+    "description": "Tension-type headache",
+    "indonesianName": "Nyeri Kepala Tipe Tegang (Tension Headache)",
+    "synonyms": [
+      "sakit kepala seperti diikat",
+      "tension headache",
+      "kepala berat bilateral",
+      "tegang leher",
+      "lembur laptop",
+      "Pasien datang dengan keluhan nyeri yang tersebar secara difus dan sifat nyerinya mulai dari ringan hingga sedang. Nyeri kepala tegang otot biasanya berlangsung selama 30 menit hingga 1 minggu penuh. Nyeri bisa dirasakan kadang-kadang atau t"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "G45.9",
+    "description": "Transient cerebral ischaemic attack, unspecified",
+    "indonesianName": "TRANSIENT ISCHEMIC ATTACK (TIA)",
+    "synonyms": [],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "G51.0",
+    "description": "Bells’ palsy",
+    "indonesianName": "Bells’ Palsy",
+    "synonyms": [
+      "Pasien datang dengan keluhan: • Paralisis otot fasialis atas dan bawah unilateral, dengan onset akut (periode 48 jam) • Nyeri auricular posterior atau otalgia, ipsilateral • Peningkatan produksi air mata (epifora), yang diikuti penurunan pr"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "H00.0",
+    "description": "Hordeolum and other deep inflammation of eyelid",
+    "indonesianName": "Hordeolum",
+    "synonyms": [
+      "Pasien datang dengan keluhan kelopak yang bengkak disertai rasa sakit. Gejala utama hordeolum adalah kelopak yang bengkak dengan rasa sakit dan mengganjal, merah dan nyeri bila ditekan, serta perasaan tidak nyaman dan sensasi terbakar pada "
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "H01.0",
+    "description": "Blepharitis",
+    "indonesianName": "Blefaritis",
+    "synonyms": [
+      "• Gatal pada tepi kelopak mata • Rasa panas pada tepi kelopak mata • Merah/hiperemia pada tepi kelopak mata • Terbentuk sisik yang keras dan krusta terutama di sekitar dasar bulu mata • Kadang disertai kerontokan bulu mata (madarosis), puti"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "H02",
+    "description": "Entropion and trichiasis of eyelid",
+    "indonesianName": "Trikiasis",
+    "synonyms": [
+      "• Keluhan pasien dapat bermacam-macam, misalnya: mata berair, rasa mengganjal, silau bila terpapar cahaya, atau kelilipan. Penglihatan dapat terganggu bila sudah timbul ulkus pada kornea. • Keluhan dapat dialami pada satu atau kedua mata. •"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "H04.1",
+    "description": "Otherdisorders of lacrimal gland",
+    "indonesianName": "Mata Kering/Dry Eye",
+    "synonyms": [
+      "Pasien datang dengan keluhan mata terasa gatal dan seperti berpasir. Keluhan dapat disertai sensasi terbakar, merah, perih dan silau. Pasien seringkali menyadari bahwa gejala terasa makin berat di akhir hari (sore/malam)."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "H10.1",
+    "description": "Acute atopic conjunctivitis",
+    "indonesianName": "Konjungtivitis",
+    "synonyms": [
+      "Pasien datang dengan keluhan mata merah, rasa mengganjal, gatal dan berair, kadang disertai sekret. Keluhan tidak disertai penurunan tajam penglihatan."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "H10.9",
+    "description": "Conjunctivitis, unspecified",
+    "indonesianName": "Konjungtivitis Akut",
+    "synonyms": [
+      "mata merah",
+      "belekan kuning",
+      "konjungtivitis",
+      "sakit mata",
+      "mata lengket",
+      "Pasien datang dengan keluhan mata merah, rasa mengganjal, gatal dan berair, kadang disertai sekret. Keluhan tidak disertai penurunan tajam penglihatan."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "H15.1",
+    "description": "Episcleritis",
+    "indonesianName": "Episkleritis",
+    "synonyms": [
+      "• Mata merah merupakan gejala utama atau satu- satunya • Tidak ada gangguan dalam ketajaman penglihatan • Keluhan penyerta lain, misalnya: rasa kering, nyeri, mengganjal, atau berair. Keluhan-keluhan tersebut bersifat ringan dan tidak mengg"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "H21.0",
+    "description": "Hyphaema",
+    "indonesianName": "Hifema",
+    "synonyms": [
+      "a. Nyeri pada mata b. Penglihatan terganggu (bila darah menutupi aksis visual) c. Fotofobia/silau Faktor Risiko a. Hifema akibat trauma sering ditemui pada laki-laki usia muda b. Hifema spontan disebabkan oleh neovaskularisasi iris (seperti"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "H26.9",
+    "description": "Cataract, unspecified",
+    "indonesianName": "Katarak Pada Pasien Dewasa",
+    "synonyms": [
+      "Pasien datang dengan keluhan penglihatan menurun secara perlahan seperti tertutup asap/kabut. Keluhan disertai ukuran kacamata semakin bertambah, silau, dan sulit membaca."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "H36.0",
+    "description": "Diabetic retinopathy",
+    "indonesianName": "Retinopati Diabetik",
+    "synonyms": [
+      "a. Tidak ada keluhan penglihatan b. Penglihatan buram terjadi terutama bila terjadi edema makula c. Floaters atau penglihatan mendadak terhalang akibat komplikasi perdarahan vitreus dan / atau ablasio retina traksional"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "H40.2",
+    "description": "Primary angle-closure glaucoma",
+    "indonesianName": "Glaukoma Akut",
+    "synonyms": [
+      "• Mata merah • Tajam penglihatan turun mendadak • Rasa sakit atau nyeri pada mata yang dapat menjalar ke kepala • Mual dan muntah (pada tekanan bola mata yang sangat tinggi)"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "H52.0",
+    "description": "Hypermetropia ringan",
+    "indonesianName": "Hipermetropia",
+    "synonyms": [
+      "• Penglihatan kurang jelas untuk objek yang dekat. • Sakit kepala terutama daerah frontal dan makin kuat pada penggunaan mata yang lama dan membaca dekat. Penglihatan tidak enak (asthenopia akomodatif = eye strain) terutama bila melihat pad"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "H52.1",
+    "description": "Myopia",
+    "indonesianName": "Miopia Ringan",
+    "synonyms": [
+      "Penglihatan kabur bila melihat jauh, mata cepat lelah, pusing dan mengantuk, cenderung memicingkan mata bila melihat jauh. Tidak terdapat riwayat kelainan sistemik, seperti diabetes mellitus, hipertensi, serta buta senja."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "H52.2",
+    "description": "Astigmatisme",
+    "indonesianName": "Astigmatisme",
+    "synonyms": [
+      "Pasien biasanya datang dengan keluhan penglihatan kabur dan sedikit distorsi yang kadang juga menimbulkan sakit kepala. Pasien memicingkan mata, atau head tilt untuk dapat melihat lebih jelas."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "H52.4",
+    "description": "Presbyopia",
+    "indonesianName": "Presbiopia",
+    "synonyms": [
+      "• Penglihatan kabur ketika melihat dekat. • Gejala lainnya, setelah membaca mata terasa lelah, berair, dan sering terasa perih. • Membaca dilakukan dengan menjauhkan kertas yang dibaca. • Terdapat gangguan pekerjaan terutama pada malam hari"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "H53.6",
+    "description": "Night blindness",
+    "indonesianName": "Buta Senja",
+    "synonyms": [
+      "Penglihatan menurun pada malam hari atau pada keadaan gelap, sulit beradaptasi pada cahaya yang redup. Pada defisiensi vitamin A, buta senja merupakan keluhan paling awal."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "H57.8",
+    "description": "Other specified disorders of eye and adnexa",
+    "indonesianName": "Perdarahan Subkonjungtiva",
+    "synonyms": [
+      "• Pasien datang dengan keluhan adanya darah pada sklera atau mata berwarna merah terang (tipis) atau merah tua (tebal). • Sebagian besar tidak ada gejala simptomatis yang berhubungan dengan perdarahan subkonjungtiva selain terlihat darah pa"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "H60.9",
+    "description": "Otitis externa, unspecified",
+    "indonesianName": "Otitis Eksterna",
+    "synonyms": [
+      "nyeri telinga",
+      "telinga gatal habis berenang",
+      "otitis eksterna",
+      "daun telinga sakit",
+      "a. Rasa sakit pada telinga (otalgia), yang bervariasi dari ringan hingga hebat, terutama saat daun telinga disentuh dan mengunyah b. Rasa penuh pada telinga c. Pendengaran dapat berkurang d. Terdengar suara mendengung (tinnitus) e. Keluhan "
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "H61.2",
+    "description": "Impacted cerumen",
+    "indonesianName": "Serumen Prop",
+    "synonyms": [
+      "a. Rasa penuh pada telinga b. Pendengaran berkurang c. Rasa nyeri pada telinga d. Keluhan semakin memberat bila telinga kemasukan air (sewaktu mandi atau berenang) e. Beberapa pasien juga mengeluhkan adanya vertigo atau tinitus"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "H65.0",
+    "description": "Acute serous otitis media",
+    "indonesianName": "Otitis Media Akut",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "H65.1",
+    "description": "Other acure nonsuppurative otitis media",
+    "indonesianName": "Otitis Media Akut",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "H66.0",
+    "description": "Acute suppurative otitis media",
+    "indonesianName": "Otitis Media Akut",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "H66.1",
+    "description": "Chronic tubotympanic suppurative otitis media",
+    "indonesianName": "Otitis Media Supuratif Kronik",
+    "synonyms": [
+      "• Keluar cairan dari liang telinga secara terus menerus atau hilang timbul lebih dari 2 bulan • Riwayat pernah keluar cairan dari liang telinga sebelumnya. • Cairan dapat berwarna kuning / kuning-kehijauan / bercampur darah / jernih / berba"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "H66.2",
+    "description": "Chronic atticoantral suppurative otitis media",
+    "indonesianName": "Otitis Media Supuratif Kronik",
+    "synonyms": [
+      "• Keluar cairan dari liang telinga secara terus menerus atau hilang timbul lebih dari 2 bulan • Riwayat pernah keluar cairan dari liang telinga sebelumnya. • Cairan dapat berwarna kuning / kuning-kehijauan / bercampur darah / jernih / berba"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "H66.3",
+    "description": "Other chronic suppurative otitis media",
+    "indonesianName": "Otitis Media Supuratif Kronik",
+    "synonyms": [
+      "• Keluar cairan dari liang telinga secara terus menerus atau hilang timbul lebih dari 2 bulan • Riwayat pernah keluar cairan dari liang telinga sebelumnya. • Cairan dapat berwarna kuning / kuning-kehijauan / bercampur darah / jernih / berba"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "H81.1",
+    "description": "Benign paroxysmal vertigo",
+    "indonesianName": "Vertigo Posisional Jinak (BPPV)",
+    "synonyms": ["vertigo", "pusing berputar", "pusing muter", "bppv", "miring kepala muter"],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "I10",
+    "description": "Essential (primary) hypertension",
+    "indonesianName": "Hipertensi Esensial (Darah Tinggi)",
+    "synonyms": ["hipertensi", "darah tinggi", "tensi tinggi", "amlodipine", "kontrol tensi"],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "I20.9",
+    "description": "Angina pectoris, unspecified",
+    "indonesianName": "Angina Pektoris / Suspek Sindrom Koroner Akut",
+    "synonyms": [
+      "nyeri dada",
+      "dada terasa berat",
+      "dada tertekan",
+      "menjalar lengan kiri",
+      "keringat dingin",
+      "serangan jantung",
+      "angina",
+      "Pasien datang dengan keluhan nyeri dada yang khas, yaitu seperti rasa ditekan atau terasa seperti ditimpa beban yang sangat berat. Diagnosis seringkali berdasarkan keluhannyeri dada yang mempunyai ciri khas sebagai berikut: • Letak Sering p"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "I21.9",
+    "description": "Acute Myocardial Infarction, Unspecified",
+    "indonesianName": "Infark Miokard",
+    "synonyms": [
+      "a. Nyeri dada retrosternum seperti tertekan atau tertindih benda berat. b. Nyeri menjalar ke dagu, leher, tangan, punggung, dan epigastrium. Penjalaran ke tangan kiri lebih sering terjadi. c. Disertai gejala tambahan berupa sesak, mual, mun"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "I47.1",
+    "description": "Supraventicular Tachicardy",
+    "indonesianName": "Takikardia",
+    "synonyms": [
+      "Gejala utama meliputi: • Palpitasi • Sesak napas • Mudah lelah • Nyeri atau rasa tidak nyaman di dada • Denyut jantung istirahat lebih dari 100 kali per menit • Penurunan tekanan darah dapat terjadi pada kondisi yang tidak stabil • Pusing •"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "I47.2",
+    "description": "Ventricular Tachicardy",
+    "indonesianName": "Takikardia",
+    "synonyms": [
+      "Gejala utama meliputi: • Palpitasi • Sesak napas • Mudah lelah • Nyeri atau rasa tidak nyaman di dada • Denyut jantung istirahat lebih dari 100 kali per menit • Penurunan tekanan darah dapat terjadi pada kondisi yang tidak stabil • Pusing •"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "I50.9",
+    "description": "Heart failure, unspecified",
+    "indonesianName": "Gagal Jantung Akut dan Kronik",
+    "synonyms": [
+      "- Sesak pada saat beraktifitas (dyspneu d’effort) - Gangguan napas pada perubahan posisi (ortopneu) - Sesak napas malam hari (paroxysmal nocturnal dyspneu) Keluhan tambahan: lemas, mual, muntah dan pada orangtua dapat disertai gangguan ment"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "I63.9",
+    "description": "Cerebral infarction, unspecified",
+    "indonesianName": "STROKE",
+    "synonyms": [],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "I64",
+    "description": "Stroke, not specified as haemorrhage or infarction",
+    "indonesianName": "Stroke Akut",
+    "synonyms": [
+      "stroke",
+      "bicara pelo",
+      "mulut mencong",
+      "tangan kanan lemas",
+      "kelemahan separuh badan",
+      "wajah miring"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "I83.0",
+    "description": "Varicose veins of lower extremities with ulcer",
+    "indonesianName": "ULKUS PADA TUNGKAI",
+    "synonyms": [
+      "Pasien datang dengan luka pada tungkai bawah. Luka bisa disertai dengan nyeri atau tanpa nyeri. Terdapat penyakit penyerta lainnya yang mendukung kerusakan pembuluh darah dan jaringan saraf perifer. Anamnesa: • Dapat ditanyakan kapan luka p"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "I84",
+    "description": "Haemorrhoids",
+    "indonesianName": "Hemoroid Grade 1-2",
+    "synonyms": [
+      "• Perdarahan pada waktu defekasi, darah berwarna merah segar. Darah dapat menetes keluar dari anus beberapa saat setelah defekasi. • Prolaps suatu massa pada waktu defekasi. Massa ini mula-mula dapat kembali spontan sesudah defekasi, tetapi"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "J00",
+    "description": "Acute nasopharyngitis [common cold]",
+    "indonesianName": "Nasofaringitis Akut (Common Cold / Pilek)",
+    "synonyms": [
+      "pilek",
+      "common cold",
+      "hidung mampet",
+      "hidung tersumbat",
+      "meler bening",
+      "bersin-bersin",
+      "selesma",
+      "flu",
+      "a. Keluar ingus dari hidung (rinorea) b. Hidung tersumbat c. Dapat disertai rasa panas atau gatal pada hidung d. Bersin-bersin e. Dapat disertai batuk"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "J01",
+    "description": "Acute sinusitis",
+    "indonesianName": "SINUSITIS (RINOSINUSITIS)",
+    "synonyms": [
+      "• Gejala yang dialami, sesuai dengan kriteria pada tabel 10.10 • Onset timbulnya gejala, dibagi menjadi: • Akut : < 12 minggu • Kronis : ≥ 12 minggu • Khusus untuk sinusitis dentogenik: • Salah satu rongga hidung berbau busuk • Dari hidung "
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "J02.9",
+    "description": "Acute pharyngitis, unspecified",
+    "indonesianName": "Faringitis Akut",
+    "synonyms": [
+      "radang tenggorokan",
+      "sakit tenggorokan",
+      "tenggorokan gatal",
+      "nyeri menelan",
+      "faringitis",
+      "a. Nyeri tenggorokan, terutama saat menelan b. Demam c. Sekret dari hidung d. Dapat disertai atau tanpa batuk e. Nyeri kepala f. Mual g. Muntah h. Rasa lemah pada seluruh tubuh i. Nafsu makan berkurang Gejala khas berdasarkan jenisnya, yait"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "J03",
+    "description": "Acute tonsillitis",
+    "indonesianName": "Tonsilitis Akut",
+    "synonyms": [
+      "• Rasa kering di tenggorokan sebagai gejala awal. • Nyeri pada tenggorok, terutama saat menelan. Rasa nyeri semakin lama semakin bertambah sehingga anak menjadi tidak mau makan. • Nyeri dapat menyebar sebagai referred pain ke telinga. • Dem"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "J03.9",
+    "description": "Acute tonsillitis, unspecified",
+    "indonesianName": "Tonsilitis Akut (Radang Amandel)",
+    "synonyms": [
+      "amandel bengkak",
+      "radang amandel",
+      "nyeri menelan",
+      "sakit tenggorokan",
+      "tonsilitis"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "J04.0",
+    "description": "Acute laryngitis",
+    "indonesianName": "Laringitis Akut",
+    "synonyms": [
+      "• Pasien datang dengan keluhan suara serak atau hilang suara (afonia). • Gejala lokal seperti suara parau, seperti suara yang kasar atau suara yang susah keluar atau suara dengan nada lebih rendah dari suara yang biasa/normal bahkan sampai "
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "J06.9",
+    "description": "Acute upper respiratory infection, unspecified",
+    "indonesianName": "Infeksi Saluran Pernapasan Akut (ISPA)",
+    "synonyms": [
+      "ispa",
+      "batuk pilek",
+      "sakit tenggorokan",
+      "nyeri telan",
+      "meriang",
+      "demam ringan",
+      "ingus bening",
+      "flu"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "J11",
+    "description": "Influenza, virus not identified",
+    "indonesianName": "Influenza",
+    "synonyms": [
+      "Keluhan yang sering muncul adalah demam, bersin, batuk, sakit tenggorokan, hidung meler, nyeri sendi dan badan, sakit kepala, lemah badan."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "J18.0",
+    "description": "Bronchopneumonia, unspecified",
+    "indonesianName": "Pneumonia, Bronkopneumonia",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "J18.9",
+    "description": "Pneumonia, unspecified",
+    "indonesianName": "Pneumonia",
+    "synonyms": [
+      "pneumonia",
+      "radang paru",
+      "napas cepat",
+      "tarikan dinding dada",
+      "sesak napas bayi",
+      "batuk demam anak"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "J20.9",
+    "description": "Acute bronchitis, unspecified",
+    "indonesianName": "Bronkitis Akut",
+    "synonyms": ["batuk berdahak", "bronkitis", "batuk lama", "dahak putih kekuningan"],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "J30.0",
+    "description": "Vasomotor rhinitis",
+    "indonesianName": "Rinitis Vasomotor",
+    "synonyms": [
+      "• Hidung tersumbat, bergantian kiri dan kanan tergantung posisi tidur pasien, memburuk pada pagi hari dan jika terpajan lingkungan non-spesifik seperti perubahan suhu atau kelembaban udara, asap rokok, bau menyengat. • Rinore yang bersifat "
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "J30.4",
+    "description": "Allergic rhinitis, unspecified",
+    "indonesianName": "Rinitis Alergi",
+    "synonyms": [
+      "rinitis alergi",
+      "bersin pagi hari",
+      "alergi debu",
+      "hidung gatal",
+      "meler bening",
+      "alergi dingin",
+      "Pasien datang dengan keluhan keluarnya ingus encer dari hidung (rinorea), bersin, hidung tersumbat dan rasa gatal pada hidung (trias alergi). Bersin merupakan gejala khas, biasanya terjadi berulang, terutama pada pagi hari. Bersin lebih dar"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "J32",
+    "description": "Chronic sinusitis",
+    "indonesianName": "SINUSITIS (RINOSINUSITIS)",
+    "synonyms": [
+      "• Gejala yang dialami, sesuai dengan kriteria pada tabel 10.10 • Onset timbulnya gejala, dibagi menjadi: • Akut : < 12 minggu • Kronis : ≥ 12 minggu • Khusus untuk sinusitis dentogenik: • Salah satu rongga hidung berbau busuk • Dari hidung "
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "J34.0",
+    "description": "Abscess, furuncle and carbuncle of nose",
+    "indonesianName": "Furunkel Pada Hidung",
+    "synonyms": [
+      "• Bisul di dalam hidung, disertai rasa nyeri dan perasaan tidak nyaman. • Kadang dapat disertai gejala rinitis."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "J35",
+    "description": "Chronic tonsilitis",
+    "indonesianName": "Tonsilitis Akut",
+    "synonyms": [
+      "• Rasa kering di tenggorokan sebagai gejala awal. • Nyeri pada tenggorok, terutama saat menelan. Rasa nyeri semakin lama semakin bertambah sehingga anak menjadi tidak mau makan. • Nyeri dapat menyebar sebagai referred pain ke telinga. • Dem"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "J44.9",
+    "description": "Chronic Obstructive Pulmonary Diseases Unspecified",
+    "indonesianName": "PPOK (Penyakit Paru Obstruktif Kronis)",
+    "synonyms": [
+      "1) Sesak napas 2) Kadang-kadang disertai mengi 3) Batuk kering atau dengan dahak yang produktif 4) Rasa berat di dada b. Faktor risiko 1) Genetik 2) Pajanan partikel 3) Asap rokok 4) Debu kerja, organik dan inorganik 5) Polusi udara dalam r"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "J45",
+    "description": "Asthma",
+    "indonesianName": "Asma Bronkial (Asma Stabil)",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "J45.9",
+    "description": "Asthma, unspecified",
+    "indonesianName": "Asma Bronkial",
+    "synonyms": [
+      "asma",
+      "sesak napas",
+      "mengi",
+      "napas bunyi ngik",
+      "inhaler",
+      "saturasi rendah",
+      "serangan asma"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "J69.0",
+    "description": "Pneumonitis due to food and vomit",
+    "indonesianName": "Pneumonia Aspirasi",
+    "synonyms": [],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "J93.9",
+    "description": "Respiratory Disease other",
+    "indonesianName": "PNEUMOTORAKS",
+    "synonyms": [
+      "a. Pneumotoraks dapat menimbulkan keluhan atau tidak. Keluhan yang dapat timbul adalah sesak napas, yang dapat disertai nyeri dada pada sisi yang sakit. Nyeri dada tajam, timbul secara tiba- tiba, dan semakin nyeri jika menarik napas dalam "
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "K12",
+    "description": "Stomatitis and related lesions",
+    "indonesianName": "Ulkus Mulut (Aftosa, Herpes)",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "K12.0",
+    "description": "Recurrent oral aphtae",
+    "indonesianName": "Ulkus Mulut (Aftosa, Herpes)",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "K12.1",
+    "description": "Other form of stomatitis",
+    "indonesianName": "Ulkus Mulut (Aftosa, Herpes)",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "K21",
+    "description": "9Gastro-oesophageal reflux disease without oesophagitis",
+    "indonesianName": "Refluksgastroesofageal",
+    "synonyms": [
+      "Rasa panas dan terbakar di retrosternal atau epigastrik dan dapat menjalar ke leher disertai muntah, atau timbul rasa asam di mulut. Hal ini terjadi terutama setelah makan dengan volume besar dan berlemak. Keluhan ini diperberat dengan posi"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "K21.9",
+    "description": "Gastro-oesophageal reflux disease without oesophagitis",
+    "indonesianName": "Penyakit Refluks Gastroesofageal (GERD)",
+    "synonyms": [
+      "gerd",
+      "asam lambung naik",
+      "dada panas",
+      "heartburn",
+      "rasa asam di mulut",
+      "ulu hati perih",
+      "maag"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "K29.7",
+    "description": "Gastritis, unspecified",
+    "indonesianName": "Gastritis Akut",
+    "synonyms": [
+      "gastritis",
+      "maag",
+      "sakit lambung",
+      "perih ulu hati",
+      "kembung",
+      "telat makan",
+      "mual",
+      "Pasien datang ke dokter karena rasa nyeri dan panas seperti terbakar pada perut bagian atas. Keluhan mereda atau memburuk bila diikuti dengan makan, mual, muntah dan kembung."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "K35.9",
+    "description": "(Acute appendicitis)",
+    "indonesianName": "Apendisitis Akut",
+    "synonyms": [
+      "Nyeri perut kanan bawah, mula-mula daerah epigastrium kemudian menjalar ke Mc Burney. Apa bila telah terjadi inflamasi (>6 jam) penderita dapat menunjukkan letak nyeri karena bersifat somatik. Gejala Klinis a. Muntah (rangsangan viseral) ak"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "K62.5",
+    "description": "Haemorrhage of anus and rectum",
+    "indonesianName": "Perdarahan Gastrointestinal",
+    "synonyms": [
+      "Pasien dapat datang dengan keluhan muntah darah berwarna hitam seperti bubuk kopi (hematemesis) atau buang air besar berwarna hitam seperti ter atau aspal (melena). Gejala klinis lainya sesuai dengan komorbid, seperti penyakit hati kronis, "
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "K64.9",
+    "description": "Haemorrhoids, unspecified",
+    "indonesianName": "Hemoroid (Wasir / Ambeien)",
+    "synonyms": [
+      "wasir",
+      "ambeien",
+      "hemoroid",
+      "bab berdarah merah segar",
+      "mengejan",
+      "bab keras"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "K65.9",
+    "description": "Peritonitis, unspecified",
+    "indonesianName": "Peritonitis",
+    "synonyms": [
+      "a. Nyeri hebat pada abdomen yang dirasakan terus- menerus selama beberapa jam, dapat hanya di satu tempat ataupun tersebar di seluruh abdomen. Intensitas nyeri semakin kuat saat penderita bergerak seperti jalan, bernafas, batuk, atau mengej"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "K81.9",
+    "description": "Cholecystitis, unspecified",
+    "indonesianName": "Kolesistitis",
+    "synonyms": [
+      "Kolesistitis akut: a. Demam b. Kolik perut di sebelah kanan atas atau epigastrium dan teralihkan ke bawah angulus scapula dexter, bahu kanan atau yang ke sisi kiri, kadang meniru nyeri angina pektoris, berlangsung 30-60 menit tanpa peredaan"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "K90.4",
+    "description": "Malabsorption due to intolerance",
+    "indonesianName": "Intoleransi Makanan",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "K90.9",
+    "description": "Intestinal malabsorbtion, unspecified",
+    "indonesianName": "Malabsorbsi Makanan",
+    "synonyms": [
+      "Pasien dengan malabsorbsi biasanya datang dengan keluhan diare kronis, biasanya bentuk feses cair mengingat gangguan pada usus halus tidak ada zat nutrisi yang terabsorbsi sehingga feses tak berbentuk. Jika masalah pasien karena malabsorbsi"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "K92.1",
+    "description": "Melaena",
+    "indonesianName": "Melena (Perdarahan Saluran Cerna Atas)",
+    "synonyms": [
+      "melena",
+      "bab hitam pekat",
+      "bab seperti aspal",
+      "perdarahan lambung",
+      "pusing berdiri",
+      "riwayat obat nyeri"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "K92.2",
+    "description": "Gastrointestinal haemorrhage, unspecified",
+    "indonesianName": "Perdarahan Gastrointestinal",
+    "synonyms": [
+      "Pasien dapat datang dengan keluhan muntah darah berwarna hitam seperti bubuk kopi (hematemesis) atau buang air besar berwarna hitam seperti ter atau aspal (melena). Gejala klinis lainya sesuai dengan komorbid, seperti penyakit hati kronis, "
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "L01",
+    "description": "Impetigo",
+    "indonesianName": "Pioderma",
+    "synonyms": [
+      "Pasien datang mengeluh adanya koreng atau luka di kulit • Awalnya berbentuk seperti bintil kecil yang gatal, dapat berisi cairan atau nanah dengan dasar dan pinggiran sekitarnya kemerahan. Keluhan ini dapat meluas menjadi bengkak disertai d"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "L02",
+    "description": "Cutaneous abscess, furuncle and carbuncle",
+    "indonesianName": "Pioderma",
+    "synonyms": [
+      "Pasien datang mengeluh adanya koreng atau luka di kulit • Awalnya berbentuk seperti bintil kecil yang gatal, dapat berisi cairan atau nanah dengan dasar dan pinggiran sekitarnya kemerahan. Keluhan ini dapat meluas menjadi bengkak disertai d"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "L08.0",
+    "description": "Pyoderma",
+    "indonesianName": "Pioderma",
+    "synonyms": [
+      "Pasien datang mengeluh adanya koreng atau luka di kulit • Awalnya berbentuk seperti bintil kecil yang gatal, dapat berisi cairan atau nanah dengan dasar dan pinggiran sekitarnya kemerahan. Keluhan ini dapat meluas menjadi bengkak disertai d"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "L08.1",
+    "description": "Erythrasma",
+    "indonesianName": "Eritrasma",
+    "synonyms": [
+      "Eritrasma kadang tidak menimbulkan keluhan subyektif, tetapi ada juga pasien datang dengan keluhan gatal dengan durasi dari bulan sampai tahun."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "L20",
+    "description": "Atopic dermatitis",
+    "indonesianName": "DERMATITIS ATOPIK",
+    "synonyms": [
+      "Pasien datang dengan keluhan gatal yang bervariasi lokasinya tergantung pada jenis dermatitis atopik (lihat klasifikasi). Gejala utama DA adalah pruritus, dapat hilang timbul sepanjang hari, tetapi umumnya lebih hebat pada malam hari. Akiba"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "L20.8",
+    "description": "Other atopic dermatitis",
+    "indonesianName": "Dermatitis Numularis",
+    "synonyms": [
+      "Bercak merah yang basah pada predileksi tertentu dan sangat gatal. Keluhan hilang timbul dan sering kambuh."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "L21",
+    "description": "Seborrhoeic dermatitis",
+    "indonesianName": "DERMATITIS SEBOROIK",
+    "synonyms": [
+      "Pasien datang dengan keluhan munculnya bercak merah dan kulit kasar. Kelainan awal hanya berupa ketombe ringan pada kulit kepala (pitiriasis sika) sampai keluhan lanjut berupa keropeng yang berbau tidak sedap dan terasa gatal."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "L22",
+    "description": "Diaper (napkin) dermatitis",
+    "indonesianName": "Napkin Eczema (Dermatitis Popok)",
+    "synonyms": [
+      "Pasien datang dengan keluhan gatal dan bercak merah berbatas tegas mengikuti bentuk popok yang berkontak, kadang-kadang basah dan membentuk luka."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "L23",
+    "description": "Allergic contact dermatitis",
+    "indonesianName": "DERMATITIS KONTAK ALERGIK",
+    "synonyms": [
+      "Keluhan kelainan kulit berupa gatal. Kelainan kulit bergantung pada keparahan dermatitis. Keluhan dapat disertai timbulnya bercak kemerahan. Hal yang penting ditanyakan adalah riwayat kontak dengan bahan- bahan yang berhubungan dengan riway"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "L23.9",
+    "description": "Allergic contact dermatitis, unspecified cause",
+    "indonesianName": "Dermatitis Kontak Alergi",
+    "synonyms": ["dermatitis kontak", "alergi tali jam", "ruam merah gatal lokal", "eksim kontak"],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "L24",
+    "description": "Irritant contact dermatitis",
+    "indonesianName": "Dermatitis Kontak Iritan",
+    "synonyms": [
+      "Keluhan di kulit dapat beragam, tergantung pada sifat iritan. Iritan kuat memberikan gejala akut, sedangkan iritan lemah memberikan gejala kronis. Gejala yang umum dikeluhkan adalah perasaan gatal dan timbulnya bercak kemerahan pada daerah "
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "L27.0",
+    "description": "Generalized skin eruption due to drugs and medicament",
+    "indonesianName": "Exanthematous Drug Eruption",
+    "synonyms": [
+      "Gatal ringan sampai berat yang disertai kemerahan dan bintil pada kulit. Kelainan muncul 10-14 hari setelah mulai pengobatan. Biasanya disebabkan karena penggunaan antibiotik (ampisilin, sulfonamid, dan tetrasiklin) atau analgetik-antipiret"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "L27.2",
+    "description": "Dermatitis due to ingested food",
+    "indonesianName": "Alergi Makanan",
+    "synonyms": [
+      "• Pada kulit: eksim dan urtikaria. • Pada saluran pernapasan: rinitis dan asma. • Keluhan pada saluran pencernaan: gejala gastrointestinal non spesifik dan berkisar dari edema, pruritus bibir, mukosa pipi, mukosa faring, muntah, kram, diste"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "L28.0",
+    "description": "Lichen simplex chronicus",
+    "indonesianName": "LIKEN SIMPLEKS KRONIK (NEURODERMATITIS",
+    "synonyms": [
+      "Pasien datang dengan keluhan gatal sekali pada kulit, tidak terus menerus, namun dirasakan terutama malam hari atau waktu tidak sibuk. Bila terasa gatal, sulit ditahan bahkan hingga harus digaruk sampai luka baru gatal hilang untuk sementar"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "L42",
+    "description": "Pityriasis rosea",
+    "indonesianName": "Pitiriasis Rosea",
+    "synonyms": [
+      "Pasien datang dengan keluhan lesi kemerahan yang awalnya satu kemudian diikuti dengan lesi yang lebih kecil yang menyerupai pohon cemara terbalik. Lesi ini kadang-kadang dikeluhkan terasa gatal ringan."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "L50",
+    "description": "Urticaria",
+    "indonesianName": "URTIKARIA",
+    "synonyms": [
+      "Pasien datang dengan keluhan biasanya gatal, rasa tersengat atau tertusuk. Gatal sedang-berat di kulit yang disertai bentol- bentol di daerah wajah, tangan, kaki, atau hampir di seluruh tubuh. Keluhan dapat juga disertai rasa panas seperti "
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "L50.9",
+    "description": "Urticaria, unspecified",
+    "indonesianName": "Urtikaria (Biduran)",
+    "synonyms": ["biduran", "kaligata", "bentol gatal", "urtikaria", "alergi dingin"],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "L51.1",
+    "description": "Bullous erythema multiforme",
+    "indonesianName": "SINDROM STEVENS-JOHNSON",
+    "synonyms": [
+      "Keadaan umum bervariasi dari ringan sampai berat. Pada fase akut dapat disertai gejala prodromal berupa:demam tinggi, malaise, nyeri kepala, batuk, pilek, nyeri tenggorokan, arthralgia. Gejala prodromal selanjutnya akan berkembang ke arah m"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "L70.0",
+    "description": "Acne vulgaris",
+    "indonesianName": "Akne Vulgaris Ringan",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "L71.0",
+    "description": "Perioral dermatitis",
+    "indonesianName": "Dermatitis Perioral",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "L73.2",
+    "description": "Hidradenitis suppurativa",
+    "indonesianName": "HIDRADENITIS SUPURATIF",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "L74.3",
+    "description": "Miliaria, unspecified",
+    "indonesianName": "MILIARIA",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "L97",
+    "description": "Ulcer of lower limb, notelsewhere classified",
+    "indonesianName": "ULKUS PADA TUNGKAI",
+    "synonyms": [
+      "Pasien datang dengan luka pada tungkai bawah. Luka bisa disertai dengan nyeri atau tanpa nyeri. Terdapat penyakit penyerta lainnya yang mendukung kerusakan pembuluh darah dan jaringan saraf perifer. Anamnesa: • Dapat ditanyakan kapan luka p"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "M10",
+    "description": "Gout",
+    "indonesianName": "Hiperurisemia-Gout Arthritis",
+    "synonyms": [
+      "• Bengkak pada sendi • Nyeri sendi yang mendadak, biasanya timbul pada malam hari. • Bengkak disertai rasa panas dan kemerahan. • Demam, menggigil, dan nyeri badan. Apabila serangan pertama, 90% kejadian hanya pada 1 sendi dan keluhan dapat"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "M10.9",
+    "description": "Gout, unspecified",
+    "indonesianName": "Artritis Gout (Asam Urat)",
+    "synonyms": ["asam urat", "gout", "jempol kaki bengkak merah", "nyeri sendi jempol", "jeroan"],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "M17.9",
+    "description": "Gonarthrosis, unspecified",
+    "indonesianName": "Osteoartritis Lutut",
+    "synonyms": [
+      "osteoartritis",
+      "nyeri lutut",
+      "lutut bunyi krek",
+      "kaku lutut pagi",
+      "pengapuran sendi"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "M19.9",
+    "description": "Osteoarthrosis other",
+    "indonesianName": "ARTRITIS, OSTEOARTRITIS",
+    "synonyms": [
+      "• Nyeri sendi • Hambatan gerakan sendi • Kaku pagi • Krepitasi • Pembesaran sendi • Perubahan gaya berjalan"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "M32",
+    "description": "Systemic Lupus Erythematosus",
+    "indonesianName": "Lupus Eritematosus Sistemik",
+    "synonyms": [
+      "Manifestasi klinik LES sangat beragam dan seringkali tidak terjadi saat bersamaan. Keluhan awal dapat berupa: • Kelelahan • Nyeri sendi yang berpindah-pindah • Rambut rontok • Ruam pada wajah • Sakit kepala • Demam • Ruam kulit setelah terp"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "M53.3",
+    "description": "Polymyalgia rheumatica",
+    "indonesianName": "Polimialgia Reumatik",
+    "synonyms": [
+      "Pada sekitar 50% pasien berada dalam kesehatan yang baik sebelum onset penyakit yang tiba-tiba. Pada kebanyakan pasien, gejala muncul pertama kali pada bahu. Sisanya, pinggul atau leher yang terlibat saat onset. Gejala terjadi mungkin pada "
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "M54.5",
+    "description": "Low back pain",
+    "indonesianName": "Nyeri Punggung Bawah (Low Back Pain)",
+    "synonyms": [
+      "nyeri pinggang",
+      "sakit pinggang",
+      "low back pain",
+      "angkat berat",
+      "nyeri punggung bawah"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "M79.1",
+    "description": "Myalgia",
+    "indonesianName": "Mialgia (Nyeri Otot)",
+    "synonyms": ["nyeri otot", "pegal otot dada", "mialgia", "habis olahraga", "bench press"],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "N08.3",
+    "description": "Glomerular disorders in diabetes mellitus",
+    "indonesianName": "PENYAKIT GINJAL DIABETIK (NEFROPATI DIABETIK) RINGAN",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "N10",
+    "description": "Acute tubulo-interstitial nephritis (applicable to: acute pyelonephritis)",
+    "indonesianName": "Pielonefritis Tanpa Komplikasi",
+    "synonyms": [
+      "• Onset penyakit akut dan timbulnya tiba-tiba dalam beberapa jam atau hari • Demam dan menggigil • Nyeri pinggang, unilateral atau bilateral • Sering disertai gejala sistitis, berupa: frekuensi, nokturia, disuria, urgensi, dan nyeri suprapu"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "N39.0",
+    "description": "Urinary tract infection, site not specified",
+    "indonesianName": "Infeksi Saluran Kemih (ISK)",
+    "synonyms": [
+      "isk",
+      "anyang-anyangan",
+      "perih buang air kecil",
+      "nyeri kencing",
+      "disuria",
+      "sering pipis",
+      "Pada sistitis akut keluhan berupa: • Demam • Susah buang air kecil • Nyeri saat di akhir BAK (disuria terminal) • Sering BAK (frequency) • Nokturia • Anyang-anyangan (polakisuria) • Nyeri suprapubik Pada pielonefritis akut keluhan dapat jug"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "N47",
+    "description": "Phimosis",
+    "indonesianName": "FIMOSIS",
+    "synonyms": [
+      "Keluhan umumnya berupa gangguan aliran urin seperti: • Nyeri saat buang air kecil • Mengejan saat buang air kecil • Pancaran urin mengecil • Benjolan lunak di ujung penis akibat penumpukan smegma."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "N47.2",
+    "description": "Paraphimosis",
+    "indonesianName": "Parafimosis",
+    "synonyms": [
+      "a. Pembengkakan pada penis b. Nyeri pada penis Faktor Risiko Penarikan berlebihan kulit preputium (forceful retraction) pada laki- laki yang belum disirkumsisi misalnya pada pemasangan kateter."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "N61",
+    "description": "Inflammatory disorders of breast",
+    "indonesianName": "MASTITIS",
+    "synonyms": [
+      "• Nyeri dan bengkak pada daerah payudara, biasa pada salah satu payudara • Adanya demam >380 C • Paling sering terjadi di minggu ke 3 - 4 postpartum Gejala klinis a. Demam disertai menggigil b. Dapat disertai demam > 380C c. Mialgia d. Nyer"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "N76.0",
+    "description": "Acute Vaginitis",
+    "indonesianName": "Vaginitis",
+    "synonyms": [
+      "Bau adalah keluhan yang paling sering dijumpai. Gejala klinis a. Bau b. Gatal (pruritus) c. Keputihan d. Dispareunia e. Disuria Faktor Risiko a. Pemakai AKDR b. Penggunaan handuk bersamaan c. Imunosupresi d. Diabetes melitus e. Perubahan ho"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "N98.9",
+    "description": "Complication associated with artificial fertilization, unspecified",
+    "indonesianName": "Fluor Albus / Vaginal Discharge Non Gonore",
+    "synonyms": [
+      "Biasanya terjadi pada daerah genitalia wanita yang berusia di atas 12 tahun, ditandai dengan adanya perubahan pada duh tubuh disertai salah satu atau lebih gejala rasa gatal, nyeri, disuria, nyeri panggul, perdarahan antar menstruasi atau p"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "O03.9",
+    "description": "Unspecified abortion, complete, without complication",
+    "indonesianName": "Abortus",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "O06.4",
+    "description": "Unspecified abortion, incomplete, without complication",
+    "indonesianName": "Abortus",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "O14.1",
+    "description": "Severe pre-eclampsia",
+    "indonesianName": "Preeklamsia Berat",
+    "synonyms": [
+      "preeklamsia",
+      "hamil tensi tinggi",
+      "hamil pandangan kabur",
+      "hamil sakit kepala hebat",
+      "hamil nyeri ulu hati"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "O14.9",
+    "description": "Pre-eclampsia, unspecified",
+    "indonesianName": "Pre-Eklampsia",
+    "synonyms": [
+      "• Pusing dan nyeri kepala • Nyeri ulu hati • Pandangan kurang jelas • Mual hingga muntah"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "O15.9",
+    "description": "Eclampsia, unspecified as to to,e period",
+    "indonesianName": "Eklampsia",
+    "synonyms": [
+      "Kejang yang diawali dengan gejala-gejala prodromal eklampsia, antara lain: a. Nyeri kepala hebat b. Gangguan penglihatan c. Muntah-muntah d. Nyeri uluhati atau abdomen bagian atas e. Kenaikan progresif tekanan darah"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "O20.0",
+    "description": "Threatened abortion",
+    "indonesianName": "Abortus Iminens (Perdarahan Kehamilan Muda)",
+    "synonyms": [
+      "hamil keluar darah",
+      "flek hamil",
+      "perdarahan kehamilan",
+      "kram perut hamil",
+      "ancaman keguguran"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "O21.0",
+    "description": "Mild hyperemis gravidarum",
+    "indonesianName": "Hiperemesis Gravidarum (Mual dan Muntah Pada Kehamilan)",
+    "synonyms": [
+      "• Mual dan muntah hebat • Ibu terlihat pucat • Kekurangan cairan Gejala klinis a. Muntah yang hebat b. Mual dan sakit kepala terutama pada pagi hari (morning sickness) c. Nafsu makan turun d. Beratbadan turun e. Nyeri epigastrium f. Lemas g"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "O36.8",
+    "description": "Maternal care for other specified fetal problems",
+    "indonesianName": "Gerakan Janin Berkurang / Tidak Terasa",
+    "synonyms": [
+      "gerakan janin berkurang",
+      "bayi tidak bergerak",
+      "tidak ada tendangan janin",
+      "hamil trimester 3"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "O42.9",
+    "description": "Premature rupture of membranes, unspecified",
+    "indonesianName": "Ketuban Pecah Dini (KPD)",
+    "synonyms": [
+      "ketuban pecah",
+      "ketuban merembes",
+      "air bening mengalir hamil",
+      "kpd",
+      "• Terasa keluar air dari jalan lahir • Biasanya tanpa disertai dengan kontraksi atau tanda inpartu Adanya riwayat keluarnya air ketuban berupa cairan jernih keluar dari vagina yang kadang- kadang disertai tanda-tanda lain dari persalinan. P"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "O63.9",
+    "description": "Long labour",
+    "indonesianName": "Persalinan Lama",
+    "synonyms": [],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "O70.0",
+    "description": "First degree perineal laceration during delivery",
+    "indonesianName": "Ruptur Perineum Tingkat 1-2",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "O72.1",
+    "description": "Other Immediate Postpartum haemorrhage",
+    "indonesianName": "Perdarahan Post Partum / Pendarahan Pascasalin",
+    "synonyms": [],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "O80.9",
+    "description": "Single spontaneous delivery, unspecified",
+    "indonesianName": "Kehamilan Normal",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "P38",
+    "description": "Omphalitis of newborn with or without mild haemorrhage",
+    "indonesianName": "Infeksi Pada Umbilikus",
+    "synonyms": ["Panas, rewel, tidak mau menyusu."],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "R00.0",
+    "description": "Tachicardy Unspecified",
+    "indonesianName": "Takikardia",
+    "synonyms": [
+      "Gejala utama meliputi: • Palpitasi • Sesak napas • Mudah lelah • Nyeri atau rasa tidak nyaman di dada • Denyut jantung istirahat lebih dari 100 kali per menit • Penurunan tekanan darah dapat terjadi pada kondisi yang tidak stabil • Pusing •"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "R04.0",
+    "description": "Epistaxis",
+    "indonesianName": "Epistaksis",
+    "synonyms": [
+      "a. Keluar darah dari hidung atau riwayat keluar darah dari hidung. b. Harus ditanyakan secara spesifik mengenai : 1) Lokasi keluarnya darah (depan rongga hidung atau ke tenggorok) 2) Banyaknya perdarahan 3) Frekuensi 4) Lamanya perdarahan F"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "R09.2",
+    "description": "Respiratory arrest/ Cardiorespiratory failure",
+    "indonesianName": "Cardiorespiratory Arrest",
+    "synonyms": [
+      "Pasien dibawa karena pingsan mendadak dengan henti jantung dan paru. Sebelumnya, dapat ditandai dengan fase prodromal berupa nyeri dada, sesak, berdebar dan lemah. Hal yang perlu ditanyakan kepada keluarga pasien adalah untuk mencari penyeb"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "R42",
+    "description": "Dizziness and giddiness",
+    "indonesianName": "Vertigo",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "R50.9",
+    "description": "Fever, unspecified",
+    "indonesianName": "Demam Tanpa Sebab Jelas (Febris)",
+    "synonyms": ["demam", "panas badan", "febris", "demam bayi kurang 3 bulan", "meriang"],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "R56.0",
+    "description": "Febrile convulsions",
+    "indonesianName": "Kejang Demam",
+    "synonyms": [
+      "kejang demam",
+      "anak kejang",
+      "kelojotan",
+      "mata mendelik",
+      "panas tinggi kejang",
+      "Keluhan utama adalah kejang. Anamnesis dimulai dari riwayat perjalanan penyakit sampai terjadinya kejang. Perlu deskripsi kejang seperti tipe kejang, lama, frekuensi dan kesadaran pasca kejang. kemudian mencari kemungkinan adanya faktor pen"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "R57.9",
+    "description": "Shock, unspecified",
+    "indonesianName": "Syok",
+    "synonyms": [],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "R62.8",
+    "description": "Other lack of expected normal Physiological development",
+    "indonesianName": "Failure To Thrive",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "R73.9",
+    "description": "Hyperglycaemia unspecified",
+    "indonesianName": "Hiperglikemia Hiperosmolar Non Ketotik",
+    "synonyms": [
+      "• Lemah • Gangguan penglihatan • Mual dan muntah • Keluhan saraf seperti letargi, disorientasi, hemiparesis, kejang atau koma. Secara klinis HHNK sulit dibedakan dengan ketoasidosis diabetik terutama bila hasil laboratorium seperti kadar gu"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "S01.1",
+    "description": "Open wound of eyelid and periocular area",
+    "indonesianName": "Laserasi Kelopak Mata",
+    "synonyms": [
+      "• Terdapat rasa nyeri periorbita • Perdarahan dan bengkak pada kelopak • Mata berair • Tidak terdapat penurunan tajam penglihatan bila cedera tidak melibatkan bola mata"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "T14",
+    "description": "fracture of unspecified body",
+    "indonesianName": "Fraktur Terbuka",
+    "synonyms": [
+      "• Adanya patah tulang terbuka setelah terjadinya trauma • Nyeri • Sulit digerakkan • Deformitas • Bengkak • Perubahan warna • Gangguan sensibilitas • Kelemahan otot"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "T14.1",
+    "description": "Open wound of unspecified body region",
+    "indonesianName": "VULNUS",
+    "synonyms": [],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "T15.9",
+    "description": "Foreign body on external eye, part unspecified",
+    "indonesianName": "Benda Asing di Konjungtiva",
+    "synonyms": [
+      "Pasien datang dengan keluhan adanya benda yang masuk ke dalam konjungtiva atau matanya. Gejala yang ditimbulkan berupa nyeri, mata merah dan berair, sensasi benda asing, dan fotofobia."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "T16",
+    "description": "Foreign body in ear",
+    "indonesianName": "Benda Asing Di Telinga",
+    "synonyms": [
+      "a. Riwayat jelas benda asing masuk ke telinga secara sengaja maupun tidak b. Telinga terasa tersumbat atau penuh c. Telinga berdengung d. Nyeri pada telinga e. Keluar cairan telinga yang dapat berbau f. Gangguan pendengaran"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "T17.1",
+    "description": "Foreign body in nostril",
+    "indonesianName": "Benda Asing Di Hidung",
+    "synonyms": [
+      "a. Hidung tersumbat b. Onset tiba-tiba c. Umumnya unilateral d. Hiposmia atau anosmia e. Setelah 2 – 3 hari, keluar sekret mukoid / mukopurulen dan berbau di satu sisi hidung. f. Dapat timbul rasa nyeri g. Bila benda asing organik, terasa a"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "T26",
+    "description": "Burn and corrosion confined.to eye and adnexa",
+    "indonesianName": "Trauma Kimia Mata",
+    "synonyms": [
+      "• Mata merah, bengkak dan iritasi • Rasa sakit pada mata • Penglihatan buram • Sulit membuka mata • Rasa mengganjal pada mata Faktor Risiko Pajanan terhadap zat kimia yang sering menjadi penyebab trauma antara lain detergen, desinfektan, pe"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "T30",
+    "description": "burn and corrosion, body region unspecified",
+    "indonesianName": "LUKA BAKAR DERAJAT I DAN II",
+    "synonyms": [
+      "Pada luka bakar derajat I paling sering disebabkan sinar matahari. Pasien hanya mengeluh kulit teras nyeri dan kemerahan. Pada luka bakar derajat II timbul nyeri dan bula."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "T31",
+    "description": "burns classified according to extent of body surface involved",
+    "indonesianName": "LUKA BAKAR DERAJAT I DAN II",
+    "synonyms": [
+      "Pada luka bakar derajat I paling sering disebabkan sinar matahari. Pasien hanya mengeluh kulit teras nyeri dan kemerahan. Pada luka bakar derajat II timbul nyeri dan bula."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "T32",
+    "description": "corrosions classified according to extent of body surface involved",
+    "indonesianName": "LUKA BAKAR DERAJAT I DAN II",
+    "synonyms": [
+      "Pada luka bakar derajat I paling sering disebabkan sinar matahari. Pasien hanya mengeluh kulit teras nyeri dan kemerahan. Pada luka bakar derajat II timbul nyeri dan bula."
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "T62.2",
+    "description": "Other Ingested (parts of plant(s))",
+    "indonesianName": "Keracunan Makanan",
+    "synonyms": [
+      "• Diare akut. Pada keracunan makanan biasanya berlangsung kurang dari 2 minggu. Darah atau lendir pada tinja; menunjukkan invasi mukosa usus atau kolon. • Nyeri perut. • Nyeri kram otot perut; menunjukkan hilangnya elektrolit yang mendasari"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "T63.4",
+    "description": "Venom of other arthropods",
+    "indonesianName": "REAKSI GIGITAN SERANGGA",
+    "synonyms": [
+      "Pasien datang dengan keluhan gatal, rasa tidak nyaman, nyeri, kemerahan, nyeri tekan, hangat atau bengkak pada daerah tubuh yang digigit, umumnya tidak tertutup pakaian. Kebanyakan penderita datang sesaat setelah merasa digigit serangga, na"
+    ],
+    "scope": "fktp_144"
+  },
+  {
+    "code": "T78.2",
+    "description": "Anaphylactic shock, unspecified",
+    "indonesianName": "Reaksi Anafilaktik (Syok Anafilaksis)",
+    "synonyms": [
+      "anafilaksis",
+      "alergi berat",
+      "bibir bengkak",
+      "tenggorokan menyempit",
+      "biduran sesak napas",
+      "alergi udang",
+      "Gambaran atau gejala klinik suatu reaksi anafilakis berbeda- beda gradasinya sesuai berat ringannya reaksi antigen- antibodi atau tingkat sensitivitas seseorang, namun pada tingkat yang berat barupa syok anafilaktik gejala yang menonjol ada"
+    ],
+    "scope": "fktp_emergency_referral"
+  },
+  {
+    "code": "Z21",
+    "description": "Asymptomatic human immunodeficiency virus (HIV) infection status",
+    "indonesianName": "TB Dengan HIV",
+    "synonyms": [],
+    "scope": "fktp_emergency_referral"
+  }
+]

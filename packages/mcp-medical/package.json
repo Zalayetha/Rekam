@@ -12,7 +12,8 @@
   "scripts": {
     "typecheck": "tsc -p .",
     "start": "tsx src/stdio.ts",
-    "inspect": "npx @modelcontextprotocol/inspector tsx src/stdio.ts"
+    "inspect": "npx @modelcontextprotocol/inspector tsx src/stdio.ts",
+    "ingest:icd10": "tsx --env-file=../../.env.local src/ingest-icd10.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
