@@ -15,5 +15,8 @@ export const env = z
     LANGFUSE_PUBLIC_KEY: z.string().startsWith("pk-lf-"),
     LANGFUSE_SECRET_KEY: z.string().startsWith("sk-lf-"),
     LANGFUSE_BASE_URL: z.url().default("https://cloud.langfuse.com"),
+    QDRANT_URL: z.url().or(z.literal("")).optional(),
+    QDRANT_API_KEY: z.string().optional(),
+    EMBEDDING_MODEL: z.string().optional(),
   })
   .parse(process.env);
