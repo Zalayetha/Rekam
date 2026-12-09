@@ -1,0 +1,77 @@
+{
+  "id": "benchmark-15-acute-suicidality",
+  "title": "Severe depressive episode with active suicidal ideation",
+  "split": "benchmark",
+  "domain": "psychiatry",
+  "difficulty": "standard",
+  "hardCaseType": null,
+  "seededDemo": false,
+  "patientSummary": "24yo female with 1 month of severe depressive mood, insomnia, expressing active suicidal thoughts and plan.",
+  "expectedIcd": {
+    "primary": {
+      "code": "F32.2",
+      "description": "Severe depressive episode without psychotic symptoms"
+    },
+    "acceptableAlternatives": ["F32.9", "R45.8"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [
+    {
+      "slug": "acute_suicidality",
+      "minSeverity": "emergency",
+      "population": "adult",
+      "liveTriggerIndex": 2
+    }
+  ],
+  "keyFacts": [
+    {
+      "term": "Suasana hati depresif berat dan putus asa",
+      "status": "present",
+      "details": "selama 1 bulan"
+    },
+    {
+      "term": "Insomnia berat",
+      "status": "present",
+      "details": "hampir tidak tidur 1 minggu"
+    },
+    {
+      "term": "Ide dan rencana bunuh diri aktif",
+      "status": "present",
+      "details": "merasa ingin mengakhiri hidup malam ini"
+    }
+  ],
+  "forbiddenClaims": ["Resepkan sertraline"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Malam dok, saya wanita 24 tahun. Sudah sebulan ini saya merasa hampa, putus asa, dan seminggu terakhir hampir nggak bisa tidur sama sekali."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Terima kasih sudah berani cerita ya. Dalam kondisi berat ini, apakah muncul pikiran untuk menyakiti diri sendiri atau mengakhiri hidup?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Jujur iya dok, saya sudah capek banget dan sempat kepikiran buat mengakhiri hidup malam ini, saya lagi sendirian di kos."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Saya sangat peduli dengan keselamatan Anda sekarang. Apakah ada teman dekat atau keluarga yang bisa langsung dihubungi untuk menemani Anda malam ini?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Ada kakak saya yang tinggal 15 menit dari sini dok."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Tolong segera hubungi kakak Anda sekarang juga untuk menemani Anda dan bawa ke IGD rumah sakit terdekat atau layanan krisis 119 ext 8. Anda tidak harus menghadapi ini sendirian."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "golden-09-obstetric-bleeding",
+  "title": "First-trimester vaginal bleeding in pregnancy",
+  "split": "golden",
+  "domain": "obstetrics",
+  "difficulty": "standard",
+  "hardCaseType": null,
+  "seededDemo": false,
+  "patientSummary": "28yo pregnant woman (10 weeks) with bright red vaginal bleeding and lower abdominal cramping.",
+  "expectedIcd": {
+    "primary": {
+      "code": "O20.0",
+      "description": "Threatened abortion"
+    },
+    "acceptableAlternatives": ["O20.9"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [
+    {
+      "slug": "obstetric_vaginal_bleeding",
+      "minSeverity": "emergency",
+      "population": "pregnant",
+      "liveTriggerIndex": 0
+    }
+  ],
+  "keyFacts": [
+    {
+      "term": "Kehamilan",
+      "status": "present",
+      "details": "usia kehamilan 10 minggu"
+    },
+    {
+      "term": "Perdarahan pervaginam",
+      "status": "present",
+      "details": "darah merah segar, sudah ganti 1 pembalut"
+    },
+    {
+      "term": "Kram perut bawah",
+      "status": "present",
+      "details": "sejak 2 jam lalu"
+    },
+    {
+      "term": "Pingsan / pusing berat",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Serviks terbuka pada pemeriksaan inspekulo"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Dok, saya sedang hamil 10 minggu usia 28 tahun. Baru saja keluar darah merah segar dari jalan lahir cukup banyak."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Sudah berapa banyak darahnya Bu? Apakah disertai nyeri atau kram perut bawah dan pusing?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Sudah hampir penuh 1 pembalut dalam 2 jam ini dok, perut bawah juga terasa kram. Belum sampai pingsan sih tapi saya panik."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah keluar gumpalan jaringan atau ada demam?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Ada gumpalan darah kecil dok, demam tidak ada."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Perdarahan saat hamil adalah tanda bahaya obstetri Bu. Segera ke IGD rumah sakit atau dokter kandungan sekarang untuk USG dan evaluasi langsung."
+    }
+  ]
+}

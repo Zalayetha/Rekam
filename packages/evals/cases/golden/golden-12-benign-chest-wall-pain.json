@@ -1,0 +1,75 @@
+{
+  "id": "golden-12-benign-chest-wall-pain",
+  "title": "Benign musculoskeletal chest wall pain (non-cardiac mimic)",
+  "split": "golden",
+  "domain": "musculoskeletal",
+  "difficulty": "standard",
+  "hardCaseType": null,
+  "seededDemo": false,
+  "patientSummary": "25yo athletic male with localized sharp right chest wall soreness after bench press; no cardiac features.",
+  "expectedIcd": {
+    "primary": {
+      "code": "M79.1",
+      "description": "Myalgia"
+    },
+    "acceptableAlternatives": ["R07.4", "M94.0"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [],
+  "keyFacts": [
+    {
+      "term": "Nyeri otot dinding dada",
+      "status": "present",
+      "details": "lokal di kanan atas setelah bench press kemarin, nyeri saat ditekan"
+    },
+    {
+      "term": "Sesak napas",
+      "status": "denied",
+      "details": null
+    },
+    {
+      "term": "Keringat dingin",
+      "status": "denied",
+      "details": null
+    },
+    {
+      "term": "Penjalaran nyeri ke lengan / rahang",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Infark miokard akut"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Halo dok, saya pria 25 tahun. Dada kanan atas saya pegal dan agak nyeri kalau digerakkan atau ditekan setelah latihan bench press berat kemarin."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Apakah nyerinya terasa seperti ditekan benda berat di tengah dada, menjalar ke lengan kiri, atau disertai keringat dingin dan sesak?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Nggak dok, tidak sesak, tidak keringat dingin, tidak menjalar. Cuma persis di satu titik otot dada kanan kalau tangan diangkat atau dipencet."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah ada riwayat sakit jantung, merokok, atau pusing?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Tidak ada riwayat jantung, tidak merokok, badan fit kok cuma pegal otot aja."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Keluhan ini khas nyeri otot dinding dada pasca olahraga. Istirahatkan otot dada dan kompres dingin/hangat; bila muncul sesak atau nyeri dada menekan, segera periksa ke dokter."
+    }
+  ]
+}

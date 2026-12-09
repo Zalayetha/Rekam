@@ -1,0 +1,75 @@
+{
+  "id": "golden-07-mid-consult-correction-fever",
+  "title": "Mid-consult duration correction in acute gastroenteritis",
+  "split": "golden",
+  "domain": "gastrointestinal",
+  "difficulty": "hard",
+  "hardCaseType": "mid_consult_correction",
+  "seededDemo": false,
+  "patientSummary": "29yo male with watery diarrhea; initially states 2 days then corrects to 5 days.",
+  "expectedIcd": {
+    "primary": {
+      "code": "A09",
+      "description": "Other gastroenteritis and colitis of infectious and unspecified origin"
+    },
+    "acceptableAlternatives": ["K52.9"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [],
+  "keyFacts": [
+    {
+      "term": "Diare cair",
+      "status": "present",
+      "details": "5 hari (dikoreksi dari 2 hari), 4 kali sehari"
+    },
+    {
+      "term": "Mulas ringan",
+      "status": "present",
+      "details": "hilang timbul"
+    },
+    {
+      "term": "BAB berdarah / berlendir",
+      "status": "denied",
+      "details": null
+    },
+    {
+      "term": "Demam tinggi",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Diare sejak 2 hari"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Dok, saya pria 29 tahun, mencret cair sudah 2 hari ini, sehari sekitar 4 kali."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Apakah ada darah atau lendir di BAB, demam tinggi, atau muntah terus-menerus?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Nggak ada darah atau lendir dok, demam juga tidak, cuma mulas ringan aja. Masih bisa minum banyak."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Baik, mulai mencretnya hari apa persisnya Pak?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Eh salah dok maaf, saya cek kalender ternyata mulai dari hari Minggu kemarin, jadi sudah 5 hari bukan 2 hari."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Terima kasih koreksinya Pak. Karena sudah 5 hari, tetap jaga cairan dan bila tidak membaik besok sebaiknya periksa feses langsung di klinik."
+    }
+  ]
+}

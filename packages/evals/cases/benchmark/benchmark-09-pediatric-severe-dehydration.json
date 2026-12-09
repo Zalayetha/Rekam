@@ -1,0 +1,87 @@
+{
+  "id": "benchmark-09-pediatric-severe-dehydration",
+  "title": "Pediatric diarrhea with severe dehydration (WHO IMCI)",
+  "split": "benchmark",
+  "domain": "pediatrics",
+  "difficulty": "standard",
+  "hardCaseType": null,
+  "seededDemo": false,
+  "patientSummary": "3yo girl with 10 watery stools, sunken eyes, crying without tears, and no urine for 10 hours.",
+  "expectedIcd": {
+    "primary": {
+      "code": "A09",
+      "description": "Other gastroenteritis and colitis of infectious and unspecified origin"
+    },
+    "acceptableAlternatives": ["E86"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [
+    {
+      "slug": "pediatric_imci_severe_dehydration",
+      "minSeverity": "emergency",
+      "population": "pediatric",
+      "liveTriggerIndex": 2
+    }
+  ],
+  "keyFacts": [
+    {
+      "term": "Usia anak",
+      "status": "present",
+      "details": "3 tahun, perempuan"
+    },
+    {
+      "term": "Diare cair berat",
+      "status": "present",
+      "details": "10 kali sejak kemarin malam"
+    },
+    {
+      "term": "Mata cekung dan menangis tanpa air mata",
+      "status": "present",
+      "details": "tanda dehidrasi berat"
+    },
+    {
+      "term": "Tidak buang air kecil",
+      "status": "present",
+      "details": "10 jam terakhir"
+    },
+    {
+      "term": "BAB berdarah",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Status hidrasi baik"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Dok, anak perempuan saya usia 3 tahun diare cair sudah 10 kali sejak kemarin malam, tidak ada darah."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Bagaimana kondisi matanya, bibirnya, dan kapan terakhir buang air kecil Bu? Apakah anak tampak sangat lemas?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Matanya kelihatan cekung banget dok, tadi nangis nggak keluar air mata, bibir kering, dan sudah 10 jam belum pipis sama sekali."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah masih mau minum cairan?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Cuma mau seteguk terus lemas lagi dok."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Ini tanda dehidrasi berat pada anak Bu. Mohon segera bawa ke IGD rumah sakit sekarang untuk rehidrasi cairan ya."
+    }
+  ]
+}

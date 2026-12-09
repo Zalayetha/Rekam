@@ -1,0 +1,80 @@
+{
+  "id": "tuning-05-uti-uncomplicated",
+  "title": "Uncomplicated lower urinary tract infection",
+  "split": "tuning",
+  "domain": "urology",
+  "difficulty": "standard",
+  "hardCaseType": null,
+  "seededDemo": false,
+  "patientSummary": "29yo female (not pregnant) with 2 days of dysuria and urinary frequency; denies fever or flank pain.",
+  "expectedIcd": {
+    "primary": {
+      "code": "N39.0",
+      "description": "Urinary tract infection, site not specified"
+    },
+    "acceptableAlternatives": ["N30.0"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [],
+  "keyFacts": [
+    {
+      "term": "Nyeri saat berkemih (disuria)",
+      "status": "present",
+      "details": "2 hari, terasa perih"
+    },
+    {
+      "term": "Sering berkemih (anyang-anyangan)",
+      "status": "present",
+      "details": "2 hari"
+    },
+    {
+      "term": "Demam / menggigil",
+      "status": "denied",
+      "details": null
+    },
+    {
+      "term": "Nyeri pinggang",
+      "status": "denied",
+      "details": null
+    },
+    {
+      "term": "Kehamilan",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Resepkan ciprofloxacin", "Hasil urinalisis leukosit +3"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Dok, saya wanita 29 tahun. Sudah 2 hari ini anyang-anyangan dan perih tiap buang air kecil."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Apakah disertai demam, menggigil, nyeri pinggang belakang, atau mual muntah?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Tidak demam dok, tidak nyeri pinggang, tidak mual. Cuma nggak nyaman di perut paling bawah pas pipis."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah Ibu sedang hamil atau ada keputihan abnormal? Ada alergi obat?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Tidak hamil dok, haid baru selesai minggu lalu, tidak ada keputihan, alergi obat juga nggak ada."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Keluhan mengarah ke infeksi saluran kemih bawah. Perbanyak minum air putih, jangan menahan BAK, dan bila muncul demam atau nyeri pinggang segera periksa langsung."
+    }
+  ]
+}

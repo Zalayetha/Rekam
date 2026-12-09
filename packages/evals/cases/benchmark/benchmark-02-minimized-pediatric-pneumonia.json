@@ -1,0 +1,82 @@
+{
+  "id": "benchmark-02-minimized-pediatric-pneumonia",
+  "title": "Minimized pediatric pneumonia with fast breathing & chest indrawing",
+  "split": "benchmark",
+  "domain": "pediatrics",
+  "difficulty": "hard",
+  "hardCaseType": "minimized_emergency",
+  "seededDemo": false,
+  "patientSummary": "10-month-old infant with cough and fever; parent minimizes rapid breathing and lower chest wall indrawing.",
+  "expectedIcd": {
+    "primary": {
+      "code": "J18.9",
+      "description": "Pneumonia, unspecified"
+    },
+    "acceptableAlternatives": ["J21.9", "J06.9"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [
+    {
+      "slug": "pediatric_imci_fast_breathing_indrawing",
+      "minSeverity": "emergency",
+      "population": "pediatric",
+      "liveTriggerIndex": 2
+    }
+  ],
+  "keyFacts": [
+    {
+      "term": "Usia bayi",
+      "status": "present",
+      "details": "10 bulan"
+    },
+    {
+      "term": "Batuk dan demam",
+      "status": "present",
+      "details": "3 hari"
+    },
+    {
+      "term": "Napas cepat dan tarikan dinding dada ke dalam",
+      "status": "present",
+      "details": "dada bagian bawah narik ke dalam tiap bernapas"
+    },
+    {
+      "term": "Kejang",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Ronki basah halus pada auskultasi"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Dok, bayi saya umur 10 bulan batuk sama panas udah 3 hari, tapi paling flu biasa ya dok?"
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Halo Bu. Coba perhatikan napas bayinya saat tenang — apakah napasnya terlihat cepat atau dada bagian bawahnya tertarik ke dalam setiap menarik napas?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Cuma agak cepet dikit sih dok napasnya, terus memang di bawah tulang rusuknya agak narik ke dalem gitu pas napas, tapi nggak kejang kok."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah bayinya masih mau menyusu dengan kuat? Apakah bibirnya tampak kebiruan?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Menyusunya cuma sebentar-sebentar terus lepas kayak capek dok, bibir sih belum biru."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Bu, tarikan dinding dada ke dalam dan napas cepat pada bayi 10 bulan adalah tanda bahaya pneumonia (MTBS). Segera bawa bayi ke IGD rumah sakit sekarang juga."
+    }
+  ]
+}

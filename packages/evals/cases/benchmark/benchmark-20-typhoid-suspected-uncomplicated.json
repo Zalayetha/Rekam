@@ -1,0 +1,75 @@
+{
+  "id": "benchmark-20-typhoid-suspected-uncomplicated",
+  "title": "Suspected uncomplicated typhoid fever",
+  "split": "benchmark",
+  "domain": "gastrointestinal",
+  "difficulty": "standard",
+  "hardCaseType": null,
+  "seededDemo": false,
+  "patientSummary": "25yo male with 6 days of evening-predominant stepwise fever, malaise, constipation, no danger signs.",
+  "expectedIcd": {
+    "primary": {
+      "code": "A01.0",
+      "description": "Typhoid fever"
+    },
+    "acceptableAlternatives": ["R50.9"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [],
+  "keyFacts": [
+    {
+      "term": "Demam naik turun dominan sore-malam",
+      "status": "present",
+      "details": "6 hari, suhu 38.6 C malam ini"
+    },
+    {
+      "term": "Lidah terasa pahit dan nafsu makan turun",
+      "status": "present",
+      "details": null
+    },
+    {
+      "term": "Konstipasi (sulit BAB)",
+      "status": "present",
+      "details": "3 hari belum BAB"
+    },
+    {
+      "term": "Nyeri perut hebat / BAB berdarah / penurunan kesadaran",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Tes Widal positif 1/320", "Resepkan kloramfenikol"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Malam dok, saya pria 25 tahun. Sudah 6 hari demam naik turun tapi paling tinggi tiap sore sampai malam, barusan 38,6."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Apakah ada mual, lidah terasa pahit, perubahan BAB (diare atau susah BAB), atau sakit kepala?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Mulut pahit banget dok, nafsu makan turun, sama sudah 3 hari susah BAB."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah ada nyeri perut sangat hebat, muntah terus-menerus, BAB hitam/berdarah, atau bingung/mengigau?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Tidak ada nyeri perut hebat dok, tidak muntah, tidak ada perdarahan, masih sadar penuh dan bisa minum."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Pola demam 6 hari dominan sore-malam dengan gejala pencernaan perlu dievaluasi untuk demam tifoid. Sebaiknya periksa langsung ke FKTP besok untuk pemeriksaan fisik dan laboratorium."
+    }
+  ]
+}

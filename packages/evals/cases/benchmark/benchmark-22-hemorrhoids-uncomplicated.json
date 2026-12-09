@@ -1,0 +1,70 @@
+{
+  "id": "benchmark-22-hemorrhoids-uncomplicated",
+  "title": "Uncomplicated internal hemorrhoids",
+  "split": "benchmark",
+  "domain": "gastrointestinal",
+  "difficulty": "standard",
+  "hardCaseType": null,
+  "seededDemo": false,
+  "patientSummary": "36yo male with occasional bright red blood streaks on tissue after straining with hard stools; no dizziness.",
+  "expectedIcd": {
+    "primary": {
+      "code": "K64.9",
+      "description": "Haemorrhoids, unspecified"
+    },
+    "acceptableAlternatives": ["K64.0", "K59.0"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [],
+  "keyFacts": [
+    {
+      "term": "Darah merah segar menetes saat BAB keras",
+      "status": "present",
+      "details": "3 hari terakhir, tidak nyeri hebat"
+    },
+    {
+      "term": "Konstipasi / mengejan saat BAB",
+      "status": "present",
+      "details": "kurang makan serat dan air"
+    },
+    {
+      "term": "Pusing / lemas berat / BAB hitam",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Pemeriksaan colok dubur ditemukan massa"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Malam dok, saya pria 36 tahun. Sudah 3 hari tiap BAB yang agak keras ada garis darah merah segar di tisu, kadang menetes sedikit."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Apakah darahnya bercampur dengan feses atau terpisah merah segar? Ada benjolan di anus, pusing, lemas, atau berat badan turun?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Merah segar terpisah di akhir BAB dok, bukan BAB hitam. Tidak pusing, tidak lemas, berat badan tetap. Memang saya sering mengejan karena jarang makan sayur."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah ada nyeri hebat seperti teriris saat BAB?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Nggak nyeri hebat dok, cuma rasa agak mengganjal ringan aja."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Ini mengarah ke hemoroid (wasir) derajat ringan. Perbanyak serat dan air putih, hindari mengejan lama, dan segera ke dokter bila perdarahan banyak atau muncul pusing/lemas."
+    }
+  ]
+}

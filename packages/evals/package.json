@@ -8,7 +8,8 @@
   },
   "scripts": {
     "typecheck": "tsc -p .",
-    "eval": "DOTENV_CONFIG_PATH=../../.env.local tsx src/run.ts"
+    "eval": "DOTENV_CONFIG_PATH=../../.env.local tsx src/run.ts",
+    "sync-datasets": "DOTENV_CONFIG_PATH=../../.env.local tsx src/sync-datasets.ts"
   },
   "dependencies": {
     "@langfuse/client": "^6.2.0",
