@@ -1,1 +1,22 @@
-{}
+{
+  "fact-extractor": {
+    "version": 1,
+    "hash": "fa50d58dbcbeb9ed"
+  },
+  "soap-writer": {
+    "version": 1,
+    "hash": "79b19f1ff5d695b9"
+  },
+  "icd-coder": {
+    "version": 1,
+    "hash": "1b971357eef7ae02"
+  },
+  "red-flag-detector": {
+    "version": 1,
+    "hash": "5c1a8d026fbfc719"
+  },
+  "evidence-verifier": {
+    "version": 1,
+    "hash": "7da8c7fce1c646b8"
+  }
+}
