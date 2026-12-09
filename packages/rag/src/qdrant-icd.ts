@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { deterministicUuid } from "./fhir-bundle.ts";
+import { deterministicUuid } from "./uuid.ts";
 import {
   entryToSearchText,
   icdScopeSchema,

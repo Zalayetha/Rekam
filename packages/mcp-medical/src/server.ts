@@ -5,11 +5,7 @@ import {
   buildSatusehatFhirBundle,
   fhirBundleOutputSchema,
 } from "./fhir-bundle.ts";
-import {
-  createLocalIcdSearcher,
-  icdSearchCandidateSchema,
-  type IcdSearcher,
-} from "./icd-searcher.ts";
+import { createLocalIcdSearcher, icdSearchCandidateSchema, type IcdSearcher } from "@rekam/rag";
 
 export const SERVER_NAME = "rekam-medical";
 export const SERVER_VERSION = "0.0.0";
