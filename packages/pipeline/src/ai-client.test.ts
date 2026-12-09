@@ -1,10 +1,10 @@
 import type { ReadableSpan } from "@opentelemetry/sdk-trace-base";
 import { InMemorySpanExporter, SimpleSpanProcessor } from "@opentelemetry/sdk-trace-base";
 import { convertArrayToReadableStream, MockLanguageModelV4 } from "ai/test";
-import { afterAll, afterEach, beforeAll, describe, expect, expectTypeOf, it } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, expectTypeOf, it, vi } from "vitest";
 import { z } from "zod";
 import { createAiClient } from "./ai-client.ts";
-import { liveModels, type ModelId, type ModelRegistry } from "./models.ts";
+import { liveModels, type ModelId, type ModelRegistry, type PipelineStage } from "./models.ts";
 import { withPipelineTrace, type PipelineTraceInfo } from "./telemetry.ts";
 import { setupTracing, type Tracing } from "./tracing.ts";
 
@@ -54,8 +54,27 @@ async function finishedSpans() {
   return exporter.getFinishedSpans();
 }
 
-const stageSpan = (spans: ReadableSpan[], stage: string) =>
+const stageSpan = (spans: ReadableSpan[], stage: PipelineStage) =>
   spans.find((s) => s.attributes["gen_ai.agent.name"] === `rekam.${stage}`);
+
+/** The stage span, its generation (`chat`) span beneath it, and the root span above it. */
+function expectStageInRun(spans: ReadableSpan[], stage: PipelineStage, root: string) {
+  const byId = new Map(spans.map((s) => [s.spanContext().spanId, s]));
+  const ancestors = (span: ReadableSpan) => {
+    const chain: ReadableSpan[] = [];
+    for (let p = byId.get(span.parentSpanContext?.spanId ?? ""); p;) {
+      chain.push(p);
+      p = byId.get(p.parentSpanContext?.spanId ?? "");
+    }
+    return chain;
+  };
+  const stageSpanFound = stageSpan(spans, stage);
+  expect(stageSpanFound, `rekam.${stage} span`).toBeDefined();
+  const generation = spans.find((s) => s.attributes["gen_ai.operation.name"] === "chat");
+  expect(generation, "generation span").toBeDefined();
+  expect(ancestors(generation!)).toContain(stageSpanFound);
+  expect(ancestors(stageSpanFound!).map((s) => s.name)).toContain(root);
+}
 
 describe("AI client", () => {
   it("generate inside a pipeline run records the stage span in that run's trace", async () => {
@@ -70,10 +89,11 @@ describe("AI client", () => {
     expectTypeOf(text).toEqualTypeOf<string>();
     const spans = await finishedSpans();
     expect(new Set(spans.map((s) => s.spanContext().traceId))).toEqual(new Set([traceId]));
-    expect(stageSpan(spans, "factExtraction")).toBeDefined();
+    expectStageInRun(spans, "factExtraction", "pipeline.live");
     expect(spans.find((s) => s.name === "pipeline.live")?.attributes).toMatchObject({
       "session.id": "consult-1",
       "langfuse.trace.tags": ["mode:live", "fact-extractor@v1"],
+      "langfuse.trace.metadata.consultId": '"consult-1"',
       "langfuse.trace.metadata.mode": '"live"',
     });
   });
@@ -88,21 +108,26 @@ describe("AI client", () => {
     expectTypeOf(result).toEqualTypeOf<{ code: string; reason: string }>();
     // A pre-built options object with a schema is typed by the schema too.
     const options = { stage: "icdCoder" as const, prompt: "…", schema };
-    expectTypeOf(ai.generate(options)).resolves.toEqualTypeOf<{ code: string; reason: string }>();
+    expectTypeOf(await ai.generate(options)).toEqualTypeOf<{ code: string; reason: string }>();
   });
 
-  it("stream records the same stage span", async () => {
+  it("stream inside a pipeline run records the same stage span and yields the text so far", async () => {
     const ai = createAiClient(() => mockModel("Subjective: demam."));
 
-    const result = ai.stream({ stage: "soapWriter", prompt: "…" });
-    let text = "";
-    for await (const chunk of result.textStream) text += chunk;
+    const { partials, final } = await withPipelineTrace(traceInfo, async () => {
+      const result = ai.stream({ stage: "soapWriter", prompt: "…" });
+      const seen: string[] = [];
+      for await (const partial of result.partials) seen.push(partial);
+      return { partials: seen, final: await result.final };
+    });
 
-    expect(text).toBe("Subjective: demam.");
-    expect(stageSpan(await finishedSpans(), "soapWriter")).toBeDefined();
+    expect(partials.at(-1)).toBe("Subjective: demam.");
+    expect(final).toBe("Subjective: demam.");
+    expectTypeOf(final).toEqualTypeOf<string>();
+    expectStageInRun(await finishedSpans(), "soapWriter", "pipeline.live");
   });
 
-  it("stream with a schema yields the parsed object", async () => {
+  it("stream with a schema yields partial objects and the validated object", async () => {
     const ai = createAiClient(() => mockModel('{"summary":"demam"}'));
 
     const result = ai.stream({
@@ -110,8 +135,43 @@ describe("AI client", () => {
       prompt: "…",
       schema: z.object({ summary: z.string() }),
     });
+    expectTypeOf(result.partials).toEqualTypeOf<AsyncIterable<{ summary?: string }>>();
 
-    expect(await result.output).toEqual({ summary: "demam" });
+    expect(await result.final).toEqual({ summary: "demam" });
+    expectTypeOf(await result.final).toEqualTypeOf<{ summary: string }>();
+  });
+
+  it("records the stage span even when the stream is never read", async () => {
+    const ai = createAiClient(() => mockModel("unread"));
+
+    ai.stream({ stage: "soapWriter", prompt: "…" });
+
+    await vi.waitFor(async () =>
+      expect(stageSpan(await finishedSpans(), "soapWriter")).toBeDefined(),
+    );
+  });
+
+  it("surfaces a mid-stream provider error to the caller and marks the span as failed", async () => {
+    const failing = new MockLanguageModelV4({
+      doStream: {
+        stream: convertArrayToReadableStream([
+          { type: "stream-start", warnings: [] },
+          { type: "error", error: new Error("provider down") },
+        ]),
+      },
+    });
+    const ai = createAiClient(() => failing);
+
+    const result = ai.stream({ stage: "icdCoder", prompt: "…" });
+
+    await expect(async () => {
+      for await (const _ of result.partials) {
+        // read until the error
+      }
+    }).rejects.toThrow("provider down");
+    await expect(result.final).rejects.toThrow("provider down");
+    // SpanStatusCode.ERROR
+    expect(stageSpan(await finishedSpans(), "icdCoder")?.status.code).toBe(2);
   });
 
   it("built from a model config and registry, uses the stage's configured model", async () => {

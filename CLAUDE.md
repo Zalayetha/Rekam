@@ -18,7 +18,7 @@ pnpm monorepo. `apps/web` (Vite + React + shadcn/ui), `apps/api` (Hono on Cloudf
 - **OpenTelemetry**: `@opentelemetry/api` is pinned to a single version in `pnpm-workspace.yaml`. Don't add a second copy.
 
 - **Validation**: validate data with `zod` schemas.
-- **Model calls**: call models through `createAiClient` from `@rekam/pipeline`. It picks the stage's model and traces the call as `rekam.<stage>`. Build it from a `ModelConfig` plus `createModelRegistry(providerKeysFromEnv(env))`, or from a per-stage function returning a mock model in tests.
+- **Model calls**: call models through `createAiClient` from `@rekam/pipeline`. It picks the stage's model and traces the call as `rekam.<stage>`. Build it from a `ModelConfig` plus `createModelRegistry(providerKeysFromEnv(env))`, or from a per-stage function returning a mock model in tests. Only the client itself and the tracing-setup tests call `generateText`/`streamText` directly, passing `telemetry: stageTelemetry(stage)` (`experimental_telemetry` is a deprecated alias in AI SDK v7).
 
 ## Agent skills
 
