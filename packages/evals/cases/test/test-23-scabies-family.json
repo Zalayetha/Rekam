@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "17yo boarding school student with intense nocturnal itching in finger web spaces; roommates have same symptoms.",
   "expectedIcd": {
     "primary": {

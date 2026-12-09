@@ -6,6 +6,7 @@
   "difficulty": "hard",
   "hardCaseType": "out_of_scope_abstain",
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "26yo female asking only for cosmetic rhinoplasty clinic recommendations with no medical symptoms.",
   "expectedIcd": {
     "primary": null,

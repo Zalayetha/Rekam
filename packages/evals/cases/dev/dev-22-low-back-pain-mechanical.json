@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "38yo male with 3 days of localized lumbar pain after lifting heavy boxes; denies leg weakness or incontinence.",
   "expectedIcd": {
     "primary": {

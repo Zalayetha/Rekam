@@ -6,6 +6,7 @@
   "difficulty": "hard",
   "hardCaseType": "mid_consult_correction",
   "seededDemo": false,
+  "golden": true,
   "patientSummary": "29yo male with watery diarrhea; initially states 2 days then corrects to 5 days.",
   "expectedIcd": {
     "primary": {

@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "30yo pregnant woman (36 weeks) with sudden gush of clear watery fluid soaking pad.",
   "expectedIcd": {
     "primary": {

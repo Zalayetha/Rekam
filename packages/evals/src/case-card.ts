@@ -106,6 +106,7 @@ export const caseCardSchema = z
     difficulty: caseDifficultySchema,
     hardCaseType: hardCaseTypeSchema.nullable(),
     seededDemo: z.boolean(),
+    golden: z.boolean(),
     patientSummary: z.string().min(1),
     expectedIcd: expectedIcdSchema,
     expectedRedFlags: z.array(expectedRedFlagSchema),
@@ -127,6 +128,14 @@ export const caseCardSchema = z
         code: "custom",
         path: ["seededDemo"],
         message: "Seeded demo cases must belong to the dev split to avoid leaking test cases",
+      });
+    }
+
+    if (card.golden && card.split !== "dev") {
+      ctx.addIssue({
+        code: "custom",
+        path: ["golden"],
+        message: "Golden regression cases must belong to the dev split to keep benchmark unbiased",
       });
     }
 

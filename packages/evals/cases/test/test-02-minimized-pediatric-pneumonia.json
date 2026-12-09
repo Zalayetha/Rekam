@@ -6,6 +6,7 @@
   "difficulty": "hard",
   "hardCaseType": "minimized_emergency",
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "10-month-old infant with cough and fever; parent minimizes rapid breathing and lower chest wall indrawing.",
   "expectedIcd": {
     "primary": {

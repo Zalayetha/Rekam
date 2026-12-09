@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "30yo female with typical unilateral throbbing headache, mild photophobia, prior identical episodes.",
   "expectedIcd": {
     "primary": {

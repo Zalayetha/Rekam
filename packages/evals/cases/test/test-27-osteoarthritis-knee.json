@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "59yo female with 6 months of right knee pain on stairs and brief morning stiffness (<20 min); no redness/fever.",
   "expectedIcd": {
     "primary": {

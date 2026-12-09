@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "23yo female with 2 days of nasal congestion, sneezing, clear mucus, afebrile.",
   "expectedIcd": {
     "primary": {

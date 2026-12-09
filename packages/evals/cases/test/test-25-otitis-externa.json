@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "21yo male with right ear pain and itching 2 days after swimming; no fever or mastoid swelling.",
   "expectedIcd": {
     "primary": {

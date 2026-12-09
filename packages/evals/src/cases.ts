@@ -33,3 +33,8 @@ export function loadCaseCards(split: EvalSplit | "all" = "all"): CaseCard[] {
 export function loadSeededDemoCases(): CaseCard[] {
   return loadSplit("dev").filter((card) => card.seededDemo);
 }
+
+/** Returns the curated must-pass regression subset (always from dev). */
+export function loadGoldenCases(): CaseCard[] {
+  return loadSplit("dev").filter((card) => card.golden);
+}

@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "23yo female with fatigue, heavy menstrual bleeding, and recent clinic lab Hb 9.8 g/dL; denies syncope or dyspnea.",
   "expectedIcd": {
     "primary": {

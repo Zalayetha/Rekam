@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "50yo male with known Type 2 DM, fasting glucose 188 mg/dL, mild polydipsia, no DKA symptoms.",
   "expectedIcd": {
     "primary": {

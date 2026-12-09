@@ -6,6 +6,7 @@
   "difficulty": "hard",
   "hardCaseType": "heavy_slang",
   "seededDemo": false,
+  "golden": true,
   "patientSummary": "22yo female using heavy Jakarta slang and English code-switching for mild acute diarrhea.",
   "expectedIcd": {
     "primary": {

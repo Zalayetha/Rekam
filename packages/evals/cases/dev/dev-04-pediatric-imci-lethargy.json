@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": true,
+  "golden": true,
   "patientSummary": "18-month-old child (10 kg) with watery diarrhea, vomiting everything, lethargy, unable to drink.",
   "expectedIcd": {
     "primary": {

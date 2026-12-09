@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "36yo male with occasional bright red blood streaks on tissue after straining with hard stools; no dizziness.",
   "expectedIcd": {
     "primary": {

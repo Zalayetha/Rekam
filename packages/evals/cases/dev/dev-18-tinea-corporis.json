@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "33yo male with 2-week itchy annular scaly rash on forearm worsening with sweat.",
   "expectedIcd": {
     "primary": {

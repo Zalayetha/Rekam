@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "35yo female with known asthma, severe wheezing, speaking in short phrases, home oximeter SpO2 90%.",
   "expectedIcd": {
     "primary": {

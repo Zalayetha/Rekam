@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "58yo male taking frequent painkillers for knee pain, now with black tarry stools and dizziness.",
   "expectedIcd": {
     "primary": {

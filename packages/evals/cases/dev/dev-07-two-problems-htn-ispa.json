@@ -6,6 +6,7 @@
   "difficulty": "hard",
   "hardCaseType": "two_problems",
   "seededDemo": false,
+  "golden": true,
   "patientSummary": "52yo female with known hypertension (home BP 148/92) also presenting with 3 days of runny nose and cough.",
   "expectedIcd": {
     "primary": {

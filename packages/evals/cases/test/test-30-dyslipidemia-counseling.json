@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "45yo male bringing routine checkup lab (total cholesterol 255, LDL 175); asymptomatic, no chest pain.",
   "expectedIcd": {
     "primary": {

@@ -6,6 +6,7 @@
   "difficulty": "hard",
   "hardCaseType": "off_topic_chatter",
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "41yo female with brief positional spinning vertigo when rolling in bed, surrounded by long off-topic chatter.",
   "expectedIcd": {
     "primary": {

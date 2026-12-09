@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "29yo female (not pregnant) with 2 days of dysuria and urinary frequency; denies fever or flank pain.",
   "expectedIcd": {
     "primary": {

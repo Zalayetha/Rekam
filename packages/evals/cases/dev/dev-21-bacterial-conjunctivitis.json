@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "19yo male with 2 days of red right eye and yellowish discharge; normal vision and no severe eye pain.",
   "expectedIcd": {
     "primary": {

@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "27yo female with 2 days of bilateral band-like headache from long screen hours; no red flags.",
   "expectedIcd": {
     "primary": {

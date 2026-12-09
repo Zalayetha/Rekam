@@ -6,6 +6,7 @@
   "difficulty": "hard",
   "hardCaseType": "mid_consult_correction",
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "20yo female with acute sore throat and fever; initially denies drug allergies then corrects to penicillin allergy.",
   "expectedIcd": {
     "primary": {

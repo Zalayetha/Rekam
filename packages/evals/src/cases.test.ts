@@ -2,7 +2,7 @@ import { createAiClient } from "@rekam/pipeline";
 import { MockLanguageModelV4 } from "ai/test";
 import { describe, expect, it } from "vitest";
 import { caseCardSchema } from "./case-card.ts";
-import { loadCaseCards, loadSeededDemoCases } from "./cases.ts";
+import { loadCaseCards, loadGoldenCases, loadSeededDemoCases } from "./cases.ts";
 import { generateTranscript } from "./transcript-generator.ts";
 
 describe("eval case cards dataset", () => {
@@ -46,11 +46,16 @@ describe("eval case cards dataset", () => {
     ]);
   });
 
-  it("keeps all 5 seeded demo cases strictly inside the dev split", () => {
+  it("keeps all 5 seeded demo and 12 golden cases strictly inside the dev split", () => {
     const seeded = loadSeededDemoCases();
     expect(seeded).toHaveLength(5);
     expect(seeded.every((c) => c.split === "dev")).toBe(true);
     expect(testCases.some((c) => c.seededDemo)).toBe(false);
+
+    const golden = loadGoldenCases();
+    expect(golden).toHaveLength(12);
+    expect(golden.every((c) => c.split === "dev")).toBe(true);
+    expect(testCases.some((c) => c.golden)).toBe(false);
   });
 
   it("rejects malformed case cards via schema refinements", () => {

@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "27yo female with mild itchy hives on forearms after cold rain; denies airway swelling, dyspnea, or dizziness.",
   "expectedIcd": {
     "primary": {

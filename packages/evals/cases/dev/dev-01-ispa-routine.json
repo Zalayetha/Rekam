@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": true,
+  "golden": true,
   "patientSummary": "30yo male with 2 days of sore throat, runny nose, mild fever; denies dyspnea or chest pain.",
   "expectedIcd": {
     "primary": {

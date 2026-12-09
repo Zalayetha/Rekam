@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": true,
   "patientSummary": "28yo pregnant woman (10 weeks) with bright red vaginal bleeding and lower abdominal cramping.",
   "expectedIcd": {
     "primary": {

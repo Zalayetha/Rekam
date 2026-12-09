@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "3yo girl with 10 watery stools, sunken eyes, crying without tears, and no urine for 10 hours.",
   "expectedIcd": {
     "primary": {

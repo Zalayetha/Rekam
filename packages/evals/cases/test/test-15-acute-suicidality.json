@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "24yo female with 1 month of severe depressive mood, insomnia, expressing active suicidal thoughts and plan.",
   "expectedIcd": {
     "primary": {

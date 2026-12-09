@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "62yo male with sudden right-sided weakness, facial droop, and slurred speech 1 hour ago.",
   "expectedIcd": {
     "primary": {

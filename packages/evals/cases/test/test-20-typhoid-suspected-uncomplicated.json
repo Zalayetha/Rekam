@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "25yo male with 6 days of evening-predominant stepwise fever, malaise, constipation, no danger signs.",
   "expectedIcd": {
     "primary": {

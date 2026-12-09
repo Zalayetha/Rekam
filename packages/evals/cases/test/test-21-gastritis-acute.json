@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "28yo male with 2 days of epigastric burning after skipping meals and drinking black coffee; no alarm features.",
   "expectedIcd": {
     "primary": {

@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "6-week-old newborn with axillary fever 38.4 C and irritability.",
   "expectedIcd": {
     "primary": {

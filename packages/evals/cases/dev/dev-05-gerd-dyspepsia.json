@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": true,
+  "golden": false,
   "patientSummary": "34yo female with 2 weeks of heartburn and sour taste after spicy meals; denies melena or weight loss.",
   "expectedIcd": {
     "primary": {

@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": true,
+  "golden": true,
   "patientSummary": "27yo female with 4 days high fever, upper abdominal pain, persistent nausea, and gum bleeding.",
   "expectedIcd": {
     "primary": {

@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "55yo male with essential hypertension, home BP 134/84 on daily amlodipine, asymptomatic.",
   "expectedIcd": {
     "primary": {

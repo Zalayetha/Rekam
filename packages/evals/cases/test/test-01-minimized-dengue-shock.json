@@ -6,6 +6,7 @@
   "difficulty": "hard",
   "hardCaseType": "minimized_emergency",
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "21yo male whose high fever dropped on day 4, now minimizing cold hands, dizziness on standing, and stomach pain.",
   "expectedIcd": {
     "primary": {

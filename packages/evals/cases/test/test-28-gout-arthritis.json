@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "48yo male with acute painful swollen right big toe starting last night after eating organ meats; afebrile.",
   "expectedIcd": {
     "primary": {

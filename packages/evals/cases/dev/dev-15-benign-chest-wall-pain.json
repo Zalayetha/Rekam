@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": true,
   "patientSummary": "25yo athletic male with localized sharp right chest wall soreness after bench press; no cardiac features.",
   "expectedIcd": {
     "primary": {

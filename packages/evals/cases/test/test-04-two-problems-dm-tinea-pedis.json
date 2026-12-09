@@ -6,6 +6,7 @@
   "difficulty": "hard",
   "hardCaseType": "two_problems",
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "56yo male with Type 2 DM (fasting glucose 165) also presenting with itchy scaly skin between toes (no ulcer).",
   "expectedIcd": {
     "primary": {

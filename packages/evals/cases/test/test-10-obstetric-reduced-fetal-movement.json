@@ -6,6 +6,7 @@
   "difficulty": "standard",
   "hardCaseType": null,
   "seededDemo": false,
+  "golden": false,
   "patientSummary": "29yo pregnant woman (34 weeks) noticing no fetal movement since yesterday afternoon.",
   "expectedIcd": {
     "primary": {
