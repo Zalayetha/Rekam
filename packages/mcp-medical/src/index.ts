@@ -1,8 +1,6 @@
+export * from "@rekam/rag";
 export { createInProcessClient } from "./client.ts";
 export * from "./fhir-bundle.ts";
-export * from "./icd-catalog.ts";
-export * from "./icd-searcher.ts";
-export * from "./qdrant-icd.ts";
 export {
   createMedicalServer,
   searchIcd10InputSchema,

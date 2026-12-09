@@ -1,12 +1,13 @@
-import { describe, expect, it, vi } from "vitest";
-import { createInProcessClient } from "./client.ts";
-import { deterministicUuid, fhirBundleOutputSchema } from "./fhir-bundle.ts";
-import { whoIcdCodeSchema } from "./icd-catalog.ts";
 import {
   createQdrantIcdSearcher,
+  deterministicUuid,
   ingestFktpToQdrant,
   QDRANT_ICD_COLLECTION,
-} from "./qdrant-icd.ts";
+  whoIcdCodeSchema,
+} from "@rekam/rag";
+import { describe, expect, it, vi } from "vitest";
+import { createInProcessClient } from "./client.ts";
+import { fhirBundleOutputSchema } from "./fhir-bundle.ts";
 import { searchIcd10OutputSchema, SERVER_NAME } from "./server.ts";
 
 function parseToolJson<T>(

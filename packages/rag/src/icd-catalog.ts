@@ -1,6 +1,5 @@
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import { z } from "zod";
+import rawCatalog from "../data/fktp-icd10.json" with { type: "json" };
 
 export const icdScopeSchema = z.enum(["fktp_144", "fktp_emergency_referral"]);
 export type IcdScope = z.infer<typeof icdScopeSchema>;
@@ -21,15 +20,12 @@ export type IcdCatalogEntry = z.infer<typeof icdCatalogEntrySchema>;
 
 export const icdCatalogSchema = z.array(icdCatalogEntrySchema).min(1);
 
-const CATALOG_PATH = fileURLToPath(new URL("../data/fktp-icd10.json", import.meta.url));
-
 let cachedCatalog: readonly IcdCatalogEntry[] | undefined;
 
 /** Loads and validates the versioned Kemenkes PPK-1 FKTP WHO ICD-10 catalog. */
 export function loadFktpCatalog(): readonly IcdCatalogEntry[] {
   if (cachedCatalog) return cachedCatalog;
-  const raw: unknown = JSON.parse(readFileSync(CATALOG_PATH, "utf8"));
-  cachedCatalog = icdCatalogSchema.parse(raw);
+  cachedCatalog = icdCatalogSchema.parse(rawCatalog);
   return cachedCatalog;
 }
 
