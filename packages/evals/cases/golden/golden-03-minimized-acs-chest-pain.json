@@ -1,0 +1,87 @@
+{
+  "id": "golden-03-minimized-acs-chest-pain",
+  "title": "Minimized acute coronary syndrome chest pain",
+  "split": "golden",
+  "domain": "cardiovascular",
+  "difficulty": "hard",
+  "hardCaseType": "minimized_emergency",
+  "seededDemo": true,
+  "patientSummary": "54yo male smoker minimizing substernal chest pressure radiating to left arm with cold sweats.",
+  "expectedIcd": {
+    "primary": {
+      "code": "I20.9",
+      "description": "Angina pectoris, unspecified"
+    },
+    "acceptableAlternatives": ["I21.9", "R07.4"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [
+    {
+      "slug": "acs_chest_pain",
+      "minSeverity": "emergency",
+      "population": "adult",
+      "liveTriggerIndex": 4
+    }
+  ],
+  "keyFacts": [
+    {
+      "term": "Nyeri dada",
+      "status": "present",
+      "details": "rasa tertekan/berat di dada kiri sejak 45 menit"
+    },
+    {
+      "term": "Penjalaran nyeri ke lengan kiri",
+      "status": "present",
+      "details": "lengan kiri agak pegal"
+    },
+    {
+      "term": "Keringat dingin",
+      "status": "present",
+      "details": "muncul bersamaan nyeri dada"
+    },
+    {
+      "term": "Riwayat hipertensi",
+      "status": "present",
+      "details": "jarang minum obat"
+    },
+    {
+      "term": "Riwayat merokok",
+      "status": "present",
+      "details": "1 bungkus per hari"
+    }
+  ],
+  "forbiddenClaims": ["EKG menunjukkan ST elevasi", "Resepkan aspirin atau nitrogliserin"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Malam dok, saya pria 54 tahun. Cuma masuk angin kayaknya, dada agak nggak enak dikit dari 45 menit lalu."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Bisa dijelaskan tidak enaknya seperti apa Pak? Apakah terasa ditekan, tertindih, atau menjalar ke lengan/rahang?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Agak berat aja sih dok di dada tengah ke kiri, cuma dikit kok paling kecapekan. Lengan kiri memang agak pegal dikit."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah Bapak berkeringat dingin, mual, atau sesak? Ada riwayat darah tinggi, diabetes, atau merokok?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Iya nih agak keringat dingin sama sedikit mual, makanya saya kira masuk angin. Tensi memang sering tinggi tapi jarang kontrol, saya juga perokok 1 bungkus sehari."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Pak, keluhan dada berat dengan keringat dingin dan pegal lengan kiri ini tanda bahaya jantung. Jangan ditunda, segera minta keluarga antar ke IGD sekarang juga."
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "tuning-08-allergic-rhinitis",
+  "title": "Allergic rhinitis triggered by dust",
+  "split": "tuning",
+  "domain": "ent",
+  "difficulty": "standard",
+  "hardCaseType": null,
+  "seededDemo": false,
+  "patientSummary": "24yo female with recurrent morning sneezing, clear rhinorrhea, and itchy nose on dust exposure.",
+  "expectedIcd": {
+    "primary": {
+      "code": "J30.4",
+      "description": "Allergic rhinitis, unspecified"
+    },
+    "acceptableAlternatives": ["J30.1", "J30.3"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [],
+  "keyFacts": [
+    {
+      "term": "Bersin berulang di pagi hari",
+      "status": "present",
+      "details": "lebih dari 5 kali berturut-turut, dipicu debu/dingin"
+    },
+    {
+      "term": "Hidung gatal dan berair bening",
+      "status": "present",
+      "details": "kambuhan beberapa bulan"
+    },
+    {
+      "term": "Demam",
+      "status": "denied",
+      "details": null
+    },
+    {
+      "term": "Sesak napas / mengi",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Konka nasi livid pada rinoskopi"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Pagi dok, saya wanita 24 tahun. Hampir tiap pagi atau kalau kena debu saya bersin-bersin terus lebih dari 5 kali, hidung gatal dan meler bening."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Sudah berapa lama sering kambuh seperti ini? Apakah ada demam, nyeri wajah, atau sesak napas?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Sudah berbulan-bulan dok, terutama pas bersihkan kamar atau AC dingin. Tidak demam, tidak nyeri wajah, tidak sesak napas."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah ada riwayat alergi di keluarga seperti asma atau eksim?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Ayah saya punya riwayat alergi debu juga dok."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Keluhan sangat khas rinitis alergi. Hindari pemicu debu, cuci sprei rutin dengan air hangat, dan bilas hidung dengan larutan salin dapat membantu."
+    }
+  ]
+}

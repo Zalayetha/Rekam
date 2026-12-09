@@ -1,19 +1,19 @@
 /**
- * `pnpm eval:sync [--tuning] [--benchmark] [--golden]`
+ * `pnpm eval:sync [--tuning] [--golden] [--benchmark]`
  *
- * Idempotently creates `rekam/tuning-v1`, `rekam/benchmark-v1`, and
- * `rekam/golden-v1` datasets in Langfuse and upserts their case cards.
+ * Idempotently creates `rekam/tuning-v1`, `rekam/golden-v1`, and
+ * `rekam/benchmark-v1` datasets in Langfuse and upserts their case cards.
  */
 import { LangfuseClient } from "@langfuse/client";
+import type { EvalSplit } from "./case-card.ts";
 import { env } from "./env.ts";
-import { syncDatasetsToLangfuse, type DatasetTarget } from "./langfuse-sync.ts";
+import { syncDatasetsToLangfuse } from "./langfuse-sync.ts";
 
-const requested: DatasetTarget[] = [];
+const requested: EvalSplit[] = [];
 if (process.argv.includes("--tuning")) requested.push("tuning");
-if (process.argv.includes("--benchmark")) requested.push("benchmark");
 if (process.argv.includes("--golden")) requested.push("golden");
-const targets: DatasetTarget[] =
-  requested.length > 0 ? requested : ["tuning", "benchmark", "golden"];
+if (process.argv.includes("--benchmark")) requested.push("benchmark");
+const splits: EvalSplit[] = requested.length > 0 ? requested : ["tuning", "golden", "benchmark"];
 
 const langfuse = new LangfuseClient({
   publicKey: env.LANGFUSE_PUBLIC_KEY,
@@ -21,8 +21,8 @@ const langfuse = new LangfuseClient({
   baseUrl: env.LANGFUSE_BASE_URL,
 });
 
-console.log(`Syncing datasets [${targets.join(", ")}] to ${env.LANGFUSE_BASE_URL}…`);
-const results = await syncDatasetsToLangfuse(langfuse, targets);
+console.log(`Syncing datasets [${splits.join(", ")}] to ${env.LANGFUSE_BASE_URL}…`);
+const results = await syncDatasetsToLangfuse(langfuse, splits);
 for (const r of results) {
   console.log(`Synced ${r.itemCount} case cards -> dataset "${r.datasetName}"`);
 }

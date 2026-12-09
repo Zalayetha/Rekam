@@ -21,20 +21,15 @@ function loadSplit(split: EvalSplit): CaseCard[] {
   });
 }
 
-/** Loads and validates case cards for a split ("dev", "test", or "all"). */
+/** Loads and validates case cards for a split ("tuning", "golden", "benchmark", or "all"). */
 export function loadCaseCards(split: EvalSplit | "all" = "all"): CaseCard[] {
   if (split === "all") {
-    return [...loadSplit("dev"), ...loadSplit("test")];
+    return [...loadSplit("tuning"), ...loadSplit("golden"), ...loadSplit("benchmark")];
   }
   return loadSplit(split);
 }
 
-/** Returns the dev cases flagged for public web demo replay. */
+/** Returns the cases flagged for public web demo replay (never from benchmark). */
 export function loadSeededDemoCases(): CaseCard[] {
-  return loadSplit("dev").filter((card) => card.seededDemo);
-}
-
-/** Returns the curated must-pass regression subset (always from dev). */
-export function loadGoldenCases(): CaseCard[] {
-  return loadSplit("dev").filter((card) => card.golden);
+  return [...loadSplit("tuning"), ...loadSplit("golden")].filter((card) => card.seededDemo);
 }

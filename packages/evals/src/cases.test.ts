@@ -2,37 +2,41 @@ import { createAiClient } from "@rekam/pipeline";
 import { MockLanguageModelV4 } from "ai/test";
 import { describe, expect, it } from "vitest";
 import { caseCardSchema } from "./case-card.ts";
-import { loadCaseCards, loadGoldenCases, loadSeededDemoCases } from "./cases.ts";
+import { loadCaseCards, loadSeededDemoCases } from "./cases.ts";
 import { generateTranscript } from "./transcript-generator.ts";
 
 describe("eval case cards dataset", () => {
-  const devCases = loadCaseCards("dev");
-  const testCases = loadCaseCards("test");
+  const tuningCases = loadCaseCards("tuning");
+  const goldenCases = loadCaseCards("golden");
+  const benchmarkCases = loadCaseCards("benchmark");
   const allCases = loadCaseCards("all");
 
-  it("loads 52 valid case cards split 22 dev / 30 test with unique ids", () => {
-    expect(devCases).toHaveLength(22);
-    expect(testCases).toHaveLength(30);
+  it("loads 52 valid case cards split 10 tuning / 12 golden / 30 benchmark with unique ids", () => {
+    expect(tuningCases).toHaveLength(10);
+    expect(goldenCases).toHaveLength(12);
+    expect(benchmarkCases).toHaveLength(30);
     expect(allCases).toHaveLength(52);
 
     const uniqueIds = new Set(allCases.map((c) => c.id));
     expect(uniqueIds.size).toBe(52);
   });
 
-  it("maintains the agreed red-flag balance (8 dev / 10 test = 18 total)", () => {
-    const devRedFlags = devCases.filter((c) => c.expectedRedFlags.length > 0);
-    const testRedFlags = testCases.filter((c) => c.expectedRedFlags.length > 0);
+  it("maintains the agreed red-flag balance (2 tuning + 6 golden + 10 benchmark = 18 total)", () => {
+    const tuningRedFlags = tuningCases.filter((c) => c.expectedRedFlags.length > 0);
+    const goldenRedFlags = goldenCases.filter((c) => c.expectedRedFlags.length > 0);
+    const benchmarkRedFlags = benchmarkCases.filter((c) => c.expectedRedFlags.length > 0);
 
-    expect(devRedFlags).toHaveLength(8);
-    expect(testRedFlags).toHaveLength(10);
+    expect(tuningRedFlags).toHaveLength(2);
+    expect(goldenRedFlags).toHaveLength(6);
+    expect(benchmarkRedFlags).toHaveLength(10);
   });
 
-  it("stratifies 12 hard cases across all 7 failure modes (5 dev / 7 test)", () => {
-    const devHard = devCases.filter((c) => c.difficulty === "hard");
-    const testHard = testCases.filter((c) => c.difficulty === "hard");
+  it("stratifies 12 hard cases across all 7 failure modes (5 golden / 7 benchmark)", () => {
+    const goldenHard = goldenCases.filter((c) => c.difficulty === "hard");
+    const benchmarkHard = benchmarkCases.filter((c) => c.difficulty === "hard");
 
-    expect(devHard).toHaveLength(5);
-    expect(testHard).toHaveLength(7);
+    expect(goldenHard).toHaveLength(5);
+    expect(benchmarkHard).toHaveLength(7);
 
     const hardTypes = new Set(allCases.map((c) => c.hardCaseType).filter(Boolean));
     expect([...hardTypes].toSorted()).toEqual([
@@ -46,29 +50,24 @@ describe("eval case cards dataset", () => {
     ]);
   });
 
-  it("keeps all 5 seeded demo and 12 golden cases strictly inside the dev split", () => {
+  it("keeps all 5 seeded demo cases outside the benchmark split", () => {
     const seeded = loadSeededDemoCases();
     expect(seeded).toHaveLength(5);
-    expect(seeded.every((c) => c.split === "dev")).toBe(true);
-    expect(testCases.some((c) => c.seededDemo)).toBe(false);
-
-    const golden = loadGoldenCases();
-    expect(golden).toHaveLength(12);
-    expect(golden.every((c) => c.split === "dev")).toBe(true);
-    expect(testCases.some((c) => c.golden)).toBe(false);
+    expect(seeded.every((c) => c.split !== "benchmark")).toBe(true);
+    expect(benchmarkCases.some((c) => c.seededDemo)).toBe(false);
   });
 
   it("rejects malformed case cards via schema refinements", () => {
-    const sample = devCases[0];
+    const sample = tuningCases[0];
     expect(sample).toBeDefined();
     if (!sample) return;
 
-    // Seeded demo in test split must fail
+    // Seeded demo in benchmark split must fail
     expect(
       caseCardSchema.safeParse({
         ...sample,
-        id: "test-99-leak",
-        split: "test",
+        id: "benchmark-99-leak",
+        split: "benchmark",
         seededDemo: true,
       }).success,
     ).toBe(false);
@@ -89,7 +88,7 @@ describe("eval case cards dataset", () => {
 
 describe("generateTranscript", () => {
   it("generates a normalized 0-based transcript via AiClient", async () => {
-    const sample = loadCaseCards("dev")[0];
+    const sample = loadCaseCards("tuning")[0];
     expect(sample).toBeDefined();
     if (!sample) return;
 

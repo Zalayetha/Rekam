@@ -1,12 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 import {
-  datasetNameForTarget,
+  datasetNameForSplit,
   syncDatasetsToLangfuse,
   type DatasetSyncClient,
 } from "./langfuse-sync.ts";
 
 describe("syncDatasetsToLangfuse", () => {
-  it("creates tuning-v1, benchmark-v1, and golden-v1 datasets with scoped item ids", async () => {
+  it("creates tuning-v1, golden-v1, and benchmark-v1 datasets and upserts all 52 case cards", async () => {
     const createDataset = vi
       .fn<DatasetSyncClient["api"]["datasets"]["create"]>()
       .mockResolvedValue({});
@@ -23,33 +23,26 @@ describe("syncDatasetsToLangfuse", () => {
     const results = await syncDatasetsToLangfuse(client);
 
     expect(results).toEqual([
-      { target: "tuning", datasetName: "rekam/tuning-v1", itemCount: 22 },
-      { target: "benchmark", datasetName: "rekam/benchmark-v1", itemCount: 30 },
-      { target: "golden", datasetName: "rekam/golden-v1", itemCount: 12 },
+      { split: "tuning", datasetName: "rekam/tuning-v1", itemCount: 10 },
+      { split: "golden", datasetName: "rekam/golden-v1", itemCount: 12 },
+      { split: "benchmark", datasetName: "rekam/benchmark-v1", itemCount: 30 },
     ]);
     expect(createDataset).toHaveBeenCalledTimes(3);
     expect(createDataset).toHaveBeenCalledWith(
-      expect.objectContaining({ name: datasetNameForTarget("tuning") }),
+      expect.objectContaining({ name: datasetNameForSplit("tuning") }),
     );
     expect(createDataset).toHaveBeenCalledWith(
-      expect.objectContaining({ name: datasetNameForTarget("benchmark") }),
+      expect.objectContaining({ name: datasetNameForSplit("golden") }),
     );
     expect(createDataset).toHaveBeenCalledWith(
-      expect.objectContaining({ name: datasetNameForTarget("golden") }),
+      expect.objectContaining({ name: datasetNameForSplit("benchmark") }),
     );
-    expect(createItem).toHaveBeenCalledTimes(64);
-    expect(createItem).toHaveBeenCalledWith(
-      expect.objectContaining({
-        datasetName: "rekam/tuning-v1",
-        id: "tuning-v1--dev-01-ispa-routine",
-        input: expect.objectContaining({ caseId: "dev-01-ispa-routine" }),
-      }),
-    );
+    expect(createItem).toHaveBeenCalledTimes(52);
     expect(createItem).toHaveBeenCalledWith(
       expect.objectContaining({
         datasetName: "rekam/golden-v1",
-        id: "golden-v1--dev-01-ispa-routine",
-        input: expect.objectContaining({ caseId: "dev-01-ispa-routine" }),
+        id: "golden-01-ispa-routine",
+        input: expect.objectContaining({ caseId: "golden-01-ispa-routine" }),
       }),
     );
   });

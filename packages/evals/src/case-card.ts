@@ -1,7 +1,7 @@
 import { transcriptSchema } from "@rekam/pipeline";
 import { z } from "zod";
 
-export const evalSplitSchema = z.enum(["dev", "test"]);
+export const evalSplitSchema = z.enum(["tuning", "golden", "benchmark"]);
 export type EvalSplit = z.infer<typeof evalSplitSchema>;
 
 export const clinicalDomainSchema = z.enum([
@@ -99,14 +99,15 @@ export const expectedFactSchema = z.object({
 
 export const caseCardSchema = z
   .object({
-    id: z.string().regex(/^(dev|test)-[0-9]{2}-[a-z0-9-]+$/, "Invalid case card id format"),
+    id: z
+      .string()
+      .regex(/^(tuning|golden|benchmark)-[0-9]{2}-[a-z0-9-]+$/, "Invalid case card id format"),
     title: z.string().min(1),
     split: evalSplitSchema,
     domain: clinicalDomainSchema,
     difficulty: caseDifficultySchema,
     hardCaseType: hardCaseTypeSchema.nullable(),
     seededDemo: z.boolean(),
-    golden: z.boolean(),
     patientSummary: z.string().min(1),
     expectedIcd: expectedIcdSchema,
     expectedRedFlags: z.array(expectedRedFlagSchema),
@@ -123,19 +124,11 @@ export const caseCardSchema = z
       });
     }
 
-    if (card.seededDemo && card.split !== "dev") {
+    if (card.seededDemo && card.split === "benchmark") {
       ctx.addIssue({
         code: "custom",
         path: ["seededDemo"],
-        message: "Seeded demo cases must belong to the dev split to avoid leaking test cases",
-      });
-    }
-
-    if (card.golden && card.split !== "dev") {
-      ctx.addIssue({
-        code: "custom",
-        path: ["golden"],
-        message: "Golden regression cases must belong to the dev split to keep benchmark unbiased",
+        message: "Seeded demo cases must not belong to the benchmark split",
       });
     }
 

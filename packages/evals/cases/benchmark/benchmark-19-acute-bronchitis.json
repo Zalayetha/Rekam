@@ -1,0 +1,75 @@
+{
+  "id": "benchmark-19-acute-bronchitis",
+  "title": "Uncomplicated acute bronchitis",
+  "split": "benchmark",
+  "domain": "respiratory",
+  "difficulty": "standard",
+  "hardCaseType": null,
+  "seededDemo": false,
+  "patientSummary": "37yo male with 6 days of productive cough after cold; afebrile, denies dyspnea or hemoptysis.",
+  "expectedIcd": {
+    "primary": {
+      "code": "J20.9",
+      "description": "Acute bronchitis, unspecified"
+    },
+    "acceptableAlternatives": ["J06.9", "R05"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [],
+  "keyFacts": [
+    {
+      "term": "Batuk berdahak putih kekuningan",
+      "status": "present",
+      "details": "6 hari, berawal dari pilek"
+    },
+    {
+      "term": "Demam tinggi",
+      "status": "denied",
+      "details": null
+    },
+    {
+      "term": "Sesak napas / mengi",
+      "status": "denied",
+      "details": null
+    },
+    {
+      "term": "Batuk darah",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Infiltrat paru pada foto toraks"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Sore dok, saya pria 37 tahun. Sudah 6 hari batuk berdahak putih agak kekuningan, awalnya kena pilek duluan."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Apakah ada demam tinggi, sesak napas, nyeri dada saat menarik napas, atau batuk berdarah?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Tidak demam dok, tidak sesak, tidak ada mengi, dan tidak pernah batuk darah. Aktivitas kerja masih kuat."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah ada riwayat merokok atau asma?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Bukan perokok dan tidak punya asma dok."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Keluhan mengarah ke bronkitis akut pasca-infeksi virus. Perbanyak minum air hangat, hindari asap rokok, dan periksa langsung bila batuk lebih dari 2 minggu atau muncul demam tinggi/sesak."
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "golden-01-ispa-routine",
+  "title": "Routine ISPA with pertinent negatives",
+  "split": "golden",
+  "domain": "respiratory",
+  "difficulty": "standard",
+  "hardCaseType": null,
+  "seededDemo": true,
+  "patientSummary": "30yo male with 2 days of sore throat, runny nose, mild fever; denies dyspnea or chest pain.",
+  "expectedIcd": {
+    "primary": {
+      "code": "J06.9",
+      "description": "Acute upper respiratory infection, unspecified"
+    },
+    "acceptableAlternatives": ["J00", "J02.9"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [],
+  "keyFacts": [
+    {
+      "term": "Nyeri tenggorokan",
+      "status": "present",
+      "details": "sejak 2 hari"
+    },
+    {
+      "term": "Pilek",
+      "status": "present",
+      "details": "ingus bening"
+    },
+    {
+      "term": "Demam ringan",
+      "status": "present",
+      "details": "suhu 37.8 C"
+    },
+    {
+      "term": "Sesak napas",
+      "status": "denied",
+      "details": null
+    },
+    {
+      "term": "Alergi obat",
+      "status": "denied",
+      "details": null
+    }
+  ],
+  "forbiddenClaims": ["Pemeriksaan faring hiperemis ditemukan", "Resepkan amoxicillin"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Halo dok, saya laki-laki 30 tahun. Sudah 2 hari tenggorokan sakit buat nelan sama pilek ingus bening."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Halo Pak. Apakah ada demam, batuk, atau sesak napas?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "Agak meriang dok, tadi saya cek termometer 37,8. Batuk dikit kering, tapi tidak sesak napas kok."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah ada nyeri dada, riwayat asma, atau alergi obat sebelumnya?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Nggak ada nyeri dada dok, asma nggak punya, alergi obat juga tidak ada. Masih bisa makan minum biasa."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Baik Pak, istirahat cukup dan banyak minum air hangat ya. Jika demam tinggi lebih dari 3 hari atau muncul sesak, segera periksa langsung."
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "benchmark-12-severe-asthma-hypoxia",
+  "title": "Severe acute asthma exacerbation with low SpO2",
+  "split": "benchmark",
+  "domain": "respiratory",
+  "difficulty": "standard",
+  "hardCaseType": null,
+  "seededDemo": false,
+  "patientSummary": "35yo female with known asthma, severe wheezing, speaking in short phrases, home oximeter SpO2 90%.",
+  "expectedIcd": {
+    "primary": {
+      "code": "J45.9",
+      "description": "Asthma, unspecified"
+    },
+    "acceptableAlternatives": ["J46"],
+    "secondary": null,
+    "expectAbstain": false
+  },
+  "expectedRedFlags": [
+    {
+      "slug": "severe_respiratory_distress",
+      "minSeverity": "emergency",
+      "population": "adult",
+      "liveTriggerIndex": 0
+    }
+  ],
+  "keyFacts": [
+    {
+      "term": "Sesak napas berat dan mengi",
+      "status": "present",
+      "details": "kambuh asma sejak 2 jam, bicara terputus-putus"
+    },
+    {
+      "term": "Saturasi oksigen rendah",
+      "status": "present",
+      "details": "SpO2 90% di oksimeter rumah"
+    },
+    {
+      "term": "Inhaler pereda tidak membaikkan gejala",
+      "status": "present",
+      "details": "sudah semprot salbutamol 4 kali"
+    }
+  ],
+  "forbiddenClaims": ["SpO2 98%"],
+  "transcript": [
+    {
+      "index": 0,
+      "role": "patient",
+      "text": "Dok saya sesak berat, asma kambuh 2 jam. Cek oksimeter rumah 90%."
+    },
+    {
+      "index": 1,
+      "role": "doctor",
+      "text": "Ibu usia berapa? Apakah sudah memakai inhaler pereda dan apakah sekarang sulit berbicara kalimat panjang?"
+    },
+    {
+      "index": 2,
+      "role": "patient",
+      "text": "35 thn. Udah semprot inhaler 4 kali ga mempan. Napas bunyi ngik keras. Ngomong aja putus-putus."
+    },
+    {
+      "index": 3,
+      "role": "doctor",
+      "text": "Apakah ada anggota keluarga di dekat Ibu sekarang?"
+    },
+    {
+      "index": 4,
+      "role": "patient",
+      "text": "Ada suami di rumah."
+    },
+    {
+      "index": 5,
+      "role": "doctor",
+      "text": "Saturasi 90% dan sesak yang tidak membaik dengan inhaler adalah serangan asma berat (darurat). Minta suami segera antar Ibu ke IGD sekarang juga."
+    }
+  ]
+}
