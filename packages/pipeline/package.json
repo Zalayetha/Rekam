@@ -7,7 +7,8 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "typecheck": "tsc -p ."
+    "typecheck": "tsc -p .",
+    "smoke:langfuse": "DOTENV_CONFIG_PATH=../../.env.local tsx scripts/smoke-langfuse.ts"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.115",
@@ -23,5 +24,9 @@
     "@rekam/prompts": "workspace:*",
     "ai": "^7.1.1",
     "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "dotenv": "^18.0.10",
+    "tsx": "^4.23.15"
   }
 }

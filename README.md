@@ -138,6 +138,8 @@ Check the database connection with `curl localhost:8787/api/health/db`.
 
 Every model call goes through the AI client (`createAiClient` in `packages/pipeline`), which tags it as `rekam.<stage>`. The shared tracing setup (`setupTracing`) sends the AI SDK's OpenTelemetry spans to Langfuse; the API and evals each call it once, labelled by environment (`development`, `eval`). Each pipeline run is one trace, tagged with `consultId`, mode, models and prompt versions. Tracing is off when the Langfuse keys are not set.
 
+To check that traces reach your Langfuse project, run `pnpm --filter @rekam/pipeline smoke:langfuse`. It sends one live-mode pipeline run under the `smoke` environment with a mock model (no model key needed) and reads it back from the Langfuse API. Add `--real --model <provider:model>` to call a real model.
+
 ## CI and automation
 
 - **CI** (`.github/workflows/ci.yml`): format, lint, typecheck, prompt-version check, unit tests and build, then Playwright.
