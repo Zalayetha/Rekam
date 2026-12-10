@@ -120,10 +120,14 @@ interface LatestDraftNote {
   aiDraft: DraftNoteResponse["output"];
 }
 
-describe("draft note", () => {
+// Each test builds a fresh PGlite database and runs the whole final pipeline, which
+// is slow on a loaded machine, so this file gets more than vitest's 5 s default.
+describe("draft note", { timeout: 20_000 }, () => {
   let mcp: Awaited<ReturnType<typeof createInProcessClient>>;
   beforeAll(async () => {
     mcp = await createInProcessClient();
+    // Warm the ICD search index once, so the first test doesn't pay for it.
+    await mcp.callTool({ name: "search_icd10", arguments: { query: "demam", limit: 1 } });
   });
   afterAll(async () => {
     await mcp.close();
