@@ -1,4 +1,12 @@
 import { z } from "zod";
+import {
+  createEmbedderFromEnv,
+  createOpenAiEmbedder,
+  DEFAULT_EMBEDDING_MODEL,
+  type EmbedderEnv,
+  type EmbedTextsFn,
+  type OpenAiEmbedderOptions,
+} from "./embedder.ts";
 import { deterministicUuid } from "./uuid.ts";
 import {
   entryToSearchText,
@@ -14,26 +22,16 @@ import {
   type IcdSearcher,
 } from "./icd-searcher.ts";
 
+export {
+  createEmbedderFromEnv,
+  createOpenAiEmbedder,
+  DEFAULT_EMBEDDING_MODEL,
+  type EmbedderEnv,
+  type EmbedTextsFn,
+  type OpenAiEmbedderOptions,
+};
+
 export const QDRANT_ICD_COLLECTION = "rekam_fktp_icd10";
-export const DEFAULT_EMBEDDING_MODEL = "text-embedding-3-small";
-
-export type EmbedTextsFn = (texts: string[]) => Promise<number[][]>;
-
-export interface OpenAiEmbedderOptions {
-  apiKey: string;
-  baseUrl?: string;
-  model?: string;
-  fetchFn?: typeof fetch;
-}
-
-const embeddingResponseSchema = z.object({
-  data: z.array(
-    z.object({
-      index: z.number().int().nonnegative(),
-      embedding: z.array(z.number()),
-    }),
-  ),
-});
 
 const qdrantPointSchema = z.object({
   id: z.union([z.number(), z.string()]),
@@ -66,30 +64,6 @@ function qdrantHeaders(apiKey?: string): Record<string, string> {
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   if (apiKey) headers["api-key"] = apiKey;
   return headers;
-}
-
-/**
- * Calls an OpenAI or OpenAI-compatible `/embeddings` endpoint using standard
- * `fetch` (works in both Node and Cloudflare Workers).
- */
-export function createOpenAiEmbedder(options: OpenAiEmbedderOptions): EmbedTextsFn {
-  const baseUrl = (options.baseUrl ?? "https://api.openai.com/v1").replace(/\/+$/, "");
-  const model = options.model ?? DEFAULT_EMBEDDING_MODEL;
-  const fetchFn = options.fetchFn ?? fetch;
-
-  return async (texts: string[]) => {
-    const res = await fetchFn(`${baseUrl}/embeddings`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${options.apiKey}`,
-      },
-      body: JSON.stringify({ model, input: texts }),
-    });
-    await assertOkResponse(res, "Embedding request");
-    const parsed = embeddingResponseSchema.parse(await res.json());
-    return parsed.data.toSorted((a, b) => a.index - b.index).map((item) => item.embedding);
-  };
 }
 
 export interface QdrantConnectionOptions {
@@ -241,26 +215,9 @@ export async function ingestFktpToQdrant(
   return { collection, upsertedCount: entries.length };
 }
 
-export interface QdrantSearcherEnv {
+export interface QdrantSearcherEnv extends EmbedderEnv {
   QDRANT_URL?: string;
   QDRANT_API_KEY?: string;
-  OPENAI_API_KEY?: string;
-  OPENAI_COMPATIBLE_BASE_URL?: string;
-  OPENAI_COMPATIBLE_API_KEY?: string;
-  EMBEDDING_MODEL?: string;
-}
-
-/** Builds an embedder from standard env vars, or `undefined` if no key is configured. */
-export function createEmbedderFromEnv(env: QdrantSearcherEnv): EmbedTextsFn | undefined {
-  const useCompat = Boolean(env.OPENAI_COMPATIBLE_BASE_URL && env.OPENAI_COMPATIBLE_API_KEY);
-  const apiKey = useCompat ? env.OPENAI_COMPATIBLE_API_KEY : env.OPENAI_API_KEY;
-  if (!apiKey) return undefined;
-
-  return createOpenAiEmbedder({
-    apiKey,
-    baseUrl: useCompat ? env.OPENAI_COMPATIBLE_BASE_URL || undefined : undefined,
-    model: env.EMBEDDING_MODEL || DEFAULT_EMBEDDING_MODEL,
-  });
 }
 
 /**

@@ -3,7 +3,7 @@ import type { CaseGrade, EvalSummary } from "./graders.ts";
 export interface ReportMetadata {
   split: string;
   modelLabel: string;
-  searchBackend: "qdrant-hybrid" | "local-bm25";
+  searchBackend: "pgvector-hybrid" | "qdrant-hybrid" | "local-bm25";
   promptVersions: readonly string[];
   generatedAt: string;
 }

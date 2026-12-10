@@ -20,7 +20,7 @@ import {
   type ModelConfig,
   withModelOverride,
 } from "@rekam/pipeline";
-import { createQdrantSearcherFromEnv } from "@rekam/rag";
+import { createPgvectorSearcherFromEnv } from "@rekam/rag";
 import type { EvalSplit } from "./case-card.ts";
 import { loadCaseCards } from "./cases.ts";
 import { env } from "./env.ts";
@@ -83,16 +83,17 @@ const langfuse = new LangfuseClient({
 
 const registry = createModelRegistry(providerKeysFromEnv(env));
 const ai = createAiClient({ config: modelConfig, registry });
-const qdrantSearcher = createQdrantSearcherFromEnv({
-  QDRANT_URL: env.QDRANT_URL || undefined,
-  QDRANT_API_KEY: env.QDRANT_API_KEY,
+const pgvectorSearcher = createPgvectorSearcherFromEnv({
+  DATABASE_URL: env.DATABASE_URL || undefined,
+  EMBEDDING_BASE_URL: env.EMBEDDING_BASE_URL || undefined,
+  EMBEDDING_API_KEY: env.EMBEDDING_API_KEY,
+  EMBEDDING_MODEL: env.EMBEDDING_MODEL,
   OPENAI_API_KEY: env.OPENAI_API_KEY,
   OPENAI_COMPATIBLE_BASE_URL: env.OPENAI_COMPATIBLE_BASE_URL || undefined,
   OPENAI_COMPATIBLE_API_KEY: env.OPENAI_COMPATIBLE_API_KEY,
-  EMBEDDING_MODEL: env.EMBEDDING_MODEL,
 });
-const searchBackend = qdrantSearcher ? "qdrant-hybrid" : "local-bm25";
-const mcpClient = await createInProcessClient({ icdSearcher: qdrantSearcher });
+const searchBackend = pgvectorSearcher ? "pgvector-hybrid" : "local-bm25";
+const mcpClient = await createInProcessClient({ icdSearcher: pgvectorSearcher });
 
 console.log(
   `Running eval on ${args.case ? `case ${args.case}` : `split "${split}"`} (${cases.length} cases) | model=${modelLabel} | search=${searchBackend}`,
