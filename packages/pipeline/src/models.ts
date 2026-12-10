@@ -68,7 +68,13 @@ export function createModelRegistry(keys: ProviderKeys): ModelRegistry {
   }
   const { baseURL, apiKey, name } = keys.compat ?? {};
   if (baseURL && apiKey) {
-    const compat = createOpenAICompatible({ name: name || "compat", baseURL, apiKey });
+    const compat = createOpenAICompatible({
+      name: name || "compat",
+      baseURL,
+      apiKey,
+      // Send the JSON schema as `response_format`; without it the model never sees enums.
+      supportsStructuredOutputs: true,
+    });
     factories.compat = (id) => compat(id);
   } else if (baseURL || apiKey) {
     const missing = baseURL
