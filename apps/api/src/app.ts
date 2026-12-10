@@ -12,6 +12,7 @@ import { eq, sql } from "drizzle-orm";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { z } from "zod";
+import { generateDraftNote, loadLatestDraftNote, type DraftNoteResult } from "./draft-note.ts";
 import type { Bindings } from "./env.ts";
 import { describeError } from "./errors.ts";
 import { loadLatestLiveAnalysis, runLiveAnalysis } from "./live-analysis.ts";
@@ -70,11 +71,12 @@ export function createApp(deps: AppDeps) {
       const { id } = c.req.valid("param");
       const row = await deps.db.query.consult.findFirst({ where: eq(schema.consult.id, id) });
       if (!row) return c.json({ error: "not_found" }, 404);
-      const [transcript, latestLiveAnalysis] = await Promise.all([
+      const [transcript, latestLiveAnalysis, latestDraftNote] = await Promise.all([
         loadTranscript(deps.db, id),
         loadLatestLiveAnalysis(deps.db, id),
+        loadLatestDraftNote(deps.db, id),
       ]);
-      return c.json({ ...row, transcript, latestLiveAnalysis });
+      return c.json({ ...row, transcript, latestLiveAnalysis, latestDraftNote });
     })
     .post(
       "/api/consults/:id/messages",
@@ -102,6 +104,35 @@ export function createApp(deps: AppDeps) {
         return consult
           ? c.json({ error: "consult_signed" }, 409)
           : c.json({ error: "not_found" }, 404);
+      },
+    )
+    .post(
+      "/api/consults/:id/notes",
+      zValidator("param", z.object({ id: z.uuid() })),
+      zValidator(
+        "json",
+        z.object({ language: z.enum(schema.noteLanguage.enumValues).default("id") }),
+      ),
+      async (c) => {
+        const { id } = c.req.valid("param");
+        const consult = await deps.db.query.consult.findFirst({
+          columns: { status: true },
+          where: eq(schema.consult.id, id),
+        });
+        if (!consult) return c.json({ error: "not_found" }, 404);
+        if (consult.status === "signed") return c.json({ error: "consult_signed" }, 409);
+
+        let result: DraftNoteResult;
+        try {
+          result = await generateDraftNote(deps, id, c.req.valid("json").language);
+        } catch (error) {
+          console.error("Note generation failed", { consultId: id, ...describeError(error) });
+          return c.json({ error: "note_generation_failed" }, 502);
+        }
+        if (result.status === "empty_transcript") return c.json({ error: "empty_transcript" }, 400);
+        if (result.status === "consult_signed") return c.json({ error: "consult_signed" }, 409);
+        const { note, output, traceId } = result;
+        return c.json({ note, output, traceId }, 201);
       },
     )
     .post("/api/debug/trace", async (c) => {

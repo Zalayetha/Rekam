@@ -91,7 +91,9 @@ async function setup(models: (stage: PipelineStage) => Model) {
   return { newConsult, append, read, db };
 }
 
-describe("live analysis", () => {
+// Each test builds a fresh PGlite database and runs the live pipeline; alongside the
+// draft-note tests that is slower than vitest's 5 s default on a loaded machine.
+describe("live analysis", { timeout: 20_000 }, () => {
   it("analyses a patient message and returns the message, facts, red flags and trace id", async () => {
     const { newConsult, append } = await setup(
       liveModels(jsonModel(headacheFacts), jsonModel(aiRedFlags)),
