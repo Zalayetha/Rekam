@@ -15,6 +15,7 @@ import { z } from "zod";
 import { generateDraftNote, loadLatestDraftNote, type DraftNoteResult } from "./draft-note.ts";
 import type { Bindings } from "./env.ts";
 import { describeError } from "./errors.ts";
+import { loadLatestLiveAnalysis, runLiveAnalysis } from "./live-analysis.ts";
 import { appendMessage, loadTranscript } from "./transcript.ts";
 
 const debugMockModel = new MockLanguageModelV4({
@@ -70,11 +71,12 @@ export function createApp(deps: AppDeps) {
       const { id } = c.req.valid("param");
       const row = await deps.db.query.consult.findFirst({ where: eq(schema.consult.id, id) });
       if (!row) return c.json({ error: "not_found" }, 404);
-      const [transcript, latestDraftNote] = await Promise.all([
+      const [transcript, latestLiveAnalysis, latestDraftNote] = await Promise.all([
         loadTranscript(deps.db, id),
+        loadLatestLiveAnalysis(deps.db, id),
         loadLatestDraftNote(deps.db, id),
       ]);
-      return c.json({ ...row, transcript, latestDraftNote });
+      return c.json({ ...row, transcript, latestLiveAnalysis, latestDraftNote });
     })
     .post(
       "/api/consults/:id/messages",
@@ -83,6 +85,15 @@ export function createApp(deps: AppDeps) {
       async (c) => {
         const { id } = c.req.valid("param");
         const message = await appendMessage(deps.db, id, c.req.valid("json"));
+        if (message?.role === "patient") {
+          try {
+            return c.json({ message, analysis: await runLiveAnalysis(deps, id) }, 201);
+          } catch (error) {
+            // The message is saved either way; the copilot panel just isn't updated.
+            console.error("Live analysis failed", { consultId: id, ...describeError(error) });
+            return c.json({ message, analysis: null, analysisError: "live_analysis_failed" }, 201);
+          }
+        }
         if (message) return c.json({ message }, 201);
 
         // Nothing saved: say why.
