@@ -1,5 +1,6 @@
 import { zValidator } from "@hono/zod-validator";
 import { schema, type Db } from "@rekam/db";
+import { findSeededDemoCase } from "@rekam/evals/seeded-demo";
 import {
   createAiClient,
   withPipelineTrace,
@@ -16,6 +17,7 @@ import { generateDraftNote, loadLatestDraftNote, type DraftNoteResult } from "./
 import type { Bindings } from "./env.ts";
 import { describeError } from "./errors.ts";
 import { loadLatestLiveAnalysis, runLiveAnalysis } from "./live-analysis.ts";
+import { createSeededConsult } from "./seeded-consult.ts";
 import { appendMessage, loadTranscript } from "./transcript.ts";
 
 const debugMockModel = new MockLanguageModelV4({
@@ -63,8 +65,14 @@ export function createApp(deps: AppDeps) {
       zValidator("json", z.object({ seededCaseId: z.string().optional() })),
       async (c) => {
         const { seededCaseId } = c.req.valid("json");
-        const [row] = await deps.db.insert(schema.consult).values({ seededCaseId }).returning();
-        return c.json(row, 201);
+        if (seededCaseId === undefined) {
+          const [row] = await deps.db.insert(schema.consult).values({}).returning();
+          return c.json(row, 201);
+        }
+        // Only demo-marked tuning and golden cases; benchmark cases are never bundled.
+        const seeded = findSeededDemoCase(seededCaseId);
+        if (!seeded) return c.json({ error: "unknown_seeded_case" }, 400);
+        return c.json(await createSeededConsult(deps.db, seeded), 201);
       },
     )
     .get("/api/consults/:id", zValidator("param", z.object({ id: z.uuid() })), async (c) => {

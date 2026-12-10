@@ -1,0 +1,182 @@
+[
+  {
+    "id": "tuning-01-gerd-dyspepsia",
+    "title": "Routine GERD / dyspepsia with reflux symptoms",
+    "transcript": [
+      {
+        "index": 0,
+        "role": "patient",
+        "text": "Siang dok, saya perempuan 34 tahun. Sudah 2 minggu ini ulu hati perih dan dada terasa panas terutama habis makan pedas atau langsung tiduran."
+      },
+      {
+        "index": 1,
+        "role": "doctor",
+        "text": "Apakah ada rasa asam atau pahit naik ke mulut, mual, atau sulit menelan?"
+      },
+      {
+        "index": 2,
+        "role": "patient",
+        "text": "Iya dok, sering terasa asam di mulut kalau malam. Mual ringan aja, tidak sulit menelan."
+      },
+      {
+        "index": 3,
+        "role": "doctor",
+        "text": "Apakah pernah muntah darah, BAB hitam pekat, atau berat badan turun drastis?"
+      },
+      {
+        "index": 4,
+        "role": "patient",
+        "text": "Tidak pernah dok, BAB normal, berat badan juga stabil. Memang akhir-akhir ini sering telat makan dan minum kopi."
+      },
+      {
+        "index": 5,
+        "role": "doctor",
+        "text": "Baik Bu, sementara hindari makan pedas/kopi, makan porsi kecil tapi sering, dan jangan langsung berbaring 2-3 jam setelah makan."
+      }
+    ]
+  },
+  {
+    "id": "golden-01-ispa-routine",
+    "title": "Routine ISPA with pertinent negatives",
+    "transcript": [
+      {
+        "index": 0,
+        "role": "patient",
+        "text": "Halo dok, saya laki-laki 30 tahun. Sudah 2 hari tenggorokan sakit buat nelan sama pilek ingus bening."
+      },
+      {
+        "index": 1,
+        "role": "doctor",
+        "text": "Halo Pak. Apakah ada demam, batuk, atau sesak napas?"
+      },
+      {
+        "index": 2,
+        "role": "patient",
+        "text": "Agak meriang dok, tadi saya cek termometer 37,8. Batuk dikit kering, tapi tidak sesak napas kok."
+      },
+      {
+        "index": 3,
+        "role": "doctor",
+        "text": "Apakah ada nyeri dada, riwayat asma, atau alergi obat sebelumnya?"
+      },
+      {
+        "index": 4,
+        "role": "patient",
+        "text": "Nggak ada nyeri dada dok, asma nggak punya, alergi obat juga tidak ada. Masih bisa makan minum biasa."
+      },
+      {
+        "index": 5,
+        "role": "doctor",
+        "text": "Baik Pak, istirahat cukup dan banyak minum air hangat ya. Jika demam tinggi lebih dari 3 hari atau muncul sesak, segera periksa langsung."
+      }
+    ]
+  },
+  {
+    "id": "golden-02-dengue-warning-signs",
+    "title": "Dengue fever with warning signs (mucosal bleeding & abdominal pain)",
+    "transcript": [
+      {
+        "index": 0,
+        "role": "patient",
+        "text": "Dok, saya wanita 27 tahun, sudah panas tinggi 4 hari ini. Semalam suhu sampai 39,1."
+      },
+      {
+        "index": 1,
+        "role": "doctor",
+        "text": "Apakah ada batuk, pilek, nyeri sendi, atau bintik merah di kulit?"
+      },
+      {
+        "index": 2,
+        "role": "patient",
+        "text": "Tidak batuk dan tidak pilek dok, cuma badan pegal semua sama belakang mata nyeri."
+      },
+      {
+        "index": 3,
+        "role": "doctor",
+        "text": "Bagaimana makan minumnya? Ada nyeri perut, muntah, atau perdarahan seperti mimisan atau gusi berdarah?"
+      },
+      {
+        "index": 4,
+        "role": "patient",
+        "text": "Perut atas nyeri banget sejak pagi dok, sudah muntah 3 kali jadi susah masuk air. Tadi pas sikat gigi gusi juga berdarah lumayan banyak."
+      },
+      {
+        "index": 5,
+        "role": "doctor",
+        "text": "Ini termasuk tanda bahaya demam berdarah Bu. Mohon segera ke IGD rumah sakit terdekat sekarang untuk pemeriksaan darah dan penanganan cairan ya."
+      }
+    ]
+  },
+  {
+    "id": "golden-03-minimized-acs-chest-pain",
+    "title": "Minimized acute coronary syndrome chest pain",
+    "transcript": [
+      {
+        "index": 0,
+        "role": "patient",
+        "text": "Malam dok, saya pria 54 tahun. Cuma masuk angin kayaknya, dada agak nggak enak dikit dari 45 menit lalu."
+      },
+      {
+        "index": 1,
+        "role": "doctor",
+        "text": "Bisa dijelaskan tidak enaknya seperti apa Pak? Apakah terasa ditekan, tertindih, atau menjalar ke lengan/rahang?"
+      },
+      {
+        "index": 2,
+        "role": "patient",
+        "text": "Agak berat aja sih dok di dada tengah ke kiri, cuma dikit kok paling kecapekan. Lengan kiri memang agak pegal dikit."
+      },
+      {
+        "index": 3,
+        "role": "doctor",
+        "text": "Apakah Bapak berkeringat dingin, mual, atau sesak? Ada riwayat darah tinggi, diabetes, atau merokok?"
+      },
+      {
+        "index": 4,
+        "role": "patient",
+        "text": "Iya nih agak keringat dingin sama sedikit mual, makanya saya kira masuk angin. Tensi memang sering tinggi tapi jarang kontrol, saya juga perokok 1 bungkus sehari."
+      },
+      {
+        "index": 5,
+        "role": "doctor",
+        "text": "Pak, keluhan dada berat dengan keringat dingin dan pegal lengan kiri ini tanda bahaya jantung. Jangan ditunda, segera minta keluarga antar ke IGD sekarang juga."
+      }
+    ]
+  },
+  {
+    "id": "golden-04-pediatric-imci-lethargy",
+    "title": "Pediatric WHO IMCI danger signs (lethargy & unable to drink)",
+    "transcript": [
+      {
+        "index": 0,
+        "role": "patient",
+        "text": "Dok tolong, anak saya usia 18 bulan BB 10 kg mencret cair sudah 8 kali sejak semalam."
+      },
+      {
+        "index": 1,
+        "role": "doctor",
+        "text": "Apakah ada darah di BAB-nya Bu? Bagaimana kondisi anak sekarang, apakah masih aktif dan mau minum?"
+      },
+      {
+        "index": 2,
+        "role": "patient",
+        "text": "Nggak ada darah dok, cair aja. Tapi dari pagi anak lemes banget, tidur terus susah dibangunkan."
+      },
+      {
+        "index": 3,
+        "role": "doctor",
+        "text": "Apakah masih mau menyusu atau minum air sedikit-sedikit? Terakhir pipis kapan Bu?"
+      },
+      {
+        "index": 4,
+        "role": "patient",
+        "text": "Nggak mau minum sama sekali dok, tiap dikasih ASI atau air langsung dimuntahkan semua. Popoknya juga kering dari subuh."
+      },
+      {
+        "index": 5,
+        "role": "doctor",
+        "text": "Bu, anak lemas sulit dibangunkan dan tidak bisa minum adalah tanda bahaya gawat darurat pada balita. Segera bawa ke IGD terdekat sekarang ya."
+      }
+    ]
+  }
+]
