@@ -4,12 +4,14 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./seeded-demo": "./src/seeded-demo.ts"
   },
   "scripts": {
     "typecheck": "tsc -p .",
     "eval": "DOTENV_CONFIG_PATH=../../.env.local tsx src/run.ts",
-    "sync-datasets": "DOTENV_CONFIG_PATH=../../.env.local tsx src/sync-datasets.ts"
+    "sync-datasets": "DOTENV_CONFIG_PATH=../../.env.local tsx src/sync-datasets.ts",
+    "gen:seeded-demo": "tsx scripts/generate-seeded-demo.ts"
   },
   "dependencies": {
     "@langfuse/client": "^6.2.0",

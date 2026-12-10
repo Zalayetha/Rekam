@@ -218,6 +218,9 @@ importers:
       '@rekam/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@rekam/evals':
+        specifier: workspace:*
+        version: link:../../packages/evals
       '@rekam/mcp-medical':
         specifier: workspace:*
         version: link:../../packages/mcp-medical
