@@ -12,6 +12,7 @@ import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { z } from "zod";
 import type { Bindings } from "./env.ts";
+import { appendMessage, loadTranscript } from "./transcript.ts";
 
 const debugMockModel = new MockLanguageModelV4({
   doGenerate: {
@@ -26,6 +27,11 @@ const debugMockModel = new MockLanguageModelV4({
 });
 
 const nowResultSchema = z.object({ rows: z.array(z.object({ now: z.string() })) });
+
+const appendMessageSchema = z.object({
+  role: z.enum(schema.messageRole.enumValues),
+  text: z.string().refine((text) => text.trim().length > 0, "Message text is empty."),
+});
 
 /** Pipeline mode, which picks the model config: cheap for live, stronger for final. */
 export type AnalysisMode = "live" | "final";
@@ -60,8 +66,28 @@ export function createApp(deps: AppDeps) {
     .get("/api/consults/:id", zValidator("param", z.object({ id: z.uuid() })), async (c) => {
       const { id } = c.req.valid("param");
       const row = await deps.db.query.consult.findFirst({ where: eq(schema.consult.id, id) });
-      return row ? c.json(row) : c.json({ error: "not_found" }, 404);
+      if (!row) return c.json({ error: "not_found" }, 404);
+      return c.json({ ...row, transcript: await loadTranscript(deps.db, id) });
     })
+    .post(
+      "/api/consults/:id/messages",
+      zValidator("param", z.object({ id: z.uuid() })),
+      zValidator("json", appendMessageSchema),
+      async (c) => {
+        const { id } = c.req.valid("param");
+        const message = await appendMessage(deps.db, id, c.req.valid("json"));
+        if (message) return c.json({ message }, 201);
+
+        // Nothing saved: say why.
+        const consult = await deps.db.query.consult.findFirst({
+          columns: { status: true },
+          where: eq(schema.consult.id, id),
+        });
+        return consult
+          ? c.json({ error: "consult_signed" }, 409)
+          : c.json({ error: "not_found" }, 404);
+      },
+    )
     .post("/api/debug/trace", async (c) => {
       if (c.env.ENABLE_DEBUG_ROUTES !== "true") {
         return c.json({ error: "not_found" }, 404);

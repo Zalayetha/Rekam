@@ -26,6 +26,8 @@ export const consult = pgTable("consult", {
   id: uuid().primaryKey().defaultRandom(),
   seededCaseId: text(),
   status: consultStatus().notNull().default("active"),
+  /** The index the next message gets. Bumped in the same statement that saves it. */
+  nextMessageIndex: integer().notNull().default(0),
   createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
 });
 
