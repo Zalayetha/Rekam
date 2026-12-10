@@ -1,10 +1,10 @@
 import { schema, type Db } from "@rekam/db";
 import { runLivePipeline } from "@rekam/pipeline";
-import { and, desc, eq, sql } from "drizzle-orm";
+import { and, desc, eq, ne, sql } from "drizzle-orm";
 import type { AppDeps } from "./app.ts";
 import { loadTranscript } from "./transcript.ts";
 
-const { analysisRun } = schema;
+const { analysisRun, consult } = schema;
 
 /**
  * Runs live mode on the consult's whole transcript, and nothing else, then saves the
@@ -23,16 +23,31 @@ export async function runLiveAnalysis(deps: AppDeps, consultId: string) {
   const result = await runLivePipeline({ consultId, transcript, ai: client, models });
   const { traceId, promptVersions, stageLatenciesMs, totalLatencyMs } = result.metadata;
 
-  await deps.db.insert(analysisRun).values({
-    consultId,
-    mode: "live",
-    language: "id",
-    models,
-    promptVersions,
-    langfuseTraceId: traceId,
-    output: { facts: result.facts, redFlags: result.redFlags },
-    metrics: { throughMessageIndex, stageLatenciesMs, totalLatencyMs },
-  });
+  // Saved only if the consult wasn't signed while the models ran: a signed record
+  // gets no new analysis. One statement, so a sign-off can't slip in between.
+  await deps.db.insert(analysisRun).select(
+    deps.db
+      .select({
+        id: sql`gen_random_uuid()`.as("id"),
+        consultId: consult.id,
+        mode: sql`'live'::analysis_mode`.as("mode"),
+        language: sql`'id'::note_language`.as("language"),
+        models: sql`${JSON.stringify(models)}::jsonb`.as("models"),
+        promptVersions: sql`${JSON.stringify(promptVersions)}::jsonb`.as("prompt_versions"),
+        langfuseTraceId: sql`${traceId}`.as("langfuse_trace_id"),
+        output:
+          sql`${JSON.stringify({ facts: result.facts, redFlags: result.redFlags })}::jsonb`.as(
+            "output",
+          ),
+        metrics:
+          sql`${JSON.stringify({ throughMessageIndex, stageLatenciesMs, totalLatencyMs })}::jsonb`.as(
+            "metrics",
+          ),
+        createdAt: sql`now()`.as("created_at"),
+      })
+      .from(consult)
+      .where(and(eq(consult.id, consultId), ne(consult.status, "signed"))),
+  );
 
   return { facts: result.facts, redFlags: result.redFlags, traceId };
 }
@@ -44,7 +59,8 @@ export async function loadLatestLiveAnalysis(db: Db, consultId: string) {
     .from(analysisRun)
     .where(and(eq(analysisRun.consultId, consultId), eq(analysisRun.mode, "live")))
     .orderBy(
-      desc(sql`(${analysisRun.metrics} ->> 'throughMessageIndex')::int`),
+      // coalesce: a run without the key must never rank as the newest.
+      desc(sql`coalesce((${analysisRun.metrics} ->> 'throughMessageIndex')::int, -1)`),
       desc(analysisRun.createdAt),
     )
     .limit(1);

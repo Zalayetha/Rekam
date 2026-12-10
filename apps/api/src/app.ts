@@ -35,6 +35,13 @@ const appendMessageSchema = z.object({
   text: z.string().refine((text) => text.trim().length > 0, "Message text is empty."),
 });
 
+/** An error's name and message, without request bodies or model output. */
+function describeError(error: unknown) {
+  return error instanceof Error
+    ? { name: error.name, message: error.message.slice(0, 300) }
+    : { name: "UnknownError", message: String(error).slice(0, 300) };
+}
+
 /** Pipeline mode, which picks the model config: cheap for live, stronger for final. */
 export type AnalysisMode = "live" | "final";
 
@@ -87,7 +94,8 @@ export function createApp(deps: AppDeps) {
             return c.json({ message, analysis: await runLiveAnalysis(deps, id) }, 201);
           } catch (error) {
             // The message is saved either way; the copilot panel just isn't updated.
-            console.error("Live analysis failed", { consultId: id, error });
+            // Name and message only: AI SDK errors carry the prompt, which is patient text.
+            console.error("Live analysis failed", { consultId: id, ...describeError(error) });
             return c.json({ message, analysis: null, analysisError: "live_analysis_failed" }, 201);
           }
         }

@@ -1,6 +1,9 @@
 import type { FactExtractionOutput, RedFlagDetectorOutput } from "@rekam/prompts";
 import type { PipelineStage } from "@rekam/pipeline";
+import { schema } from "@rekam/db";
 import type { LanguageModel } from "ai";
+import { MockLanguageModelV4 } from "ai/test";
+import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
 import { failingModel, jsonModel, promptTextSeenBy } from "./testing/mock-models.ts";
 import { createTestApp, TEST_MODEL_ID, testEnv } from "./testing/test-app.ts";
@@ -59,7 +62,7 @@ interface LiveAnalysis {
 }
 
 async function setup(models: (stage: PipelineStage) => Model) {
-  const { app } = await createTestApp({ models });
+  const { app, db } = await createTestApp({ models });
   const post = (path: string, body: unknown) =>
     app.request(
       path,
@@ -85,7 +88,7 @@ async function setup(models: (stage: PipelineStage) => Model) {
           })
         | null;
     };
-  return { newConsult, append, read };
+  return { newConsult, append, read, db };
 }
 
 describe("live analysis", () => {
@@ -193,5 +196,50 @@ describe("live analysis", () => {
     const consult = await read(id);
     expect(consult.transcript).toMatchObject([{ index: 0, text: "Dok, anak saya kejang" }]);
     expect(consult.latestLiveAnalysis).toBeNull();
+  });
+
+  it("does not save a live analysis for a consult signed while the models ran", async () => {
+    let signConsult = async () => {};
+    const factsSignedMidRun = new MockLanguageModelV4({
+      doGenerate: async () => {
+        await signConsult();
+        return jsonModel(headacheFacts).doGenerate({ prompt: [] } as never);
+      },
+    });
+    const { newConsult, append, read, db } = await setup(
+      liveModels(factsSignedMidRun, jsonModel({ redFlags: [] })),
+    );
+    const id = await newConsult();
+    // No sign-off route yet (later ticket), so sign it directly.
+    signConsult = async () => {
+      await db.update(schema.consult).set({ status: "signed" }).where(eq(schema.consult.id, id));
+    };
+
+    const res = await append(id, "patient", "Kepala saya pusing");
+
+    expect(res.status).toBe(201);
+    expect((await read(id)).latestLiveAnalysis).toBeNull();
+  });
+
+  it("never treats a run without a recorded message index as the latest", async () => {
+    const { newConsult, append, read, db } = await setup(
+      liveModels(jsonModel(headacheFacts), jsonModel({ redFlags: [] })),
+    );
+    const id = await newConsult();
+    // A run written by something else, without metrics.
+    await db.insert(schema.analysisRun).values({
+      consultId: id,
+      mode: "live",
+      models: {},
+      promptVersions: [],
+      langfuseTraceId: "stale",
+      output: { facts: null, redFlags: [] },
+      metrics: null,
+    });
+
+    const res = await append(id, "patient", "Kepala saya pusing 2 hari");
+    const { analysis } = (await res.json()) as { analysis: LiveAnalysis };
+
+    expect((await read(id)).latestLiveAnalysis?.traceId).toBe(analysis.traceId);
   });
 });
