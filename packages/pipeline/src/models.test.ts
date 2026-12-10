@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { createModelRegistry, liveModels, modelFor, providerKeysFromEnv } from "./models.ts";
+import {
+  createModelRegistry,
+  finalModels,
+  liveModels,
+  modelFor,
+  modelIdSchema,
+  providerKeysFromEnv,
+  withModelOverride,
+} from "./models.ts";
 
 describe("createModelRegistry", () => {
   it("resolves models only for providers whose keys were given", () => {
@@ -82,4 +90,36 @@ describe("providerKeysFromEnv", () => {
     expect(registry.languageModel("openai:gpt-5").provider).toContain("openai");
     expect(registry.languageModel("compat:llama-4").provider).toContain("groq");
   });
+});
+
+describe("withModelOverride", () => {
+  it("uses one model for every stage when an override is given", () => {
+    expect(withModelOverride(liveModels, "compat:gpt-6-luna")).toEqual({
+      factExtraction: "compat:gpt-6-luna",
+      soapWriter: "compat:gpt-6-luna",
+      icdCoder: "compat:gpt-6-luna",
+      redFlagDetector: "compat:gpt-6-luna",
+      evidenceVerifier: "compat:gpt-6-luna",
+    });
+  });
+
+  it.each([undefined, ""])("keeps the default config when the override is %j", (override) => {
+    expect(withModelOverride(finalModels, override)).toBe(finalModels);
+  });
+});
+
+describe("modelIdSchema", () => {
+  it.each(["anthropic:claude-haiku-5-5", "openai:gpt-6-astra", "compat:qwen/qwen3-32b"])(
+    "accepts %s",
+    (id) => {
+      expect(modelIdSchema.parse(id)).toBe(id);
+    },
+  );
+
+  it.each(["gpt-6-luna", "compat:", "mistral:large", " compat:gpt-6-luna"])(
+    "rejects %j with the expected shape in the message",
+    (id) => {
+      expect(() => modelIdSchema.parse(id)).toThrow(/provider:model/);
+    },
+  );
 });

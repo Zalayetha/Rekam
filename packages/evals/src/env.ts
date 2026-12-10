@@ -18,5 +18,10 @@ export const env = z
     QDRANT_URL: z.url().or(z.literal("")).optional(),
     QDRANT_API_KEY: z.string().optional(),
     EMBEDDING_MODEL: z.string().optional(),
+    /**
+     * One `provider:model` for every stage when `--model` isn't given. Blank keeps the
+     * defaults. Checked only when used, so a typo doesn't break --model runs or sync.
+     */
+    FINAL_MODEL: z.string().optional(),
   })
   .parse(process.env);

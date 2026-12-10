@@ -18,7 +18,7 @@ import {
   providerKeysFromEnv,
   runFinalPipeline,
   type ModelConfig,
-  type ModelId,
+  withModelOverride,
 } from "@rekam/pipeline";
 import { createQdrantSearcherFromEnv } from "@rekam/rag";
 import type { EvalSplit } from "./case-card.ts";
@@ -49,18 +49,12 @@ const split: EvalSplit | "all" = args.all
       ? "golden"
       : "tuning";
 
-const modelConfig: ModelConfig = args.model
-  ? {
-      factExtraction: args.model as ModelId,
-      soapWriter: args.model as ModelId,
-      icdCoder: args.model as ModelId,
-      redFlagDetector: args.model as ModelId,
-      evidenceVerifier: args.model as ModelId,
-    }
-  : finalModels;
+// --model wins, then FINAL_MODEL from env, then the pipeline's final-mode defaults.
+const modelOverride = args.model ?? env.FINAL_MODEL;
+const modelConfig: ModelConfig = withModelOverride(finalModels, modelOverride);
 
 const modelLabel =
-  args.model ?? `${finalModels.soapWriter} (verifier: ${finalModels.evidenceVerifier})`;
+  modelOverride || `${finalModels.soapWriter} (verifier: ${finalModels.evidenceVerifier})`;
 
 let cases = args.case
   ? loadCaseCards("all").filter((c) => c.id === args.case)

@@ -6,6 +6,7 @@ import {
   finalModels,
   liveModels,
   providerKeysFromEnv,
+  withModelOverride,
   type McpToolCaller,
   type ModelRegistry,
 } from "@rekam/pipeline";
@@ -29,7 +30,11 @@ export function createDepsFromEnv(env: Env): AppDeps {
     },
     ai: (mode) => {
       registry ??= createModelRegistry(providerKeysFromEnv(env));
-      const models = mode === "live" ? liveModels : finalModels;
+      // LIVE_MODEL / FINAL_MODEL override every stage; the ids are recorded on each run.
+      const models =
+        mode === "live"
+          ? withModelOverride(liveModels, env.LIVE_MODEL)
+          : withModelOverride(finalModels, env.FINAL_MODEL);
       return { client: createAiClient({ config: models, registry }), models };
     },
     mcpClient: () => {
