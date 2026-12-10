@@ -1,17 +1,23 @@
 import { zValidator } from "@hono/zod-validator";
 import { schema, type Db } from "@rekam/db";
+import { findSeededDemoCase } from "@rekam/evals/seeded-demo";
 import {
   createAiClient,
   withPipelineTrace,
   type AiClient,
   type McpToolCaller,
+  type ModelConfig,
 } from "@rekam/pipeline";
 import { MockLanguageModelV4 } from "ai/test";
 import { eq, sql } from "drizzle-orm";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { z } from "zod";
+import { generateDraftNote, loadLatestDraftNote, type DraftNoteResult } from "./draft-note.ts";
 import type { Bindings } from "./env.ts";
+import { describeError } from "./errors.ts";
+import { loadLatestLiveAnalysis, runLiveAnalysis } from "./live-analysis.ts";
+import { createSeededConsult } from "./seeded-consult.ts";
 import { appendMessage, loadTranscript } from "./transcript.ts";
 
 const debugMockModel = new MockLanguageModelV4({
@@ -39,8 +45,8 @@ export type AnalysisMode = "live" | "final";
 /** Everything the routes need from outside. The Workers entry point builds the real ones. */
 export interface AppDeps {
   db: Db;
-  /** The AI client for a pipeline mode. */
-  aiClient: (mode: AnalysisMode) => AiClient;
+  /** The AI client for a pipeline mode, and the model id it uses for each stage. */
+  ai: (mode: AnalysisMode) => { client: AiClient; models: ModelConfig };
   /** The medical MCP tools, used by final mode. */
   mcpClient: () => Promise<McpToolCaller>;
 }
@@ -59,15 +65,26 @@ export function createApp(deps: AppDeps) {
       zValidator("json", z.object({ seededCaseId: z.string().optional() })),
       async (c) => {
         const { seededCaseId } = c.req.valid("json");
-        const [row] = await deps.db.insert(schema.consult).values({ seededCaseId }).returning();
-        return c.json(row, 201);
+        if (seededCaseId === undefined) {
+          const [row] = await deps.db.insert(schema.consult).values({}).returning();
+          return c.json(row, 201);
+        }
+        // Only demo-marked tuning and golden cases; benchmark cases are never bundled.
+        const seeded = findSeededDemoCase(seededCaseId);
+        if (!seeded) return c.json({ error: "unknown_seeded_case" }, 400);
+        return c.json(await createSeededConsult(deps.db, seeded), 201);
       },
     )
     .get("/api/consults/:id", zValidator("param", z.object({ id: z.uuid() })), async (c) => {
       const { id } = c.req.valid("param");
       const row = await deps.db.query.consult.findFirst({ where: eq(schema.consult.id, id) });
       if (!row) return c.json({ error: "not_found" }, 404);
-      return c.json({ ...row, transcript: await loadTranscript(deps.db, id) });
+      const [transcript, latestLiveAnalysis, latestDraftNote] = await Promise.all([
+        loadTranscript(deps.db, id),
+        loadLatestLiveAnalysis(deps.db, id),
+        loadLatestDraftNote(deps.db, id),
+      ]);
+      return c.json({ ...row, transcript, latestLiveAnalysis, latestDraftNote });
     })
     .post(
       "/api/consults/:id/messages",
@@ -76,6 +93,15 @@ export function createApp(deps: AppDeps) {
       async (c) => {
         const { id } = c.req.valid("param");
         const message = await appendMessage(deps.db, id, c.req.valid("json"));
+        if (message?.role === "patient") {
+          try {
+            return c.json({ message, analysis: await runLiveAnalysis(deps, id) }, 201);
+          } catch (error) {
+            // The message is saved either way; the copilot panel just isn't updated.
+            console.error("Live analysis failed", { consultId: id, ...describeError(error) });
+            return c.json({ message, analysis: null, analysisError: "live_analysis_failed" }, 201);
+          }
+        }
         if (message) return c.json({ message }, 201);
 
         // Nothing saved: say why.
@@ -86,6 +112,35 @@ export function createApp(deps: AppDeps) {
         return consult
           ? c.json({ error: "consult_signed" }, 409)
           : c.json({ error: "not_found" }, 404);
+      },
+    )
+    .post(
+      "/api/consults/:id/notes",
+      zValidator("param", z.object({ id: z.uuid() })),
+      zValidator(
+        "json",
+        z.object({ language: z.enum(schema.noteLanguage.enumValues).default("id") }),
+      ),
+      async (c) => {
+        const { id } = c.req.valid("param");
+        const consult = await deps.db.query.consult.findFirst({
+          columns: { status: true },
+          where: eq(schema.consult.id, id),
+        });
+        if (!consult) return c.json({ error: "not_found" }, 404);
+        if (consult.status === "signed") return c.json({ error: "consult_signed" }, 409);
+
+        let result: DraftNoteResult;
+        try {
+          result = await generateDraftNote(deps, id, c.req.valid("json").language);
+        } catch (error) {
+          console.error("Note generation failed", { consultId: id, ...describeError(error) });
+          return c.json({ error: "note_generation_failed" }, 502);
+        }
+        if (result.status === "empty_transcript") return c.json({ error: "empty_transcript" }, 400);
+        if (result.status === "consult_signed") return c.json({ error: "consult_signed" }, 409);
+        const { note, output, traceId } = result;
+        return c.json({ note, output, traceId }, 201);
       },
     )
     .post("/api/debug/trace", async (c) => {

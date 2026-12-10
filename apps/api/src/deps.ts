@@ -28,13 +28,14 @@ export function createDepsFromEnv(env: Env): AppDeps {
       db ??= createDb(env.DATABASE_URL);
       return db;
     },
-    aiClient: (mode) => {
+    ai: (mode) => {
       registry ??= createModelRegistry(providerKeysFromEnv(env));
-      const config =
+      // LIVE_MODEL / FINAL_MODEL override every stage; the ids are recorded on each run.
+      const models =
         mode === "live"
           ? withModelOverride(liveModels, env.LIVE_MODEL)
           : withModelOverride(finalModels, env.FINAL_MODEL);
-      return createAiClient({ config, registry });
+      return { client: createAiClient({ config: models, registry }), models };
     },
     mcpClient: () => {
       // A static import on purpose: a dynamic import() of the MCP SDK breaks its module
