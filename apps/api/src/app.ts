@@ -5,6 +5,7 @@ import {
   withPipelineTrace,
   type AiClient,
   type McpToolCaller,
+  type ModelConfig,
 } from "@rekam/pipeline";
 import { MockLanguageModelV4 } from "ai/test";
 import { eq, sql } from "drizzle-orm";
@@ -39,8 +40,8 @@ export type AnalysisMode = "live" | "final";
 /** Everything the routes need from outside. The Workers entry point builds the real ones. */
 export interface AppDeps {
   db: Db;
-  /** The AI client for a pipeline mode. */
-  aiClient: (mode: AnalysisMode) => AiClient;
+  /** The AI client for a pipeline mode, and the model id it uses for each stage. */
+  ai: (mode: AnalysisMode) => { client: AiClient; models: ModelConfig };
   /** The medical MCP tools, used by final mode. */
   mcpClient: () => Promise<McpToolCaller>;
 }
