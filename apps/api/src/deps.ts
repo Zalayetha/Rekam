@@ -1,5 +1,5 @@
 import { createDb, type Db } from "@rekam/db";
-import { createInProcessClient, createQdrantSearcherFromEnv } from "@rekam/mcp-medical";
+import { createInProcessClient, createPgvectorSearcherFromEnv } from "@rekam/mcp-medical";
 import {
   createAiClient,
   createModelRegistry,
@@ -40,7 +40,7 @@ export function createDepsFromEnv(env: Env): AppDeps {
     mcpClient: () => {
       // A static import on purpose: a dynamic import() of the MCP SDK breaks its module
       // init order in the Workers bundle ("ZodMiniLiteral is not a constructor").
-      mcp ??= createInProcessClient({ icdSearcher: createQdrantSearcherFromEnv(env) }).catch(
+      mcp ??= createInProcessClient({ icdSearcher: createPgvectorSearcherFromEnv(env) }).catch(
         (error: unknown) => {
           mcp = undefined; // let the next call try again
           throw error;

@@ -13,10 +13,12 @@ const env = z
   .object({
     QDRANT_URL: z.url(),
     QDRANT_API_KEY: z.string().optional(),
+    EMBEDDING_BASE_URL: z.url().or(z.literal("")).optional(),
+    EMBEDDING_API_KEY: z.string().optional(),
+    EMBEDDING_MODEL: z.string().optional(),
     OPENAI_API_KEY: z.string().optional(),
     OPENAI_COMPATIBLE_BASE_URL: z.url().or(z.literal("")).optional(),
     OPENAI_COMPATIBLE_API_KEY: z.string().optional(),
-    EMBEDDING_MODEL: z.string().optional(),
   })
   .parse(process.env);
 

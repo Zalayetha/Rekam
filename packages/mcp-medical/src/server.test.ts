@@ -1,8 +1,10 @@
 import {
+  createPgvectorIcdSearcher,
   createQdrantIcdSearcher,
   deterministicUuid,
   ingestFktpToQdrant,
   QDRANT_ICD_COLLECTION,
+  type SqlQueryFn,
   whoIcdCodeSchema,
 } from "@rekam/rag";
 import { describe, expect, it, vi } from "vitest";
@@ -54,6 +56,43 @@ describe("mcp-medical server", () => {
       });
       const diarrhea = searchIcd10OutputSchema.parse(parseToolJson(diarrheaRes));
       expect(diarrhea.candidates.some((c) => c.code === "A09")).toBe(true);
+    } finally {
+      await client.close();
+    }
+  });
+
+  it("search_icd10 with pgvector hybrid searcher executes RRF query and validates candidates", async () => {
+    const queryFn = vi.fn<SqlQueryFn>().mockResolvedValue([
+      {
+        code: "A91",
+        description: "Dengue haemorrhagic fever",
+        indonesian_name: "Demam Berdarah Dengue (DBD)",
+        scope: "fktp_emergency_referral",
+        score: "0.0328",
+      },
+    ]);
+    const embedMock = vi
+      .fn<(texts: string[]) => Promise<number[][]>>()
+      .mockResolvedValue([[0.1, 0.2, 0.3]]);
+
+    const searcher = createPgvectorIcdSearcher({ queryFn, embed: embedMock });
+    const client = await createInProcessClient({ icdSearcher: searcher });
+    try {
+      const res = await client.callTool({
+        name: "search_icd10",
+        arguments: { query: "demam berdarah gusi berdarah", limit: 3 },
+      });
+      const parsed = searchIcd10OutputSchema.parse(parseToolJson(res));
+      expect(parsed.candidates).toEqual([
+        {
+          code: "A91",
+          description: "Dengue haemorrhagic fever",
+          indonesianName: "Demam Berdarah Dengue (DBD)",
+          scope: "fktp_emergency_referral",
+          score: 0.0328,
+        },
+      ]);
+      expect(queryFn).toHaveBeenCalledTimes(1);
     } finally {
       await client.close();
     }

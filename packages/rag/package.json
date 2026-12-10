@@ -8,9 +8,12 @@
   },
   "scripts": {
     "typecheck": "tsc -p .",
-    "ingest:icd10": "tsx --env-file-if-exists=../../.env.local src/ingest-icd10.ts"
+    "ingest:icd10": "tsx --env-file-if-exists=../../.env.local src/ingest-icd10-pgvector.ts",
+    "ingest:icd10:pgvector": "tsx --env-file-if-exists=../../.env.local src/ingest-icd10-pgvector.ts",
+    "ingest:icd10:qdrant": "tsx --env-file-if-exists=../../.env.local src/ingest-icd10.ts"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {
