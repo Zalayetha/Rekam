@@ -49,7 +49,7 @@ Any single statement in the AI output that must be backed by evidence: a fact, a
 _Avoid_: Assertion, statement
 
 **Unsupported claim**:
-A claim whose evidence references are missing, out of range, or don't support it. It is flagged or removed.
+A claim whose evidence references are missing, out of range, or don't support it. An unsupported ICD suggestion is flagged and kept for the doctor to review; any other unsupported claim is removed.
 _Avoid_: Hallucination
 
 **Red flag**:
@@ -155,7 +155,7 @@ A synthetic consult scenario with known answers (diagnosis, ICD code, red flags,
 _Avoid_: Test case, fixture, sample
 
 **Eval split**:
-The fixed division of case cards into dev (for tuning) and test (for reported numbers).
+The fixed division of case cards into dev (for tuning) and test (for reported numbers). Dev is the tuning and golden case cards; test is the benchmark case cards.
 _Avoid_: Fold, partition
 
 **Hard case**:
