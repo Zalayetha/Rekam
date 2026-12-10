@@ -46,7 +46,9 @@ export async function runLiveAnalysis(deps: AppDeps, consultId: string) {
         createdAt: sql`now()`.as("created_at"),
       })
       .from(consult)
-      .where(and(eq(consult.id, consultId), ne(consult.status, "signed"))),
+      .where(and(eq(consult.id, consultId), ne(consult.status, "signed")))
+      // Waits for a sign-off in progress, then rechecks the status.
+      .for("update"),
   );
 
   return { facts: result.facts, redFlags: result.redFlags, traceId };
