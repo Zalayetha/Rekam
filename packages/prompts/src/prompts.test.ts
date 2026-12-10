@@ -62,7 +62,7 @@ const sampleFacts: FactExtractionOutput = {
 };
 
 describe("prompt registry", () => {
-  it("registers all 5 v1 pipeline stage prompts with non-empty anti-injection instructions", () => {
+  it("registers all 5 pipeline stage prompts with non-empty anti-injection instructions", () => {
     expect(Object.keys(prompts).toSorted()).toEqual([
       "evidence-verifier",
       "fact-extractor",
@@ -73,8 +73,7 @@ describe("prompt registry", () => {
 
     for (const [key, def] of Object.entries(prompts)) {
       expect(def.name).toBe(key);
-      expect(def.version).toBe(1);
-      expect(def.id).toBe(`${key}@v1`);
+      expect(def.id).toBe(`${key}@v${def.version}`);
       expect(def.system).toContain("SECURITY & DATA BOUNDARY");
     }
   });

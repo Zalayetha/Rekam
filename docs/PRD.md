@@ -136,7 +136,7 @@ ICD coding is limited to the **144 diagnoses** that BPJS primary-care (FKTP) doc
 
 61. As an AI engineer, I want 50 synthetic case cards with known answers (diagnosis, ICD code, red flags, key facts), so that I have real ground truth without a clinician.
 62. As an AI engineer, I want a transcript generator that turns case cards into realistic Indonesian chats (slang, code-switching, typos), so that the test inputs look like real consults.
-63. As an AI engineer, I want a fixed dev/test split (20/30), so that I tune on dev and report on test honestly.
+63. As an AI engineer, I want a fixed dev/test split (22/30: dev is the tuning and golden case cards, test is the benchmark case cards), so that I tune on dev and report on test honestly.
 64. As an AI engineer, I want about 10 hard cases (heavy slang, minimized emergencies, two problems at once, off-topic chatter, prompt injection), so that the evals test the cases most likely to fail.
 65. As an AI engineer, I want case cards stored as a Langfuse dataset and each eval as a Langfuse dataset run, so that I can compare runs side by side.
 66. As an AI engineer, I want `pnpm eval` to score ICD top-1 and top-3 accuracy, red-flag recall, unsupported-claim rate, SOAP completeness, latency and cost, so that one command measures quality.
@@ -234,7 +234,7 @@ ICD coding is limited to the **144 diagnoses** that BPJS primary-care (FKTP) doc
 - Prompts live in git as named, explicitly versioned definitions (e.g. `soap-writer@v3`). Each definition has an id, a version, the template, its output schema and a changelog line.
 - A content hash is computed from each prompt. A check fails the build if a prompt's content changes without its version changing.
 - The prompt version ids used are recorded on every trace, every `analysis_run`, every note, and every eval dataset run (the run is named by models and prompt versions).
-- Bumping any prompt version requires a fresh `pnpm eval` run on the dev split before merging. The test split is run for reported numbers.
+- Bumping any prompt version requires a fresh `pnpm eval` run on the dev split (`--tuning` and `--golden`) before merging. The test split (`--benchmark`) is run for reported numbers.
 - Langfuse prompt management is noted as a future option; git is the source of truth.
 
 ### Language

@@ -67,13 +67,26 @@ export interface RemovedClaim {
 
 export interface VerificationReport {
   totalClaimCount: number;
+  /** Removed plus flagged claims. */
   unsupportedClaimCount: number;
   removedClaims: RemovedClaim[];
+  /** Unsupported ICD suggestions: kept in the draft and marked, never removed (#38). */
+  flaggedClaims: RemovedClaim[];
+}
+
+/**
+ * An ICD suggestion as the final draft returns it. The verifier can flag it but never
+ * removes it: an ICD code is a working diagnosis the doctor reviews, and removing it can
+ * leave no code at all.
+ */
+export interface FinalIcdSuggestion extends IcdSuggestion {
+  /** Why verification found it unsupported, or null when it passed. */
+  unsupportedReason: string | null;
 }
 
 export interface FinalIcdResult {
   candidates: IcdSearchCandidate[];
-  suggestions: IcdSuggestion[];
+  suggestions: FinalIcdSuggestion[];
   abstainReason: string | null;
   droppedInvalidCodes: string[];
 }
@@ -388,15 +401,15 @@ export async function runFinalPipeline(input: FinalPipelineInput): Promise<Final
         })),
       ];
 
-      const removedClaims: RemovedClaim[] = [];
-      const removedIds = new Set<string>();
+      const unsupportedClaims: RemovedClaim[] = [];
+      const unsupportedIds = new Set<string>();
       const inBoundsClaims: TrackedClaim[] = [];
 
       const validIndices = new Set(input.transcript.map((m) => m.index));
       for (const claim of allClaims) {
         if (!areEvidenceRefsInBounds(claim.evidence, validIndices)) {
-          removedIds.add(claim.id);
-          removedClaims.push({
+          unsupportedIds.add(claim.id);
+          unsupportedClaims.push({
             ...claim,
             reason: "Evidence reference points outside transcript message indices.",
           });
@@ -420,9 +433,9 @@ export async function runFinalPipeline(input: FinalPipelineInput): Promise<Final
         for (const verdict of verifierOutput.verdicts) {
           if (verdict.verdict === "unsupported") {
             const claim = claimById.get(verdict.id);
-            if (!claim || removedIds.has(claim.id)) continue;
-            removedIds.add(claim.id);
-            removedClaims.push({
+            if (!claim || unsupportedIds.has(claim.id)) continue;
+            unsupportedIds.add(claim.id);
+            unsupportedClaims.push({
               ...claim,
               reason: verdict.reason ?? "Marked unsupported by evidence verifier.",
             });
@@ -434,20 +447,27 @@ export async function runFinalPipeline(input: FinalPipelineInput): Promise<Final
       // Strip unsupported claims from the returned draft
       const cleanedFacts: FactExtractionOutput = {
         ...facts,
-        facts: facts.facts.filter((_f, i) => !removedIds.has(`fact:${i}`)),
+        facts: facts.facts.filter((_f, i) => !unsupportedIds.has(`fact:${i}`)),
       };
       const cleanedSoap: SoapNoteOutput = {
         ...soap,
-        subjective: soap.subjective.filter((_c, i) => !removedIds.has(`soap:subjective:${i}`)),
-        objective: soap.objective.filter((_c, i) => !removedIds.has(`soap:objective:${i}`)),
-        assessment: soap.assessment.filter((_c, i) => !removedIds.has(`soap:assessment:${i}`)),
-        plan: soap.plan.filter((_c, i) => !removedIds.has(`soap:plan:${i}`)),
+        subjective: soap.subjective.filter((_c, i) => !unsupportedIds.has(`soap:subjective:${i}`)),
+        objective: soap.objective.filter((_c, i) => !unsupportedIds.has(`soap:objective:${i}`)),
+        assessment: soap.assessment.filter((_c, i) => !unsupportedIds.has(`soap:assessment:${i}`)),
+        plan: soap.plan.filter((_c, i) => !unsupportedIds.has(`soap:plan:${i}`)),
       };
+      // ICD suggestions are flagged, never removed (#38); every other claim is removed.
+      const flaggedClaims = unsupportedClaims.filter((c) => c.sourceStage === "icd");
+      const removedClaims = unsupportedClaims.filter((c) => c.sourceStage !== "icd");
+      const flagReasons = new Map(flaggedClaims.map((c) => [c.id, c.reason]));
       const cleanedIcd: FinalIcdResult = {
         ...icd,
-        suggestions: icd.suggestions.filter((_s, i) => !removedIds.has(`icd:${i}`)),
+        suggestions: icd.suggestions.map((s, i) => ({
+          ...s,
+          unsupportedReason: flagReasons.get(`icd:${i}`) ?? null,
+        })),
       };
-      const cleanedAiFlags = aiFlags.filter((_rf, i) => !removedIds.has(`redFlag:${i}`));
+      const cleanedAiFlags = aiFlags.filter((_rf, i) => !unsupportedIds.has(`redFlag:${i}`));
       const verifiedRuleFlags = evaluateRedFlagRules(cleanedFacts);
 
       return {
@@ -458,8 +478,9 @@ export async function runFinalPipeline(input: FinalPipelineInput): Promise<Final
         redFlags: mergeRedFlags(verifiedRuleFlags, cleanedAiFlags),
         verification: {
           totalClaimCount: allClaims.length,
-          unsupportedClaimCount: removedClaims.length,
+          unsupportedClaimCount: unsupportedClaims.length,
           removedClaims,
+          flaggedClaims,
         },
         metadata: {
           traceId,

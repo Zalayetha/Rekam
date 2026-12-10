@@ -308,10 +308,86 @@ describe("runFinalPipeline", () => {
       expect(result.metadata.promptVersions).toEqual([
         "fact-extractor@v1",
         "soap-writer@v1",
-        "icd-coder@v1",
+        "icd-coder@v2",
         "red-flag-detector@v1",
         "evidence-verifier@v1",
       ]);
+    } finally {
+      await mcpClient.close();
+    }
+  });
+
+  // Issue #38: the coder returned only A91, the verifier rejected it as too specific,
+  // and the doctor got no ICD codes at all.
+  it("flags ICD suggestions the verifier rejects or whose evidence is out of bounds, instead of removing them", async () => {
+    const mcpClient = await createInProcessClient();
+    try {
+      const icdOutput: IcdCoderOutput = {
+        suggestions: [
+          {
+            code: "A91",
+            description: "Dengue haemorrhagic fever",
+            rank: 1,
+            role: "primary",
+            reason: "Demam 4 hari dengan perdarahan gusi.",
+            evidence: [{ from: 0, to: 2 }],
+          },
+          {
+            code: "A90",
+            description: "Dengue fever [classical dengue]",
+            rank: 2,
+            role: "primary",
+            reason: "Demam tinggi 4 hari.",
+            evidence: [{ from: 99, to: 99 }],
+          },
+        ],
+        abstainReason: null,
+      };
+      const verifierOutput: EvidenceVerifierOutput = {
+        verdicts: [
+          { id: "icd:0", verdict: "unsupported", reason: "Tidak menetapkan dengue hemoragik." },
+        ],
+      };
+      const soapOutput: SoapNoteOutput = {
+        subjective: [{ text: "Pasien demam tinggi 4 hari.", evidence: [{ from: 0, to: 0 }] }],
+        objective: [],
+        objectiveExamPerformed: false,
+        objectiveDisclaimer: "Tidak dilakukan pemeriksaan fisik langsung (telekonsultasi teks).",
+        assessment: [{ text: "Suspek dengue.", evidence: [{ from: 0, to: 2 }] }],
+        plan: [{ text: "Arahkan pasien segera ke IGD.", evidence: [{ from: 2, to: 2 }] }],
+      };
+
+      const ai = createAiClient((stage) => {
+        if (stage === "factExtraction") return jsonModel(dengueFacts);
+        if (stage === "soapWriter") return jsonModel(soapOutput);
+        if (stage === "icdCoder") return jsonModel(icdOutput);
+        if (stage === "redFlagDetector") return jsonModel({ redFlags: [] });
+        if (stage === "evidenceVerifier") return jsonModel(verifierOutput);
+        throw new Error(`Unexpected stage: ${stage}`);
+      });
+
+      const result = await runFinalPipeline({
+        consultId: "consult-final-38",
+        transcript: dengueTranscript,
+        ai,
+        mcpClient,
+      });
+
+      expect(
+        result.icd.suggestions.map((s) => ({
+          code: s.code,
+          unsupportedReason: s.unsupportedReason,
+        })),
+      ).toEqual([
+        { code: "A91", unsupportedReason: "Tidak menetapkan dengue hemoragik." },
+        {
+          code: "A90",
+          unsupportedReason: "Evidence reference points outside transcript message indices.",
+        },
+      ]);
+      expect(result.verification.flaggedClaims.map((c) => c.id)).toEqual(["icd:1", "icd:0"]);
+      expect(result.verification.removedClaims.some((c) => c.sourceStage === "icd")).toBe(false);
+      expect(result.verification.unsupportedClaimCount).toBe(2);
     } finally {
       await mcpClient.close();
     }

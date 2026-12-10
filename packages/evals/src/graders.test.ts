@@ -44,6 +44,7 @@ function makeBaseResult(overrides: Partial<FinalPipelineResult> = {}): FinalPipe
           role: "primary",
           reason: "Demam hari ke-4 dengan perdarahan gusi.",
           evidence: [{ from: 0, to: 2 }],
+          unsupportedReason: null,
         },
       ],
       abstainReason: null,
@@ -66,6 +67,7 @@ function makeBaseResult(overrides: Partial<FinalPipelineResult> = {}): FinalPipe
       totalClaimCount: 10,
       unsupportedClaimCount: 1,
       removedClaims: [],
+      flaggedClaims: [],
     },
     metadata: {
       traceId: "trace-1",
@@ -116,6 +118,7 @@ describe("eval graders & report", () => {
               role: "primary",
               reason: "Nyeri tenggorokan.",
               evidence: [{ from: 0, to: 0 }],
+              unsupportedReason: null,
             },
           ],
           abstainReason: null,

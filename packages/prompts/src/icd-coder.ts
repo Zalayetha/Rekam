@@ -50,13 +50,17 @@ ICD-10 CODING RULES:
    - If the consult clearly involves two distinct clinical problems (e.g. ISPA plus hypertension follow-up) and both are supported in <candidates>, mark the additional problem as \`role: "secondary"\`.
    - If no candidate fits the clinical picture (e.g. sparse information, off-topic chat, or a condition outside the provided FKTP candidates), return fewer suggestions — or an empty array \`[]\` — and explain why in \`abstainReason\`.
    - When at least one strong suggestion is returned, set \`abstainReason\` to \`null\`.
+   - RANKED ALTERNATIVES: When the facts fit more than one candidate, return them all, ranked — do not return a single code. This includes the same disease at different specificity or severity (e.g. A91 Dengue haemorrhagic fever vs A90 Dengue fever, where the more specific code needs lab findings a teleconsult does not have) and a close differential. Rank first the code that best fits the clinical picture and its urgency. Never pad the list with candidates the facts do not support.
 3. Write each \`reason\` concisely in the requested <output_language>, explaining which specific facts support the code (and noting key pertinent negatives when helpful).
+   - Use only what <facts> contain. Do not state what was not done or not available (e.g. "no lab results") unless <facts> say so.
+   - For a more specific code among alternatives, name the facts that point to it and what would confirm it.
 4. Every suggestion MUST include at least one \`evidence\` reference copied from the supporting facts in <facts>.`;
 
 export const icdCoderPrompt = definePrompt({
   name: "icd-coder",
-  version: 1,
-  changelog: "Initial v1 ICD-10 coder prompt constrained to FKTP candidate set with abstention.",
+  version: 2,
+  changelog:
+    "v2: return ranked alternatives when several candidates fit (e.g. A91 vs A90), and keep reasons to what the facts contain (#38).",
   system: ICD_CODER_SYSTEM,
   schema: icdCoderOutputSchema,
 });
