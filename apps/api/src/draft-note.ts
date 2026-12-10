@@ -98,7 +98,9 @@ async function saveDraft(
             createdAt: sql`now()`.as("created_at"),
           })
           .from(consult)
-          .where(and(eq(consult.id, run.consultId), ne(consult.status, "signed"))),
+          .where(and(eq(consult.id, run.consultId), ne(consult.status, "signed")))
+          // Waits for a sign-off in progress, then rechecks the status.
+          .for("update"),
       )
       .returning({ id: analysisRun.id, consultId: analysisRun.consultId }),
   );
@@ -124,7 +126,7 @@ async function saveDraft(
   return saved;
 }
 
-/** The consult's most recent draft note, with how it was produced, or null. */
+/** The consult's draft note built from the most messages, with how it was produced, or null. */
 export async function loadLatestDraftNote(db: Db, consultId: string) {
   const [row] = await db
     .select({
@@ -141,7 +143,11 @@ export async function loadLatestDraftNote(db: Db, consultId: string) {
     .from(note)
     .innerJoin(analysisRun, eq(note.analysisRunId, analysisRun.id))
     .where(and(eq(note.consultId, consultId), eq(note.status, "draft")))
-    .orderBy(desc(analysisRun.createdAt))
+    // Most of the transcript first, so a slow run on fewer messages can't win.
+    .orderBy(
+      desc(sql`coalesce((${analysisRun.metrics} ->> 'throughMessageIndex')::int, -1)`),
+      desc(analysisRun.createdAt),
+    )
     .limit(1);
   return row ?? null;
 }

@@ -10,7 +10,7 @@ import type {
 import type { LanguageModel } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
 import { eq } from "drizzle-orm";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { failingModel, jsonModel, promptTextSeenBy } from "./testing/mock-models.ts";
 import { createTestApp, TEST_MODEL_ID, testEnv } from "./testing/test-app.ts";
 
@@ -304,5 +304,50 @@ describe("draft note", () => {
     expect(res.status).toBe(409);
     expect(await res.json()).toEqual({ error: "consult_signed" });
     expect(await latestDraft(id)).toBeNull();
+  });
+
+  it("keeps the draft built from the most messages as latest, even if it finished first", async () => {
+    let releaseFirst = () => {};
+    let soapCalls = 0;
+    const soapFirstCallWaits = new MockLanguageModelV4({
+      doGenerate: async () => {
+        soapCalls += 1;
+        if (soapCalls === 1) await new Promise<void>((resolve) => (releaseFirst = resolve));
+        return jsonModel(soap).doGenerate({ prompt: [] } as never);
+      },
+    });
+    const { post, newConsult, generate, latestDraft } = await setup(
+      finalModels({ soapWriter: soapFirstCallWaits }),
+    );
+    const id = await newConsult();
+
+    const older = generate(id); // reads messages 0..2, then waits in the SOAP writer
+    await vi.waitFor(() => expect(soapCalls).toBe(1));
+    await post(`/api/consults/${id}/messages`, {
+      role: "patient",
+      text: "Sekarang mimisan juga dok",
+    });
+    const newer = (await (await generate(id)).json()) as DraftNoteResponse;
+    releaseFirst();
+    await older;
+
+    expect((await latestDraft(id))?.id).toBe(newer.note.id);
+  });
+
+  it("logs a failed generation without the model's output or patient text", async () => {
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    const { newConsult, generate } = await setup(
+      // Valid JSON that fails the SOAP schema: the AI SDK error message quotes it.
+      finalModels({ soapWriter: jsonModel({ subjective: "Pasien demam tinggi 4 hari" }) }),
+    );
+    const id = await newConsult();
+
+    expect((await generate(id)).status).toBe(502);
+
+    const logged = JSON.stringify(errors.mock.calls);
+    errors.mockRestore();
+    expect(logged).toContain("Note generation failed");
+    expect(logged).not.toContain("Pasien demam");
+    expect(logged).not.toContain("gusi berdarah");
   });
 });
