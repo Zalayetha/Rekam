@@ -15,6 +15,8 @@ export const envSchema = z.object({
   LANGFUSE_BASE_URL: z.url().default("https://cloud.langfuse.com"),
   QDRANT_URL: z.string().optional(),
   QDRANT_API_KEY: z.string().optional(),
+  /** Embedding model for ICD search queries; must match the one the Qdrant index was built with. */
+  EMBEDDING_MODEL: z.string().optional(),
   CORS_ORIGIN: z.string().default("http://localhost:5173"),
   /** Enables dev-only debug routes (e.g. POST /api/debug/trace). Set only in .env.local. */
   ENABLE_DEBUG_ROUTES: z.enum(["true", "false"]).or(z.literal("")).optional(),

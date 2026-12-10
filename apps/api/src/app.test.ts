@@ -1,13 +1,26 @@
-import { describe, expect, it } from "vitest";
-import { app } from "./app.ts";
+import { beforeAll, describe, expect, it } from "vitest";
+import { createTestApp, testEnv as env } from "./testing/test-app.ts";
 
-const env = { CORS_ORIGIN: "http://localhost:5173" };
+type App = Awaited<ReturnType<typeof createTestApp>>["app"];
 
 describe("api", () => {
+  let app: App;
+  beforeAll(async () => {
+    ({ app } = await createTestApp());
+  });
+
   it("reports health", async () => {
     const res = await app.request("/api/health", {}, env);
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ ok: true, service: "rekam-api" });
+  });
+
+  it("reports database health with the database's current time", async () => {
+    const res = await app.request("/api/health/db", {}, env);
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { ok: boolean; now: string };
+    expect(body.ok).toBe(true);
+    expect(body.now).toMatch(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/);
   });
 
   it.each([undefined, "", "false"])(
