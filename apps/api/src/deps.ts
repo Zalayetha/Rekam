@@ -6,6 +6,7 @@ import {
   finalModels,
   liveModels,
   providerKeysFromEnv,
+  withModelOverride,
   type McpToolCaller,
   type ModelRegistry,
 } from "@rekam/pipeline";
@@ -29,7 +30,11 @@ export function createDepsFromEnv(env: Env): AppDeps {
     },
     aiClient: (mode) => {
       registry ??= createModelRegistry(providerKeysFromEnv(env));
-      return createAiClient({ config: mode === "live" ? liveModels : finalModels, registry });
+      const config =
+        mode === "live"
+          ? withModelOverride(liveModels, env.LIVE_MODEL)
+          : withModelOverride(finalModels, env.FINAL_MODEL);
+      return createAiClient({ config, registry });
     },
     mcpClient: () => {
       // A static import on purpose: a dynamic import() of the MCP SDK breaks its module

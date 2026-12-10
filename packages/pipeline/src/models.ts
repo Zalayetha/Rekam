@@ -2,11 +2,24 @@ import { createAnthropic } from "@ai-sdk/anthropic";
 import { createOpenAI } from "@ai-sdk/openai";
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import type { LanguageModel } from "ai";
+import { z } from "zod";
 
-export type ProviderName = "anthropic" | "openai" | "compat";
+export const providerNames = ["anthropic", "openai", "compat"] as const;
+export type ProviderName = (typeof providerNames)[number];
 
 /** A model id such as `anthropic:claude-sonnet-5-5` or `compat:qwen/qwen3-32b`. */
 export type ModelId = `${ProviderName}:${string}`;
+
+const modelIdPattern = new RegExp(`^(${providerNames.join("|")}):\\S+$`);
+
+/** Validates a model id from config or env: `provider:model`, provider one of ours. */
+export const modelIdSchema = z
+  .string()
+  .regex(
+    modelIdPattern,
+    `Expected provider:model with provider ${providerNames.join(", ")} (e.g. compat:gpt-6-luna).`,
+  )
+  .transform((id) => id as ModelId);
 
 /**
  * Provider keys, passed in by the host. The pipeline never reads `process.env`.
@@ -129,6 +142,16 @@ export const finalModels: ModelConfig = {
   redFlagDetector: "anthropic:claude-sonnet-5-5",
   evidenceVerifier: "anthropic:claude-haiku-5-5",
 };
+
+/**
+ * `config` with every stage set to `modelId`, or `config` itself when no override is
+ * given. Lets a host pick one model for a mode from env (e.g. LIVE_MODEL).
+ */
+export function withModelOverride(config: ModelConfig, modelId?: string): ModelConfig {
+  if (!modelId) return config;
+  const id = modelIdSchema.parse(modelId);
+  return Object.fromEntries(pipelineStages.map((stage) => [stage, id])) as ModelConfig;
+}
 
 /** The model the config assigns to a stage. */
 export function modelFor(registry: ModelRegistry, config: ModelConfig, stage: PipelineStage) {
