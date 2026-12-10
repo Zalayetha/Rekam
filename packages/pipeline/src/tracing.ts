@@ -57,7 +57,12 @@ export function setupTracing(options: TracingOptions): Tracing {
     throw new Error("setupTracing: an OpenTelemetry tracer provider is already registered.");
   }
   // registerTelemetry appends to a global list, so add the integration only once.
-  registerTelemetry(new OpenTelemetry());
+  // Name each stage span after its functionId (rekam.<stage>) so Langfuse shows which stage ran.
+  registerTelemetry(
+    new OpenTelemetry({
+      agentSpanName: ({ functionId }) => functionId,
+    }),
+  );
 
   current = {
     flush: () => provider.forceFlush(),

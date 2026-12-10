@@ -57,8 +57,9 @@ describe("setupTracing", () => {
       "langfuse.trace.metadata.mode": '"live"',
     });
 
-    const stage = spans.find((s) => s.attributes["gen_ai.agent.name"] === "rekam.factExtraction");
+    const stage = spans.find((s) => s.name === "rekam.factExtraction");
     expect(stage).toBeDefined();
+    expect(stage?.attributes["gen_ai.agent.name"]).toBe("rekam.factExtraction");
     // The stage span sits under the pipeline run's root span.
     const byId = new Map(spans.map((s) => [s.spanContext().spanId, s]));
     let ancestor = stage;
@@ -82,6 +83,19 @@ describe("setupTracing", () => {
 
     const names = exporter.getFinishedSpans().map((s) => s.name);
     expect(names.filter((n) => n === "pipeline.live")).toHaveLength(1);
-    expect(names.filter((n) => n.startsWith("invoke_agent"))).toHaveLength(1);
+    expect(names.filter((n) => n === "rekam.factExtraction")).toHaveLength(1);
+  });
+
+  it("falls back to the default span name when no functionId is given", async () => {
+    await withPipelineTrace(traceInfo, () =>
+      generateText({
+        model: mockModel(),
+        prompt: "hi",
+      }),
+    );
+    await tracing.flush();
+
+    const names = exporter.getFinishedSpans().map((s) => s.name);
+    expect(names).toContain("invoke_agent mock-model-id");
   });
 });

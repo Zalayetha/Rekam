@@ -117,20 +117,16 @@ describe("pipeline tracing", () => {
         "langfuse.trace.metadata.factExtraction": '"mock:model"',
       });
 
-      const stageNames = new Set(
-        spans
-          .map((s) => s.attributes["gen_ai.agent.name"])
-          .filter((v): v is string => typeof v === "string"),
-      );
-      expect(stageNames).toEqual(
-        new Set([
-          "rekam.factExtraction",
-          "rekam.soapWriter",
-          "rekam.icdCoder",
-          "rekam.redFlagDetector",
-          "rekam.evidenceVerifier",
-        ]),
-      );
+      const spanNames = new Set(spans.map((s) => s.name));
+      for (const stage of [
+        "rekam.factExtraction",
+        "rekam.soapWriter",
+        "rekam.icdCoder",
+        "rekam.redFlagDetector",
+        "rekam.evidenceVerifier",
+      ]) {
+        expect(spanNames).toContain(stage);
+      }
     } finally {
       await mcpClient.close();
       await tracing.shutdown();
