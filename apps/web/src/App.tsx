@@ -2,6 +2,7 @@ import { ChatPane } from "@/components/chat-pane.tsx";
 import { DraftNotePanel } from "@/components/draft-note-panel.tsx";
 import { LiveFactsPanel } from "@/components/live-facts-panel.tsx";
 import { RedFlagBanner } from "@/components/red-flag-banner.tsx";
+import { Alert, AlertDescription } from "@/components/ui/alert.tsx";
 import { Badge } from "@/components/ui/badge.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import {
@@ -18,14 +19,28 @@ import { DraftNoteHttpError, streamDraftNote } from "@/lib/draft-note-stream.ts"
 import type {
   DraftNoteState,
   EvidenceRef,
+  LiveAnalysisErrorState,
   LiveAnalysisState,
   MessageRole,
   SeededCase,
   TranscriptMessage,
 } from "@/lib/types.ts";
 import type { NoteLanguage } from "@rekam/api";
-import { FastForward, Pause, Play, RotateCcw, SkipForward, Stethoscope } from "lucide-react";
+import {
+  AlertCircle,
+  FastForward,
+  Loader2,
+  Pause,
+  Play,
+  RotateCcw,
+  SkipForward,
+  Stethoscope,
+} from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+
+const LIVE_POLL_INITIAL_MS = 500;
+const LIVE_POLL_INTERVAL_MS = 750;
+const LIVE_POLL_MAX_ATTEMPTS = 40;
 
 const INITIAL_DRAFT: DraftNoteState = {
   language: "id",
@@ -55,6 +70,8 @@ export function App() {
   const [consultStatus, setConsultStatus] = useState<string>("active");
   const [messages, setMessages] = useState<TranscriptMessage[]>([]);
   const [liveAnalysis, setLiveAnalysis] = useState<LiveAnalysisState | null>(null);
+  const [liveAnalysisError, setLiveAnalysisError] = useState<string | null>(null);
+  const [pendingLiveIndex, setPendingLiveIndex] = useState<number | null>(null);
   const [draft, setDraft] = useState<DraftNoteState>(INITIAL_DRAFT);
   const [activeTab, setActiveTab] = useState<"facts" | "draft">("facts");
   const [highlightedRange, setHighlightedRange] = useState<EvidenceRef | null>(null);
@@ -79,6 +96,8 @@ export function App() {
       setChatError(null);
       setHighlightedRange(null);
       setLiveAnalysis(null);
+      setLiveAnalysisError(null);
+      setPendingLiveIndex(null);
       setDraft((prev) => ({ ...INITIAL_DRAFT, language: prev.language }));
       setActiveTab("facts");
 
@@ -167,15 +186,12 @@ export function App() {
         }
         const body = (await res.json()) as {
           message: TranscriptMessage;
-          analysis?: LiveAnalysisState | null;
-          analysisError?: string;
+          analysisPending?: boolean;
         };
         setMessages((prev) => [...prev, body.message]);
-        if (body.analysis) {
-          setLiveAnalysis(body.analysis);
-        }
-        if (body.analysisError) {
-          setChatError("Pesan tersimpan, tetapi analisis fakta langsung gagal diperbarui.");
+        if (body.analysisPending) {
+          setLiveAnalysisError(null);
+          setPendingLiveIndex(body.message.index);
         }
       } catch {
         setChatError("Tidak dapat terhubung ke server API.");
@@ -215,6 +231,70 @@ export function App() {
     }, 500);
     return () => window.clearTimeout(timer);
   }, [isPlaying, selectedCase, replayCursor, isSending, handleStepReplay]);
+
+  useEffect(() => {
+    if (!consultId || pendingLiveIndex === null) return;
+    let cancelled = false;
+    let attempts = 0;
+    let timerId: number | undefined;
+
+    const poll = async () => {
+      attempts += 1;
+      try {
+        const res = await api.api.consults[":id"].$get({ param: { id: consultId } });
+        if (cancelled) return;
+        if (res.ok) {
+          const detail = (await res.json()) as {
+            latestLiveAnalysis: LiveAnalysisState | null;
+            liveAnalysisError: LiveAnalysisErrorState | null;
+          };
+          if (cancelled) return;
+          if (detail.latestLiveAnalysis) {
+            setLiveAnalysis(detail.latestLiveAnalysis);
+          }
+          if (
+            detail.latestLiveAnalysis &&
+            (detail.latestLiveAnalysis.throughMessageIndex ?? -1) >= pendingLiveIndex
+          ) {
+            setLiveAnalysisError(null);
+            setPendingLiveIndex(null);
+            return;
+          }
+          if (
+            detail.liveAnalysisError &&
+            detail.liveAnalysisError.throughMessageIndex >= pendingLiveIndex
+          ) {
+            setLiveAnalysisError(
+              "Pesan tersimpan, tetapi analisis fakta langsung gagal diperbarui.",
+            );
+            setPendingLiveIndex(null);
+            return;
+          }
+        }
+      } catch {
+        // Keep polling on transient network hiccups until max attempts.
+      }
+
+      if (cancelled) return;
+      if (attempts >= LIVE_POLL_MAX_ATTEMPTS) {
+        setLiveAnalysisError("Analisis fakta langsung melebihi batas waktu.");
+        setPendingLiveIndex(null);
+        return;
+      }
+      timerId = window.setTimeout(() => {
+        void poll();
+      }, LIVE_POLL_INTERVAL_MS);
+    };
+
+    timerId = window.setTimeout(() => {
+      void poll();
+    }, LIVE_POLL_INITIAL_MS);
+
+    return () => {
+      cancelled = true;
+      if (timerId !== undefined) window.clearTimeout(timerId);
+    };
+  }, [consultId, pendingLiveIndex]);
 
   const handleLoadAllSeeded = async () => {
     if (!selectedCase) return;
@@ -426,6 +506,15 @@ export function App() {
                   Catatan SOAP &amp; ICD-10
                 </TabsTrigger>
               </TabsList>
+              {pendingLiveIndex !== null && (
+                <output
+                  className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"
+                  aria-live="polite"
+                >
+                  <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
+                  <span>Memperbarui fakta…</span>
+                </output>
+              )}
             </div>
 
             <RedFlagBanner
@@ -435,6 +524,12 @@ export function App() {
             />
 
             <TabsContent value="facts" className="mt-0 min-h-0 flex-1 overflow-y-auto p-4">
+              {liveAnalysisError && (
+                <Alert variant="destructive" className="mb-3 py-2">
+                  <AlertCircle className="size-4" />
+                  <AlertDescription className="text-xs">{liveAnalysisError}</AlertDescription>
+                </Alert>
+              )}
               <LiveFactsPanel
                 facts={facts}
                 activeRange={highlightedRange}

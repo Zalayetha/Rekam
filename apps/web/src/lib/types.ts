@@ -34,6 +34,12 @@ export interface LiveAnalysisState {
   facts: FactExtractionOutput;
   redFlags: PipelineRedFlag[];
   traceId: string | null;
+  throughMessageIndex?: number;
+}
+
+export interface LiveAnalysisErrorState {
+  error: string;
+  throughMessageIndex: number;
 }
 
 export interface DraftNoteState {

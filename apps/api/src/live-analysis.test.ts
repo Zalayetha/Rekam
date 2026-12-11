@@ -61,8 +61,27 @@ interface LiveAnalysis {
   traceId: string;
 }
 
+interface LiveAnalysisError {
+  error: string;
+  throughMessageIndex: number;
+}
+
 async function setup(models: (stage: PipelineStage) => Model) {
   const { app, db } = await createTestApp({ models });
+  const pending: Promise<unknown>[] = [];
+  const executionCtx = {
+    waitUntil(promise: Promise<unknown>) {
+      pending.push(promise);
+    },
+    passThroughOnException() {},
+    props: {},
+  };
+  const flush = async (): Promise<void> => {
+    const batch = pending.splice(0, pending.length);
+    if (batch.length === 0) return;
+    await Promise.all(batch);
+    if (pending.length > 0) await flush();
+  };
   const post = (path: string, body: unknown) =>
     app.request(
       path,
@@ -72,6 +91,7 @@ async function setup(models: (stage: PipelineStage) => Model) {
         body: JSON.stringify(body),
       },
       testEnv,
+      executionCtx,
     );
   const newConsult = async () =>
     ((await (await post("/api/consults", {})).json()) as { id: string }).id;
@@ -87,16 +107,26 @@ async function setup(models: (stage: PipelineStage) => Model) {
             promptVersions: string[];
           })
         | null;
+      liveAnalysisError: LiveAnalysisError | null;
     };
-  return { newConsult, append, read, db };
+  return { newConsult, append, read, flush, db };
 }
 
 // Each test builds a fresh PGlite database and runs the live pipeline; alongside the
 // draft-note tests that is slower than vitest's 5 s default on a loaded machine.
 describe("live analysis", { timeout: 20_000 }, () => {
-  it("analyses a patient message and returns the message, facts, red flags and trace id", async () => {
-    const { newConsult, append } = await setup(
-      liveModels(jsonModel(headacheFacts), jsonModel(aiRedFlags)),
+  it("returns the saved patient message immediately without waiting for live analysis", async () => {
+    let releaseFacts: (() => void) | undefined;
+    const gatedFacts = new MockLanguageModelV4({
+      doGenerate: async () => {
+        await new Promise<void>((resolve) => {
+          releaseFacts = resolve;
+        });
+        return jsonModel(headacheFacts).doGenerate({ prompt: [] } as never);
+      },
+    });
+    const { newConsult, append, read, flush } = await setup(
+      liveModels(gatedFacts, jsonModel(aiRedFlags)),
     );
     const id = await newConsult();
 
@@ -107,27 +137,42 @@ describe("live analysis", { timeout: 20_000 }, () => {
     );
 
     expect(res.status).toBe(201);
-    const body = (await res.json()) as { message: { index: number }; analysis: LiveAnalysis };
+    const body = (await res.json()) as {
+      message: { index: number };
+      analysisPending: boolean;
+    };
     expect(body.message.index).toBe(0);
-    expect(body.analysis.facts.facts).toMatchObject([{ clinicalTerm: "Nyeri kepala" }]);
-    expect(body.analysis.redFlags).toMatchObject([
-      { title: "Nyeri kepala hebat mendadak", source: "ai" },
-    ]);
-    expect(body.analysis.traceId).toMatch(/^[0-9a-f]{32}$/);
+    expect(body.analysisPending).toBe(true);
+    // Analysis hasn't finished yet because the model is still gated.
+    expect((await read(id)).latestLiveAnalysis).toBeNull();
+
+    releaseFacts?.();
+    await flush();
+
+    const consult = await read(id);
+    expect(consult.liveAnalysisError).toBeNull();
+    expect(consult.latestLiveAnalysis).toMatchObject({
+      throughMessageIndex: 0,
+      facts: { facts: [{ clinicalTerm: "Nyeri kepala" }] },
+      redFlags: [{ title: "Nyeri kepala hebat mendadak", source: "ai" }],
+    });
+    expect(consult.latestLiveAnalysis?.traceId).toMatch(/^[0-9a-f]{32}$/);
   });
 
   it("returns the latest live analysis when the consult is read, with how it was produced", async () => {
-    const { newConsult, append, read } = await setup(
+    const { newConsult, append, read, flush } = await setup(
       liveModels(jsonModel(headacheFacts), jsonModel({ redFlags: [] })),
     );
     const id = await newConsult();
     expect((await read(id)).latestLiveAnalysis).toBeNull();
 
-    const res = await append(id, "patient", "Kepala saya pusing 2 hari");
-    const { analysis } = (await res.json()) as { analysis: LiveAnalysis };
+    await append(id, "patient", "Kepala saya pusing 2 hari");
+    await flush();
 
-    expect((await read(id)).latestLiveAnalysis).toMatchObject({
-      traceId: analysis.traceId,
+    const consult = await read(id);
+    expect(consult.liveAnalysisError).toBeNull();
+    expect(consult.latestLiveAnalysis).toMatchObject({
+      traceId: expect.stringMatching(/^[0-9a-f]{32}$/),
       throughMessageIndex: 0,
       facts: { facts: [{ clinicalTerm: "Nyeri kepala" }] },
       redFlags: [],
@@ -139,13 +184,17 @@ describe("live analysis", { timeout: 20_000 }, () => {
   it("saves doctor messages without running analysis", async () => {
     const facts = jsonModel(headacheFacts);
     const redFlags = jsonModel({ redFlags: [] });
-    const { newConsult, append, read } = await setup(liveModels(facts, redFlags));
+    const { newConsult, append, read, flush } = await setup(liveModels(facts, redFlags));
     const id = await newConsult();
 
     const res = await append(id, "doctor", "Selamat pagi, ada keluhan apa?");
+    await flush();
 
     expect(res.status).toBe(201);
-    expect(await res.json()).toMatchObject({ message: { index: 0, role: "doctor" } });
+    expect(await res.json()).toMatchObject({
+      message: { index: 0, role: "doctor" },
+      analysisPending: false,
+    });
     expect(facts.doGenerateCalls).toHaveLength(0);
     expect(redFlags.doGenerateCalls).toHaveLength(0);
     expect((await read(id)).latestLiveAnalysis).toBeNull();
@@ -153,12 +202,16 @@ describe("live analysis", { timeout: 20_000 }, () => {
 
   it("analyses the whole transcript, so earlier messages and corrections are seen", async () => {
     const facts = jsonModel(headacheFacts);
-    const { newConsult, append } = await setup(liveModels(facts, jsonModel({ redFlags: [] })));
+    const { newConsult, append, flush } = await setup(
+      liveModels(facts, jsonModel({ redFlags: [] })),
+    );
     const id = await newConsult();
 
     await append(id, "patient", "Demam 3 hari dok");
+    await flush();
     await append(id, "doctor", "Sudah diukur suhunya?");
     await append(id, "patient", "Eh salah dok, demamnya 5 hari");
+    await flush();
 
     const lastCall = JSON.stringify(facts.doGenerateCalls.at(-1)?.prompt);
     expect(lastCall).toContain("Demam 3 hari dok");
@@ -168,47 +221,90 @@ describe("live analysis", { timeout: 20_000 }, () => {
 
   it("only ever shows the model the transcript of the consult being analysed", async () => {
     const facts = jsonModel(headacheFacts);
-    const { newConsult, append } = await setup(liveModels(facts, jsonModel({ redFlags: [] })));
+    const { newConsult, append, flush } = await setup(
+      liveModels(facts, jsonModel({ redFlags: [] })),
+    );
     const consultA = await newConsult();
     const consultB = await newConsult();
     await append(consultB, "patient", "Pasien B: alergi penisilin");
+    await flush();
     facts.doGenerateCalls.length = 0;
 
     await append(consultA, "patient", "Pasien A: batuk pilek");
+    await flush();
 
     const seen = promptTextSeenBy(facts);
     expect(seen).toContain("Pasien A: batuk pilek");
     expect(seen).not.toContain("Pasien B");
   });
 
-  it("keeps the message and flags the failure when live analysis fails", async () => {
-    const { newConsult, append, read } = await setup(
+  it("keeps the message and surfaces liveAnalysisError when background analysis fails", async () => {
+    const { newConsult, append, read, flush } = await setup(
       liveModels(failingModel(), jsonModel({ redFlags: [] })),
     );
     const id = await newConsult();
 
     const res = await append(id, "patient", "Dok, anak saya kejang");
-
     expect(res.status).toBe(201);
     expect(await res.json()).toMatchObject({
       message: { index: 0, text: "Dok, anak saya kejang" },
-      analysis: null,
-      analysisError: "live_analysis_failed",
+      analysisPending: true,
     });
+    await flush();
+
     const consult = await read(id);
     expect(consult.transcript).toMatchObject([{ index: 0, text: "Dok, anak saya kejang" }]);
     expect(consult.latestLiveAnalysis).toBeNull();
+    expect(consult.liveAnalysisError).toEqual({
+      error: "live_analysis_failed",
+      throughMessageIndex: 0,
+    });
   });
 
-  it("does not save a live analysis for a consult signed while the models ran", async () => {
-    let signConsult = async () => {};
-    const factsSignedMidRun = new MockLanguageModelV4({
+  it("keeps prior facts when a later live run fails, then clears the error on the next success", async () => {
+    let callCount = 0;
+    const flakyFacts = new MockLanguageModelV4({
       doGenerate: async () => {
-        await signConsult();
+        callCount += 1;
+        if (callCount === 2) throw new Error("Transient gateway error");
         return jsonModel(headacheFacts).doGenerate({ prompt: [] } as never);
       },
     });
-    const { newConsult, append, read, db } = await setup(
+    const { newConsult, append, read, flush } = await setup(
+      liveModels(flakyFacts, jsonModel({ redFlags: [] })),
+    );
+    const id = await newConsult();
+
+    await append(id, "patient", "Kepala saya pusing 2 hari");
+    await flush();
+    expect((await read(id)).latestLiveAnalysis?.throughMessageIndex).toBe(0);
+    expect((await read(id)).liveAnalysisError).toBeNull();
+
+    await append(id, "patient", "Mual juga dok");
+    await flush();
+    const afterFailure = await read(id);
+    expect(afterFailure.latestLiveAnalysis?.throughMessageIndex).toBe(0);
+    expect(afterFailure.liveAnalysisError).toEqual({
+      error: "live_analysis_failed",
+      throughMessageIndex: 1,
+    });
+
+    await append(id, "patient", "Tidak demam dok");
+    await flush();
+    const afterRecovery = await read(id);
+    expect(afterRecovery.latestLiveAnalysis?.throughMessageIndex).toBe(2);
+    expect(afterRecovery.liveAnalysisError).toBeNull();
+  });
+
+  it("does not save a live analysis for a consult signed while the models ran", async () => {
+    let signConsult: (() => Promise<void>) | undefined;
+    const factsSignedMidRun = new MockLanguageModelV4({
+      doGenerate: async () => {
+        await signConsult?.();
+        return jsonModel(headacheFacts).doGenerate({ prompt: [] } as never);
+      },
+    });
+    const { newConsult, append, read, flush, db } = await setup(
       liveModels(factsSignedMidRun, jsonModel({ redFlags: [] })),
     );
     const id = await newConsult();
@@ -218,13 +314,14 @@ describe("live analysis", { timeout: 20_000 }, () => {
     };
 
     const res = await append(id, "patient", "Kepala saya pusing");
+    await flush();
 
     expect(res.status).toBe(201);
     expect((await read(id)).latestLiveAnalysis).toBeNull();
   });
 
   it("never treats a run without a recorded message index as the latest", async () => {
-    const { newConsult, append, read, db } = await setup(
+    const { newConsult, append, read, flush, db } = await setup(
       liveModels(jsonModel(headacheFacts), jsonModel({ redFlags: [] })),
     );
     const id = await newConsult();
@@ -239,9 +336,11 @@ describe("live analysis", { timeout: 20_000 }, () => {
       metrics: null,
     });
 
-    const res = await append(id, "patient", "Kepala saya pusing 2 hari");
-    const { analysis } = (await res.json()) as { analysis: LiveAnalysis };
+    await append(id, "patient", "Kepala saya pusing 2 hari");
+    await flush();
 
-    expect((await read(id)).latestLiveAnalysis?.traceId).toBe(analysis.traceId);
+    const latest = (await read(id)).latestLiveAnalysis;
+    expect(latest?.traceId).toMatch(/^[0-9a-f]{32}$/);
+    expect(latest?.throughMessageIndex).toBe(0);
   });
 });
