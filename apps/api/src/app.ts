@@ -12,8 +12,20 @@ import { MockLanguageModelV4 } from "ai/test";
 import { eq, sql } from "drizzle-orm";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
+import { streamSSE } from "hono/streaming";
 import { z } from "zod";
-import { generateDraftNote, loadLatestDraftNote, type DraftNoteResult } from "./draft-note.ts";
+import {
+  generateDraftNote,
+  loadLatestDraftNote,
+  type DraftNoteDonePayload,
+  type DraftNoteOutput,
+  type DraftNoteResult,
+  type DraftNoteStreamErrorCode,
+  type DraftNoteStreamEvent,
+  type NoteLanguage,
+  type SerializedDraftNote,
+  type SoapNotePartial,
+} from "./draft-note.ts";
 import type { Bindings } from "./env.ts";
 import { describeError } from "./errors.ts";
 import { loadLatestLiveAnalysis, runLiveAnalysis } from "./live-analysis.ts";
@@ -123,6 +135,7 @@ export function createApp(deps: AppDeps) {
       ),
       async (c) => {
         const { id } = c.req.valid("param");
+        const { language } = c.req.valid("json");
         const consult = await deps.db.query.consult.findFirst({
           columns: { status: true },
           where: eq(schema.consult.id, id),
@@ -130,17 +143,47 @@ export function createApp(deps: AppDeps) {
         if (!consult) return c.json({ error: "not_found" }, 404);
         if (consult.status === "signed") return c.json({ error: "consult_signed" }, 409);
 
-        let result: DraftNoteResult;
-        try {
-          result = await generateDraftNote(deps, id, c.req.valid("json").language);
-        } catch (error) {
-          console.error("Note generation failed", { consultId: id, ...describeError(error) });
-          return c.json({ error: "note_generation_failed" }, 502);
-        }
-        if (result.status === "empty_transcript") return c.json({ error: "empty_transcript" }, 400);
-        if (result.status === "consult_signed") return c.json({ error: "consult_signed" }, 409);
-        const { note, output, traceId } = result;
-        return c.json({ note, output, traceId }, 201);
+        const transcript = (await loadTranscript(deps.db, id)).map(({ index, role, text }) => ({
+          index,
+          role,
+          text,
+        }));
+        if (transcript.length === 0) return c.json({ error: "empty_transcript" }, 400);
+
+        return streamSSE(c, async (stream) => {
+          const writeEvent = (frame: DraftNoteStreamEvent) =>
+            stream.writeSSE({ event: frame.event, data: JSON.stringify(frame.data) });
+
+          let writeChain = Promise.resolve();
+          const onSoapPartial = (partial: SoapNotePartial) => {
+            writeChain = writeChain
+              .then(() => writeEvent({ event: "soap_partial", data: partial }))
+              .catch(() => {});
+          };
+
+          let result: DraftNoteResult;
+          try {
+            result = await generateDraftNote(deps, {
+              consultId: id,
+              transcript,
+              language,
+              onSoapPartial,
+            });
+          } catch (error) {
+            console.error("Note generation failed", { consultId: id, ...describeError(error) });
+            await writeChain;
+            await writeEvent({ event: "error", data: { error: "note_generation_failed" } });
+            return;
+          }
+
+          await writeChain;
+          if (result.status === "consult_signed") {
+            await writeEvent({ event: "error", data: { error: "consult_signed" } });
+            return;
+          }
+          const { note, output, traceId } = result;
+          await writeEvent({ event: "done", data: { note, output, traceId } });
+        });
       },
     )
     .post("/api/debug/trace", async (c) => {
@@ -167,3 +210,13 @@ export function createApp(deps: AppDeps) {
 
 /** Typed client contract for the web app (hono/client). */
 export type AppType = ReturnType<typeof createApp>;
+
+export type {
+  DraftNoteDonePayload,
+  DraftNoteOutput,
+  DraftNoteStreamErrorCode,
+  DraftNoteStreamEvent,
+  NoteLanguage,
+  SerializedDraftNote,
+  SoapNotePartial,
+};

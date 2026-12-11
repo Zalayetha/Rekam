@@ -11,7 +11,7 @@ import type { LanguageModel } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { failingModel, jsonModel, promptTextSeenBy } from "./testing/mock-models.ts";
+import { failingModel, jsonModel, jsonStream, promptTextSeenBy } from "./testing/mock-models.ts";
 import { createTestApp, TEST_MODEL_ID, testEnv } from "./testing/test-app.ts";
 
 const dengueMessages = [
@@ -120,6 +120,35 @@ interface LatestDraftNote {
   aiDraft: DraftNoteResponse["output"];
 }
 
+interface SseFrame {
+  event: string;
+  data: unknown;
+}
+
+async function readSse(res: Response): Promise<SseFrame[]> {
+  const text = await res.text();
+  return text
+    .split(/\r?\n\r?\n/)
+    .map((block) => block.trim())
+    .filter(Boolean)
+    .map((block) => {
+      let event = "message";
+      const dataLines: string[] = [];
+      for (const line of block.split(/\r?\n/)) {
+        if (line.startsWith("event:")) event = line.slice(6).trim();
+        else if (line.startsWith("data:")) dataLines.push(line.slice(5).trim());
+      }
+      return { event, data: JSON.parse(dataLines.join("\n")) };
+    });
+}
+
+async function readDone(res: Response): Promise<DraftNoteResponse> {
+  const frames = await readSse(res);
+  const done = frames.find((f) => f.event === "done");
+  expect(done, `Expected done SSE event, got: ${JSON.stringify(frames)}`).toBeDefined();
+  return done!.data as DraftNoteResponse;
+}
+
 // Each test builds a fresh PGlite database and runs the whole final pipeline, which
 // is slow on a loaded machine, so this file gets more than vitest's 5 s default.
 describe("draft note", { timeout: 20_000 }, () => {
@@ -163,14 +192,19 @@ describe("draft note", { timeout: 20_000 }, () => {
     return { db, post, newConsult, generate, latestDraft };
   }
 
-  it("returns a draft note with the SOAP draft, ICD suggestions and trace id", async () => {
+  it("streams SOAP partials and finishes with the draft note, ICD suggestions and trace id", async () => {
     const { newConsult, generate } = await setup();
     const id = await newConsult();
 
     const res = await generate(id);
 
-    expect(res.status).toBe(201);
-    const body = (await res.json()) as DraftNoteResponse;
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toContain("text/event-stream");
+    const frames = await readSse(res);
+    const partials = frames.filter((f) => f.event === "soap_partial");
+    expect(partials.length).toBeGreaterThan(0);
+    expect(frames.at(-1)?.event).toBe("done");
+    const body = frames.at(-1)?.data as DraftNoteResponse;
     expect(body.note.status).toBe("draft");
     expect(body.output.soap.assessment).toMatchObject([{ text: "Suspek demam berdarah dengue." }]);
     expect(body.output.icd.suggestions.map((s) => s.code)).toEqual(["A91"]);
@@ -182,7 +216,7 @@ describe("draft note", { timeout: 20_000 }, () => {
     const id = await newConsult();
     expect(await latestDraft(id)).toBeNull();
 
-    const body = (await (await generate(id)).json()) as DraftNoteResponse;
+    const body = await readDone(await generate(id));
 
     expect(await latestDraft(id)).toMatchObject({
       id: body.note.id,
@@ -199,7 +233,9 @@ describe("draft note", { timeout: 20_000 }, () => {
     const { newConsult, generate, latestDraft } = await setup();
     const id = await newConsult();
 
-    expect((await generate(id, { language: "en" })).status).toBe(201);
+    const res = await generate(id, { language: "en" });
+    expect(res.status).toBe(200);
+    await readDone(res);
 
     expect(await latestDraft(id)).toMatchObject({ language: "en" });
   });
@@ -210,14 +246,14 @@ describe("draft note", { timeout: 20_000 }, () => {
       finalModels({ factExtraction: facts }),
     );
     const id = await newConsult();
-    const first = (await (await generate(id)).json()) as DraftNoteResponse;
+    const first = await readDone(await generate(id));
 
     await post(`/api/consults/${id}/messages`, {
       role: "patient",
       text: "Sekarang mimisan juga dok",
     });
     facts.doGenerateCalls.length = 0;
-    const second = (await (await generate(id)).json()) as DraftNoteResponse;
+    const second = await readDone(await generate(id));
 
     expect(second.note.id).not.toBe(first.note.id);
     expect((await latestDraft(id))?.id).toBe(second.note.id);
@@ -231,7 +267,7 @@ describe("draft note", { timeout: 20_000 }, () => {
     const consultA = await newConsult();
     facts.doGenerateCalls.length = 0;
 
-    await generate(consultA);
+    await readDone(await generate(consultA));
 
     const seen = promptTextSeenBy(facts);
     expect(seen).toContain("gusi berdarah");
@@ -274,7 +310,7 @@ describe("draft note", { timeout: 20_000 }, () => {
     expect((await generate(id, { language: "fr" })).status).toBe(400);
   });
 
-  it("reports a failed generation and saves no draft", async () => {
+  it("emits an error event and saves no draft when generation fails", async () => {
     const { newConsult, generate, latestDraft } = await setup(
       finalModels({ soapWriter: failingModel() }),
     );
@@ -282,17 +318,33 @@ describe("draft note", { timeout: 20_000 }, () => {
 
     const res = await generate(id);
 
-    expect(res.status).toBe(502);
-    expect(await res.json()).toEqual({ error: "note_generation_failed" });
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toContain("text/event-stream");
+    const frames = await readSse(res);
+    expect(frames.at(-1)).toEqual({ event: "error", data: { error: "note_generation_failed" } });
     expect(await latestDraft(id)).toBeNull();
   });
 
-  it("saves no draft when the consult is signed while the models run", async () => {
+  it("emits an error event after partials when a later stage fails, and saves no draft", async () => {
+    const { newConsult, generate, latestDraft } = await setup(
+      finalModels({ evidenceVerifier: failingModel() }),
+    );
+    const id = await newConsult();
+
+    const res = await generate(id);
+    const frames = await readSse(res);
+
+    expect(frames.some((f) => f.event === "soap_partial")).toBe(true);
+    expect(frames.at(-1)).toEqual({ event: "error", data: { error: "note_generation_failed" } });
+    expect(await latestDraft(id)).toBeNull();
+  });
+
+  it("emits a consult_signed error and saves no draft when signed while the models run", async () => {
     let signConsult = async () => {};
     const soapSignedMidRun = new MockLanguageModelV4({
-      doGenerate: async () => {
+      doStream: async () => {
         await signConsult();
-        return jsonModel(soap).doGenerate({ prompt: [] } as never);
+        return jsonStream(soap);
       },
     });
     const { db, newConsult, generate, latestDraft } = await setup(
@@ -304,9 +356,10 @@ describe("draft note", { timeout: 20_000 }, () => {
     };
 
     const res = await generate(id);
+    const frames = await readSse(res);
 
-    expect(res.status).toBe(409);
-    expect(await res.json()).toEqual({ error: "consult_signed" });
+    expect(res.status).toBe(200);
+    expect(frames.at(-1)).toEqual({ event: "error", data: { error: "consult_signed" } });
     expect(await latestDraft(id)).toBeNull();
   });
 
@@ -314,10 +367,10 @@ describe("draft note", { timeout: 20_000 }, () => {
     let releaseFirst = () => {};
     let soapCalls = 0;
     const soapFirstCallWaits = new MockLanguageModelV4({
-      doGenerate: async () => {
+      doStream: async () => {
         soapCalls += 1;
         if (soapCalls === 1) await new Promise<void>((resolve) => (releaseFirst = resolve));
-        return jsonModel(soap).doGenerate({ prompt: [] } as never);
+        return jsonStream(soap);
       },
     });
     const { post, newConsult, generate, latestDraft } = await setup(
@@ -325,15 +378,17 @@ describe("draft note", { timeout: 20_000 }, () => {
     );
     const id = await newConsult();
 
-    const older = generate(id); // reads messages 0..2, then waits in the SOAP writer
+    const olderRes = await generate(id);
+    // Start draining the older stream so the handler runs up to the SOAP writer pause.
+    const olderDone = readSse(olderRes);
     await vi.waitFor(() => expect(soapCalls).toBe(1));
     await post(`/api/consults/${id}/messages`, {
       role: "patient",
       text: "Sekarang mimisan juga dok",
     });
-    const newer = (await (await generate(id)).json()) as DraftNoteResponse;
+    const newer = await readDone(await generate(id));
     releaseFirst();
-    await older;
+    await olderDone;
 
     expect((await latestDraft(id))?.id).toBe(newer.note.id);
   });
@@ -346,8 +401,9 @@ describe("draft note", { timeout: 20_000 }, () => {
     );
     const id = await newConsult();
 
-    expect((await generate(id)).status).toBe(502);
+    const frames = await readSse(await generate(id));
 
+    expect(frames.at(-1)).toEqual({ event: "error", data: { error: "note_generation_failed" } });
     const logged = JSON.stringify(errors.mock.calls);
     errors.mockRestore();
     expect(logged).toContain("Note generation failed");

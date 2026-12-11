@@ -1,39 +1,66 @@
 import { schema, type Db } from "@rekam/db";
-import { runFinalPipeline, type FinalPipelineResult, type ModelConfig } from "@rekam/pipeline";
+import {
+  runFinalPipeline,
+  type FinalPipelineResult,
+  type ModelConfig,
+  type Transcript,
+} from "@rekam/pipeline";
+import type { SoapNoteOutput } from "@rekam/prompts";
+import type { DeepPartial } from "ai";
 import { and, desc, eq, ne, sql } from "drizzle-orm";
 import type { AppDeps } from "./app.ts";
-import { loadTranscript } from "./transcript.ts";
 
 const { analysisRun, consult, note } = schema;
 
 export type NoteLanguage = (typeof schema.noteLanguage.enumValues)[number];
 
+export type SoapNotePartial = DeepPartial<SoapNoteOutput>;
+
+export type DraftNoteOutput = Omit<FinalPipelineResult, "metadata">;
+
+export type SerializedDraftNote = Omit<typeof note.$inferSelect, "signedAt"> & {
+  signedAt: string | null;
+};
+
+export interface DraftNoteDonePayload {
+  note: SerializedDraftNote;
+  output: DraftNoteOutput;
+  traceId: string;
+}
+
+export type DraftNoteStreamErrorCode = "note_generation_failed" | "consult_signed";
+
+export type DraftNoteStreamEvent =
+  | { event: "soap_partial"; data: SoapNotePartial }
+  | { event: "done"; data: DraftNoteDonePayload }
+  | { event: "error"; data: { error: DraftNoteStreamErrorCode } };
+
 export type DraftNoteResult =
-  | { status: "empty_transcript" }
   | { status: "consult_signed" }
   | {
       status: "created";
-      note: typeof note.$inferSelect;
-      output: Omit<FinalPipelineResult, "metadata">;
+      note: SerializedDraftNote;
+      output: DraftNoteOutput;
       traceId: string;
     };
 
+export interface GenerateDraftNoteInput {
+  consultId: string;
+  transcript: Transcript;
+  language: NoteLanguage;
+  /** Called with each partial SOAP object as the SOAP writer streams. */
+  onSoapPartial?: (partial: SoapNotePartial) => void;
+}
+
 /**
- * Runs final mode on the consult's whole transcript, and nothing else, then saves the
- * analysis run and a draft note pointing at it. Pipeline errors are thrown.
+ * Runs final mode on the consult's transcript, then saves the analysis run and a draft
+ * note pointing at it. Pipeline errors are thrown.
  */
 export async function generateDraftNote(
   deps: AppDeps,
-  consultId: string,
-  language: NoteLanguage,
+  input: GenerateDraftNoteInput,
 ): Promise<DraftNoteResult> {
-  const transcript = (await loadTranscript(deps.db, consultId)).map(({ index, role, text }) => ({
-    index,
-    role,
-    text,
-  }));
-  if (transcript.length === 0) return { status: "empty_transcript" };
-
+  const { consultId, transcript, language, onSoapPartial } = input;
   const { client, models } = deps.ai("final");
   const result = await runFinalPipeline({
     consultId,
@@ -42,6 +69,7 @@ export async function generateDraftNote(
     models,
     language,
     mcpClient: await deps.mcpClient(),
+    onSoapPartial,
   });
   const { metadata, ...output } = result;
 
@@ -54,7 +82,12 @@ export async function generateDraftNote(
     throughMessageIndex: transcript.at(-1)!.index,
   });
   if (!saved) return { status: "consult_signed" };
-  return { status: "created", note: saved, output, traceId: metadata.traceId };
+  return {
+    status: "created",
+    note: { ...saved, signedAt: saved.signedAt ? saved.signedAt.toISOString() : null },
+    output,
+    traceId: metadata.traceId,
+  };
 }
 
 /**
