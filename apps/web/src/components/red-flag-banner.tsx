@@ -1,5 +1,6 @@
 import { EvidenceChips } from "@/components/evidence-chips.tsx";
 import { Badge } from "@/components/ui/badge.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import {
   Dialog,
   DialogContent,
@@ -7,29 +8,59 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog.tsx";
+import { redFlagKey } from "@/lib/review.ts";
 import type { EvidenceRef, PipelineRedFlag } from "@/lib/types.ts";
 import { cn } from "@/lib/utils.ts";
-import { AlertTriangle, ChevronRight, ShieldAlert } from "lucide-react";
+import { AlertTriangle, ChevronRight, ShieldAlert, X } from "lucide-react";
 import { useState } from "react";
 
 interface RedFlagBannerProps {
   redFlags: PipelineRedFlag[];
   activeRange: EvidenceRef | null;
   onSelectEvidence: (range: EvidenceRef) => void;
+  dismissedAlerts?: Record<string, string>;
+  canDismiss?: boolean;
+  onDismissAlert?: (key: string, reason: string) => Promise<void>;
 }
 
-export function RedFlagBanner({ redFlags, activeRange, onSelectEvidence }: RedFlagBannerProps) {
+const EMPTY_DISMISSED: Record<string, string> = {};
+
+export function RedFlagBanner({
+  redFlags,
+  activeRange,
+  onSelectEvidence,
+  dismissedAlerts = EMPTY_DISMISSED,
+  canDismiss = false,
+  onDismissAlert,
+}: RedFlagBannerProps) {
   const [open, setOpen] = useState(false);
+  const [dismissingKey, setDismissingKey] = useState<string | null>(null);
+  const [dismissReason, setDismissReason] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   if (redFlags.length === 0) return null;
 
-  const emergencyCount = redFlags.filter((rf) => rf.severity === "emergency").length;
-  const warningCount = redFlags.length - emergencyCount;
-  const previewTitle = redFlags[0]?.title ?? "";
+  const activeFlags = redFlags.filter((rf) => !(redFlagKey(rf) in dismissedAlerts));
+  const emergencyCount = activeFlags.filter((rf) => rf.severity === "emergency").length;
+  const warningCount = activeFlags.length - emergencyCount;
+  const previewTitle = (activeFlags[0] ?? redFlags[0])?.title ?? "";
 
   const handleSelectEvidence = (range: EvidenceRef) => {
     onSelectEvidence(range);
     setOpen(false);
+  };
+
+  const handleConfirmDismiss = async (key: string) => {
+    const trimmed = dismissReason.trim();
+    if (!trimmed || !onDismissAlert) return;
+    setSubmitting(true);
+    try {
+      await onDismissAlert(key, trimmed);
+      setDismissingKey(null);
+      setDismissReason("");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -37,7 +68,14 @@ export function RedFlagBanner({ redFlags, activeRange, onSelectEvidence }: RedFl
       <div
         role="alert"
         aria-label="Tanda bahaya klinis"
-        className={cn("shrink-0 border-b", emergencyCount > 0 ? "bg-red-50/80" : "bg-amber-50/80")}
+        className={cn(
+          "shrink-0 border-b",
+          activeFlags.length === 0
+            ? "bg-muted/50"
+            : emergencyCount > 0
+              ? "bg-red-50/80"
+              : "bg-amber-50/80",
+        )}
       >
         <button
           type="button"
@@ -48,17 +86,26 @@ export function RedFlagBanner({ redFlags, activeRange, onSelectEvidence }: RedFl
             <ShieldAlert
               className={cn(
                 "size-4 shrink-0",
-                emergencyCount > 0 ? "text-red-700" : "text-amber-700",
+                activeFlags.length === 0
+                  ? "text-muted-foreground"
+                  : emergencyCount > 0
+                    ? "text-red-700"
+                    : "text-amber-700",
               )}
               aria-hidden="true"
             />
             <span
               className={cn(
                 "shrink-0 font-semibold",
-                emergencyCount > 0 ? "text-red-900" : "text-amber-900",
+                activeFlags.length === 0
+                  ? "text-muted-foreground"
+                  : emergencyCount > 0
+                    ? "text-red-900"
+                    : "text-amber-900",
               )}
             >
-              Tanda bahaya ({redFlags.length})
+              Tanda bahaya ({activeFlags.length}
+              {activeFlags.length !== redFlags.length ? `/${redFlags.length}` : ""})
             </span>
             {emergencyCount > 0 && (
               <Badge variant="destructive" className="h-5 shrink-0 px-1.5 text-[10px]">
@@ -71,6 +118,11 @@ export function RedFlagBanner({ redFlags, activeRange, onSelectEvidence }: RedFl
                 className="h-5 shrink-0 border-amber-400 bg-amber-50 px-1.5 text-[10px] text-amber-900"
               >
                 {warningCount} Peringatan
+              </Badge>
+            )}
+            {activeFlags.length === 0 && (
+              <Badge variant="secondary" className="h-5 shrink-0 px-1.5 text-[10px]">
+                Semua diabaikan
               </Badge>
             )}
             {previewTitle && (
@@ -106,37 +158,68 @@ export function RedFlagBanner({ redFlags, activeRange, onSelectEvidence }: RedFl
 
           <ul className="min-h-0 flex-1 space-y-3 overflow-y-auto px-5 py-4">
             {redFlags.map((rf) => {
+              const key = redFlagKey(rf);
               const isEmergency = rf.severity === "emergency";
+              const dismissedReason = dismissedAlerts[key];
+              const isDismissing = dismissingKey === key;
+
               return (
                 <li
                   key={`${rf.source}-${rf.title}-${rf.reason}`}
                   className={cn(
                     "rounded-md border bg-card p-3 text-xs",
-                    isEmergency ? "border-red-300" : "border-amber-300",
+                    dismissedReason
+                      ? "border-border opacity-75"
+                      : isEmergency
+                        ? "border-red-300"
+                        : "border-amber-300",
                   )}
                 >
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <AlertTriangle
-                      className={cn(
-                        "size-3.5 shrink-0",
-                        isEmergency ? "text-red-700" : "text-amber-700",
-                      )}
-                      aria-hidden="true"
-                    />
-                    <span className="text-sm font-semibold text-foreground">{rf.title}</span>
-                    <Badge
-                      variant={isEmergency ? "destructive" : "outline"}
-                      className={cn(
-                        "h-5 px-1.5 text-[10px]",
-                        !isEmergency && "border-amber-400 bg-amber-50 text-amber-900",
-                      )}
-                    >
-                      {isEmergency ? "Darurat" : "Peringatan"}
-                    </Badge>
-                    <Badge variant="secondary" className="h-5 px-1.5 text-[10px]">
-                      {rf.source === "rule" ? "Aturan" : "AI"}
-                    </Badge>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <AlertTriangle
+                        className={cn(
+                          "size-3.5 shrink-0",
+                          dismissedReason
+                            ? "text-muted-foreground"
+                            : isEmergency
+                              ? "text-red-700"
+                              : "text-amber-700",
+                        )}
+                        aria-hidden="true"
+                      />
+                      <span className="text-sm font-semibold text-foreground">{rf.title}</span>
+                      <Badge
+                        variant={isEmergency ? "destructive" : "outline"}
+                        className={cn(
+                          "h-5 px-1.5 text-[10px]",
+                          !isEmergency && "border-amber-400 bg-amber-50 text-amber-900",
+                        )}
+                      >
+                        {isEmergency ? "Darurat" : "Peringatan"}
+                      </Badge>
+                      <Badge variant="secondary" className="h-5 px-1.5 text-[10px]">
+                        {rf.source === "rule" ? "Aturan" : "AI"}
+                      </Badge>
+                    </div>
+
+                    {canDismiss && !dismissedReason && !isDismissing && (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => {
+                          setDismissingKey(key);
+                          setDismissReason("");
+                        }}
+                        className="h-6 px-2 text-[11px] text-muted-foreground"
+                      >
+                        <X className="size-3" />
+                        Abaikan
+                      </Button>
+                    )}
                   </div>
+
                   {rf.guideline && (
                     <p className="mt-1 text-[11px] text-muted-foreground">
                       Pedoman: {rf.guideline}
@@ -151,6 +234,53 @@ export function RedFlagBanner({ redFlags, activeRange, onSelectEvidence }: RedFl
                       onSelect={handleSelectEvidence}
                     />
                   </div>
+
+                  {dismissedReason && (
+                    <p className="mt-2 rounded border bg-muted/50 px-2.5 py-1.5 text-[11px] text-muted-foreground">
+                      <strong className="font-medium text-foreground">Diabaikan:</strong>{" "}
+                      {dismissedReason}
+                    </p>
+                  )}
+
+                  {isDismissing && (
+                    <div className="mt-2 space-y-2 rounded border bg-muted/30 p-2.5">
+                      <label
+                        htmlFor={`dismiss-${key}`}
+                        className="block text-[11px] font-medium text-foreground"
+                      >
+                        Alasan mengabaikan tanda bahaya (wajib)
+                      </label>
+                      <input
+                        id={`dismiss-${key}`}
+                        type="text"
+                        value={dismissReason}
+                        onChange={(e) => setDismissReason(e.target.value)}
+                        placeholder="Mis. pasien sudah berada di IGD atau gejala sudah terkonfirmasi…"
+                        className="h-8 w-full rounded border border-input bg-background px-2.5 text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring"
+                      />
+                      <div className="flex justify-end gap-1.5">
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          disabled={submitting}
+                          onClick={() => setDismissingKey(null)}
+                          className="h-7 text-xs"
+                        >
+                          Batal
+                        </Button>
+                        <Button
+                          type="button"
+                          size="sm"
+                          disabled={submitting || dismissReason.trim().length === 0}
+                          onClick={() => void handleConfirmDismiss(key)}
+                          className="h-7 text-xs"
+                        >
+                          Simpan alasan
+                        </Button>
+                      </div>
+                    </div>
+                  )}
                 </li>
               );
             })}
