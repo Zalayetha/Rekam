@@ -28,7 +28,20 @@ import {
 } from "./draft-note.ts";
 import type { Bindings } from "./env.ts";
 import { describeError } from "./errors.ts";
+import type { ReviewScore, ScoreRecorder } from "./langfuse-scores.ts";
 import { loadLiveAnalysisState, runLiveAnalysisInBackground } from "./live-analysis.ts";
+import {
+  icdSearchQuerySchema,
+  recordReviewAction,
+  reviewActionBodySchema,
+  searchFktpIcd10,
+  signDraftNote,
+  signNoteBodySchema,
+  type FinalNoteContent,
+  type ReviewActionBody,
+  type SerializedReviewAction,
+  type SoapSectionKey,
+} from "./review-signoff.ts";
 import { createSeededConsult } from "./seeded-consult.ts";
 import { appendMessage, loadTranscript } from "./transcript.ts";
 
@@ -59,8 +72,22 @@ export interface AppDeps {
   db: Db;
   /** The AI client for a pipeline mode, and the model id it uses for each stage. */
   ai: (mode: AnalysisMode) => { client: AiClient; models: ModelConfig };
-  /** The medical MCP tools, used by final mode. */
+  /** The medical MCP tools, used by final mode and FKTP ICD-10 search. */
   mcpClient: () => Promise<McpToolCaller>;
+  /** Best-effort Langfuse score recorder for doctor review actions and sign-off. */
+  recordScore?: ScoreRecorder;
+}
+
+function scheduleBackground(
+  c: { executionCtx: { waitUntil(promise: Promise<unknown>): void } },
+  work: Promise<unknown>,
+) {
+  try {
+    c.executionCtx.waitUntil(work);
+  } catch {
+    // Tests or non-Worker runtimes without an ExecutionContext still run the work.
+    void work;
+  }
 }
 
 /** Read `deps.db` inside handlers, not up front: the real one is built on first use. */
@@ -73,6 +100,11 @@ export function createApp(deps: AppDeps) {
       return c.json({ ok: true, now: result.rows[0]?.now });
     })
     .get("/api/seeded-cases", (c) => c.json({ cases: seededDemoCases }))
+    .get("/api/icd10/search", zValidator("query", icdSearchQuerySchema), async (c) => {
+      const { q, limit } = c.req.valid("query");
+      const candidates = await searchFktpIcd10(await deps.mcpClient(), q, limit);
+      return c.json({ candidates });
+    })
     .post(
       "/api/consults",
       zValidator("json", z.object({ seededCaseId: z.string().optional() })),
@@ -113,13 +145,7 @@ export function createApp(deps: AppDeps) {
         const { id } = c.req.valid("param");
         const message = await appendMessage(deps.db, id, c.req.valid("json"));
         if (message?.role === "patient") {
-          const work = runLiveAnalysisInBackground(deps, id, message.index);
-          try {
-            c.executionCtx.waitUntil(work);
-          } catch {
-            // Tests or non-Worker runtimes without an ExecutionContext still run the work.
-            void work;
-          }
+          scheduleBackground(c, runLiveAnalysisInBackground(deps, id, message.index));
           return c.json({ message, analysisPending: true }, 201);
         }
         if (message) return c.json({ message, analysisPending: false }, 201);
@@ -194,6 +220,40 @@ export function createApp(deps: AppDeps) {
         });
       },
     )
+    .post(
+      "/api/consults/:id/notes/:noteId/review",
+      zValidator("param", z.object({ id: z.uuid(), noteId: z.uuid() })),
+      zValidator("json", reviewActionBodySchema),
+      async (c) => {
+        const { id, noteId } = c.req.valid("param");
+        const result = await recordReviewAction(deps.db, id, noteId, c.req.valid("json"));
+        if (result.status === "not_found") return c.json({ error: "not_found" }, 404);
+        if (result.status === "consult_signed") return c.json({ error: "consult_signed" }, 409);
+        if (result.score && deps.recordScore) {
+          scheduleBackground(c, deps.recordScore(result.score));
+        }
+        return c.json({ action: result.action }, 201);
+      },
+    )
+    .post(
+      "/api/consults/:id/notes/:noteId/sign",
+      zValidator("param", z.object({ id: z.uuid(), noteId: z.uuid() })),
+      zValidator("json", signNoteBodySchema),
+      async (c) => {
+        const { id, noteId } = c.req.valid("param");
+        const { finalContent } = c.req.valid("json");
+        const result = await signDraftNote(deps.db, id, noteId, finalContent);
+        if (result.status === "not_found") return c.json({ error: "not_found" }, 404);
+        if (result.status === "consult_signed") return c.json({ error: "consult_signed" }, 409);
+        if (result.status === "incomplete_review") {
+          return c.json({ error: "incomplete_review", unreviewed: result.unreviewed }, 400);
+        }
+        if (result.score && deps.recordScore) {
+          scheduleBackground(c, deps.recordScore(result.score));
+        }
+        return c.json({ note: result.note }, 200);
+      },
+    )
     .post("/api/debug/trace", async (c) => {
       if (c.env.ENABLE_DEBUG_ROUTES !== "true") {
         return c.json({ error: "not_found" }, 404);
@@ -224,7 +284,12 @@ export type {
   DraftNoteOutput,
   DraftNoteStreamErrorCode,
   DraftNoteStreamEvent,
+  FinalNoteContent,
   NoteLanguage,
+  ReviewActionBody,
+  ReviewScore,
   SerializedDraftNote,
+  SerializedReviewAction,
   SoapNotePartial,
+  SoapSectionKey,
 };
