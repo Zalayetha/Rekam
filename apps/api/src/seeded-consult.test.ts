@@ -31,6 +31,15 @@ describe("seeded consults", () => {
 
   const seeded = seededDemoCases[0]!;
 
+  it("lists the seeded demo cases without benchmark cases", async () => {
+    const res = await app.request("/api/seeded-cases", {}, testEnv);
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { cases: { id: string; title: string }[] };
+    expect(body.cases.length).toBeGreaterThan(0);
+    expect(body.cases.some((c) => c.id === seeded.id)).toBe(true);
+    expect(body.cases.every((c) => !c.id.startsWith("benchmark-"))).toBe(true);
+  });
+
   it("copies the seeded case's transcript in as messages 0..n with roles and text", async () => {
     const res = await post("/api/consults", { seededCaseId: seeded.id });
 

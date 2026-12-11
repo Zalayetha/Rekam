@@ -1,6 +1,6 @@
 import { zValidator } from "@hono/zod-validator";
 import { schema, type Db } from "@rekam/db";
-import { findSeededDemoCase } from "@rekam/evals/seeded-demo";
+import { findSeededDemoCase, seededDemoCases } from "@rekam/evals/seeded-demo";
 import {
   createAiClient,
   withPipelineTrace,
@@ -72,6 +72,7 @@ export function createApp(deps: AppDeps) {
       const result = nowResultSchema.parse(await deps.db.execute(sql`select now()::text as now`));
       return c.json({ ok: true, now: result.rows[0]?.now });
     })
+    .get("/api/seeded-cases", (c) => c.json({ cases: seededDemoCases }))
     .post(
       "/api/consults",
       zValidator("json", z.object({ seededCaseId: z.string().optional() })),
