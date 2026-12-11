@@ -7,6 +7,7 @@ import {
 } from "@rekam/pipeline";
 import type { LanguageModel } from "ai";
 import { createApp } from "../app.ts";
+import type { ScoreRecorder } from "../langfuse-scores.ts";
 
 /** Env the routes read; everything else (database, models, MCP) is injected. */
 export const testEnv = { CORS_ORIGIN: "http://localhost:5173" };
@@ -31,6 +32,8 @@ export interface TestAppOptions {
   models?: (stage: PipelineStage) => Exclude<LanguageModel, string>;
   /** The MCP tools final mode calls. Without it, MCP calls fail. */
   mcp?: McpToolCaller;
+  /** Captures Langfuse scores emitted by review actions and sign-off. */
+  recordScore?: ScoreRecorder;
 }
 
 /** Builds the API against PGlite, with mock models and MCP tools. */
@@ -46,6 +49,7 @@ export async function createTestApp(options: TestAppOptions = {}) {
       models: testModels,
     }),
     mcpClient: () => Promise.resolve(options.mcp ?? noMcp),
+    recordScore: options.recordScore,
   });
   return { app, db };
 }

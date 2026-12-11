@@ -9,6 +9,7 @@ import type { SoapNoteOutput } from "@rekam/prompts";
 import type { DeepPartial } from "ai";
 import { and, desc, eq, ne, sql } from "drizzle-orm";
 import type { AppDeps } from "./app.ts";
+import { loadNoteReviewActions } from "./review-signoff.ts";
 
 const { analysisRun, consult, note } = schema;
 
@@ -160,7 +161,10 @@ async function saveDraft(
   return saved;
 }
 
-/** The consult's draft note built from the most messages, with how it was produced, or null. */
+/**
+ * The consult's signed note (if signed) or its draft note built from the most messages,
+ * with how it was produced and any recorded review actions, or null.
+ */
 export async function loadLatestDraftNote(db: Db, consultId: string) {
   const [row] = await db
     .select({
@@ -168,6 +172,9 @@ export async function loadLatestDraftNote(db: Db, consultId: string) {
       status: note.status,
       analysisRunId: note.analysisRunId,
       aiDraft: note.aiDraft,
+      finalContent: note.finalContent,
+      signedAt: note.signedAt,
+      signer: note.signer,
       language: analysisRun.language,
       traceId: analysisRun.langfuseTraceId,
       models: analysisRun.models,
@@ -176,12 +183,19 @@ export async function loadLatestDraftNote(db: Db, consultId: string) {
     })
     .from(note)
     .innerJoin(analysisRun, eq(note.analysisRunId, analysisRun.id))
-    .where(and(eq(note.consultId, consultId), eq(note.status, "draft")))
-    // Most of the transcript first, so a slow run on fewer messages can't win.
+    .where(eq(note.consultId, consultId))
+    // Signed note always wins; otherwise most of the transcript first.
     .orderBy(
+      desc(sql`case when ${note.status} = 'signed' then 1 else 0 end`),
       desc(sql`coalesce((${analysisRun.metrics} ->> 'throughMessageIndex')::int, -1)`),
       desc(analysisRun.createdAt),
     )
     .limit(1);
-  return row ?? null;
+  if (!row) return null;
+  const reviewActions = await loadNoteReviewActions(db, row.id);
+  return {
+    ...row,
+    signedAt: row.signedAt ? row.signedAt.toISOString() : null,
+    reviewActions,
+  };
 }

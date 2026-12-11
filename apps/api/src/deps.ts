@@ -12,6 +12,7 @@ import {
 } from "@rekam/pipeline";
 import type { AppDeps } from "./app.ts";
 import type { Env } from "./env.ts";
+import { createScoreRecorderFromEnv } from "./langfuse-scores.ts";
 
 /**
  * The real dependencies for the Workers runtime. Each one is built on first use, so a
@@ -48,5 +49,6 @@ export function createDepsFromEnv(env: Env): AppDeps {
       );
       return mcp;
     },
+    recordScore: createScoreRecorderFromEnv(env),
   };
 }
