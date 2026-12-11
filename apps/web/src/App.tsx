@@ -1,5 +1,5 @@
 import { ChatPane } from "@/components/chat-pane.tsx";
-import { DraftNotePanel } from "@/components/draft-note-panel.tsx";
+import { DraftNotePanel, type SignedNoteState } from "@/components/draft-note-panel.tsx";
 import { LiveFactsPanel } from "@/components/live-facts-panel.tsx";
 import { RedFlagBanner } from "@/components/red-flag-banner.tsx";
 import { Alert, AlertDescription } from "@/components/ui/alert.tsx";
@@ -16,6 +16,13 @@ import { Separator } from "@/components/ui/separator.tsx";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs.tsx";
 import { api } from "@/lib/api.ts";
 import { DraftNoteHttpError, streamDraftNote } from "@/lib/draft-note-stream.ts";
+import {
+  buildFinalNoteContent,
+  createInitialReviewState,
+  draftSoapText,
+  type AddedIcdCode,
+  type ClientReviewState,
+} from "@/lib/review.ts";
 import type {
   DraftNoteState,
   EvidenceRef,
@@ -25,7 +32,7 @@ import type {
   SeededCase,
   TranscriptMessage,
 } from "@/lib/types.ts";
-import type { NoteLanguage } from "@rekam/api";
+import type { NoteLanguage, ReviewActionBody, SoapSectionKey } from "@rekam/api";
 import {
   AlertCircle,
   FastForward,
@@ -73,6 +80,10 @@ export function App() {
   const [liveAnalysisError, setLiveAnalysisError] = useState<string | null>(null);
   const [pendingLiveIndex, setPendingLiveIndex] = useState<number | null>(null);
   const [draft, setDraft] = useState<DraftNoteState>(INITIAL_DRAFT);
+  const [reviewState, setReviewState] = useState<ClientReviewState | null>(null);
+  const [signedNote, setSignedNote] = useState<SignedNoteState | null>(null);
+  const [isSigning, setIsSigning] = useState(false);
+  const [reviewError, setReviewError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<"facts" | "draft">("facts");
   const [highlightedRange, setHighlightedRange] = useState<EvidenceRef | null>(null);
   const [chatError, setChatError] = useState<string | null>(null);
@@ -99,6 +110,9 @@ export function App() {
       setLiveAnalysisError(null);
       setPendingLiveIndex(null);
       setDraft((prev) => ({ ...INITIAL_DRAFT, language: prev.language }));
+      setReviewState(null);
+      setSignedNote(null);
+      setReviewError(null);
       setActiveTab("facts");
 
       try {
@@ -317,6 +331,9 @@ export function App() {
     streamAbortRef.current = controller;
 
     setActiveTab("draft");
+    setReviewState(null);
+    setSignedNote(null);
+    setReviewError(null);
     setDraft((prev) => ({
       ...prev,
       isStreaming: true,
@@ -340,6 +357,7 @@ export function App() {
             done: event.data,
             error: null,
           }));
+          setReviewState(createInitialReviewState(event.data.output));
           setLiveAnalysis({
             facts: event.data.output.facts,
             redFlags: event.data.output.redFlags,
@@ -368,6 +386,156 @@ export function App() {
         streamAbortRef.current = null;
       }
       setDraft((prev) => (prev.isStreaming ? { ...prev, isStreaming: false } : prev));
+    }
+  };
+
+  const postReviewAction = useCallback(
+    async (payload: ReviewActionBody): Promise<boolean> => {
+      if (!consultId || !draft.done) return false;
+      setReviewError(null);
+      try {
+        const res = await api.api.consults[":id"].notes[":noteId"].review.$post({
+          param: { id: consultId, noteId: draft.done.note.id },
+          json: payload,
+        });
+        if (!res.ok) {
+          setReviewError("Gagal menyimpan tinjauan dokter.");
+          return false;
+        }
+        return true;
+      } catch {
+        setReviewError("Tidak dapat terhubung ke server saat menyimpan tinjauan.");
+        return false;
+      }
+    },
+    [consultId, draft.done],
+  );
+
+  const handleReviewSoap = async (
+    section: SoapSectionKey,
+    action: "accept" | "edit" | "reject",
+    editedText?: string,
+  ) => {
+    if (!draft.done) return;
+    const before = draftSoapText(draft.done.output.soap, section);
+    const ok = await postReviewAction({
+      target: "soap_section",
+      targetKey: section,
+      action,
+      before,
+      ...(action === "edit" ? { after: editedText ?? before } : {}),
+    });
+    if (!ok) return;
+    setReviewState((prev) => {
+      if (!prev) return prev;
+      const decision =
+        action === "edit"
+          ? ({ status: "edited", text: editedText ?? before } as const)
+          : action === "accept"
+            ? ({ status: "accepted" } as const)
+            : ({ status: "rejected" } as const);
+      return { ...prev, soap: { ...prev.soap, [section]: decision } };
+    });
+  };
+
+  const handleReviewIcd = async (
+    code: string,
+    action: "accept" | "reject" | "edit",
+    role: "primary" | "secondary",
+  ) => {
+    const previousRole = reviewState?.icd[code]?.role;
+    const ok = await postReviewAction({
+      target: "icd_code",
+      targetKey: code,
+      action,
+      ...(action === "edit" ? { before: { code, role: previousRole }, after: { code, role } } : {}),
+    });
+    if (!ok) return;
+    setReviewState((prev) => {
+      if (!prev) return prev;
+      const status = action === "reject" ? "rejected" : "accepted";
+      return {
+        ...prev,
+        icd: { ...prev.icd, [code]: { status, role } },
+      };
+    });
+  };
+
+  const handleAddIcd = async (entry: AddedIcdCode) => {
+    const ok = await postReviewAction({
+      target: "icd_code",
+      targetKey: entry.code,
+      action: "edit",
+      after: entry,
+    });
+    if (!ok) return;
+    setReviewState((prev) => {
+      if (!prev) return prev;
+      const filtered = prev.addedIcd.filter((item) => item.code !== entry.code);
+      return { ...prev, addedIcd: [...filtered, entry] };
+    });
+  };
+
+  const handleRemoveAddedIcd = async (code: string) => {
+    const ok = await postReviewAction({
+      target: "icd_code",
+      targetKey: code,
+      action: "reject",
+    });
+    if (!ok) return;
+    setReviewState((prev) => {
+      if (!prev) return prev;
+      return { ...prev, addedIcd: prev.addedIcd.filter((item) => item.code !== code) };
+    });
+  };
+
+  const handleDismissRedFlag = async (key: string, reason: string) => {
+    const ok = await postReviewAction({
+      target: "alert",
+      targetKey: key,
+      action: "dismiss",
+      reason,
+    });
+    if (ok) {
+      setReviewState((prev) =>
+        prev ? { ...prev, dismissedAlerts: { ...prev.dismissedAlerts, [key]: reason } } : prev,
+      );
+    }
+  };
+
+  const handleSignNote = async () => {
+    if (!consultId || !draft.done || !reviewState || isSigning) return;
+    setIsSigning(true);
+    setReviewError(null);
+    try {
+      const finalContent = buildFinalNoteContent(draft.done.output, reviewState);
+      const res = await api.api.consults[":id"].notes[":noteId"].sign.$post({
+        param: { id: consultId, noteId: draft.done.note.id },
+        json: { finalContent },
+      });
+      if (!res.ok) {
+        const body = (await res.json().catch(() => null)) as { error?: string } | null;
+        setReviewError(
+          body?.error === "incomplete_review"
+            ? "Tinjau seluruh bagian SOAP dan saran ICD-10 terlebih dahulu."
+            : "Gagal menandatangani catatan.",
+        );
+        return;
+      }
+      const body = (await res.json()) as {
+        note?: { signer?: string | null; signedAt?: string | null };
+      };
+      setSignedNote({
+        finalContent,
+        signer: body.note?.signer ?? "dr. Demo",
+        signedAt: body.note?.signedAt ?? new Date().toISOString(),
+      });
+      setIsPlaying(false);
+      setConsultStatus("signed");
+    } catch {
+      setReviewError("Tidak dapat terhubung ke server saat menandatangani catatan.");
+    } finally {
+      setIsSigning(false);
     }
   };
 
@@ -419,7 +587,7 @@ export function App() {
                   type="button"
                   variant="outline"
                   size="sm"
-                  disabled={!hasMoreReplay || isSending}
+                  disabled={!hasMoreReplay || isSending || isConsultSigned}
                   onClick={() => void handleStepReplay()}
                   title="Kirim pesan berikutnya"
                 >
@@ -430,7 +598,7 @@ export function App() {
                   type="button"
                   variant="outline"
                   size="sm"
-                  disabled={!hasMoreReplay && !isPlaying}
+                  disabled={(!hasMoreReplay && !isPlaying) || isConsultSigned}
                   onClick={() => setIsPlaying((p) => !p)}
                   title={isPlaying ? "Jeda putar ulang" : "Putar ulang otomatis"}
                 >
@@ -441,7 +609,7 @@ export function App() {
                   type="button"
                   variant="outline"
                   size="sm"
-                  disabled={!hasMoreReplay || isSending}
+                  disabled={!hasMoreReplay || isSending || isConsultSigned}
                   onClick={() => void handleLoadAllSeeded()}
                   title="Muat seluruh transkrip sekaligus"
                 >
@@ -521,6 +689,9 @@ export function App() {
               redFlags={redFlags}
               activeRange={highlightedRange}
               onSelectEvidence={handleSelectEvidence}
+              dismissedAlerts={reviewState?.dismissedAlerts}
+              canDismiss={Boolean(draft.done && reviewState && !isConsultSigned)}
+              onDismissAlert={handleDismissRedFlag}
             />
 
             <TabsContent value="facts" className="mt-0 min-h-0 flex-1 overflow-y-auto p-4">
@@ -540,6 +711,10 @@ export function App() {
             <TabsContent value="draft" className="mt-0 min-h-0 flex-1 overflow-y-auto p-4">
               <DraftNotePanel
                 draft={draft}
+                reviewState={reviewState}
+                signedNote={signedNote}
+                isSigning={isSigning}
+                reviewError={reviewError}
                 canGenerate={messages.length > 0 && consultId !== null}
                 isConsultSigned={isConsultSigned}
                 activeRange={highlightedRange}
@@ -547,6 +722,13 @@ export function App() {
                 onLanguageChange={handleLanguageChange}
                 onGenerate={() => void handleGenerateNote()}
                 onCancel={cancelDraftStream}
+                onReviewSoap={(section, action, text) =>
+                  void handleReviewSoap(section, action, text)
+                }
+                onReviewIcd={(code, action, role) => void handleReviewIcd(code, action, role)}
+                onAddIcd={(entry) => void handleAddIcd(entry)}
+                onRemoveAddedIcd={(code) => void handleRemoveAddedIcd(code)}
+                onSign={() => void handleSignNote()}
               />
             </TabsContent>
           </Tabs>
