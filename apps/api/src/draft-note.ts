@@ -90,6 +90,8 @@ export async function generateDraftNote(
   };
 }
 
+const json = (value: unknown) => sql`${JSON.stringify(value)}::jsonb`;
+
 /**
  * Saves the analysis run and its draft note in one statement, and only if the consult
  * isn't signed: the models take seconds, and a sign-off can land meanwhile.
@@ -106,7 +108,6 @@ async function saveDraft(
     throughMessageIndex: number;
   },
 ) {
-  const json = (value: unknown) => sql`${JSON.stringify(value)}::jsonb`;
   const { traceId, promptVersions, stageLatenciesMs, totalLatencyMs } = run.metadata;
 
   const savedRun = db.$with("saved_run").as(

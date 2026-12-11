@@ -58,6 +58,7 @@ export async function* readDraftNoteStream(
 
   try {
     while (true) {
+      // oxlint-disable-next-line no-await-in-loop -- ReadableStream chunks must be read sequentially
       const { value, done } = await reader.read();
       if (done) break;
       buffer += decoder.decode(value, { stream: true });

@@ -178,8 +178,13 @@ describe("draft note", { timeout: 20_000 }, () => {
       messages: readonly (readonly [string, string])[] = dengueMessages,
     ) => {
       const id = ((await (await post("/api/consults", {})).json()) as { id: string }).id;
-      for (const [role, text] of messages)
-        await post(`/api/consults/${id}/messages`, { role, text });
+      await messages.reduce(
+        (chain, [role, text]) =>
+          chain.then(async () => {
+            await post(`/api/consults/${id}/messages`, { role, text });
+          }),
+        Promise.resolve(),
+      );
       return id;
     };
     const generate = (id: string, body: unknown = {}) => post(`/api/consults/${id}/notes`, body);
@@ -340,10 +345,10 @@ describe("draft note", { timeout: 20_000 }, () => {
   });
 
   it("emits a consult_signed error and saves no draft when signed while the models run", async () => {
-    let signConsult = async () => {};
+    let signConsult: (() => Promise<void>) | undefined;
     const soapSignedMidRun = new MockLanguageModelV4({
       doStream: async () => {
-        await signConsult();
+        await signConsult?.();
         return jsonStream(soap);
       },
     });
@@ -364,7 +369,7 @@ describe("draft note", { timeout: 20_000 }, () => {
   });
 
   it("keeps the draft built from the most messages as latest, even if it finished first", async () => {
-    let releaseFirst = () => {};
+    let releaseFirst: (() => void) | undefined;
     let soapCalls = 0;
     const soapFirstCallWaits = new MockLanguageModelV4({
       doStream: async () => {
@@ -387,7 +392,7 @@ describe("draft note", { timeout: 20_000 }, () => {
       text: "Sekarang mimisan juga dok",
     });
     const newer = await readDone(await generate(id));
-    releaseFirst();
+    releaseFirst?.();
     await olderDone;
 
     expect((await latestDraft(id))?.id).toBe(newer.note.id);
