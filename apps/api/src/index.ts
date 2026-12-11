@@ -15,7 +15,13 @@ export default {
       return await app.fetch(request, rawEnv, ctx);
     } finally {
       // Flush after the response, without delaying it.
-      if (tracing) ctx.waitUntil(tracing.flush());
+      if (tracing) {
+        ctx.waitUntil(
+          tracing.flush().catch((error: unknown) => {
+            console.error("Tracing flush failed", error instanceof Error ? error.name : "Unknown");
+          }),
+        );
+      }
     }
   },
 } satisfies ExportedHandler<Bindings>;

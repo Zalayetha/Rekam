@@ -236,6 +236,7 @@ export function App() {
       !isPlaying ||
       !selectedCase ||
       isSending ||
+      pendingLiveIndex !== null ||
       replayCursor >= selectedCase.transcript.length
     ) {
       return;
@@ -244,7 +245,7 @@ export function App() {
       void handleStepReplay();
     }, 500);
     return () => window.clearTimeout(timer);
-  }, [isPlaying, selectedCase, replayCursor, isSending, handleStepReplay]);
+  }, [isPlaying, selectedCase, replayCursor, isSending, pendingLiveIndex, handleStepReplay]);
 
   useEffect(() => {
     if (!consultId || pendingLiveIndex === null) return;
