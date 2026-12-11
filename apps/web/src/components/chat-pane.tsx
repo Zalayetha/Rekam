@@ -200,7 +200,7 @@ export function ChatPane({
           {isSending && (
             <output className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
               <Loader2 className="size-3.5 animate-spin" />
-              {role === "patient" ? "Menganalisis fakta…" : "Mengirim…"}
+              Mengirim…
             </output>
           )}
         </div>

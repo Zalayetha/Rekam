@@ -28,7 +28,7 @@ import {
 } from "./draft-note.ts";
 import type { Bindings } from "./env.ts";
 import { describeError } from "./errors.ts";
-import { loadLatestLiveAnalysis, runLiveAnalysis } from "./live-analysis.ts";
+import { loadLiveAnalysisState, runLiveAnalysisInBackground } from "./live-analysis.ts";
 import { createSeededConsult } from "./seeded-consult.ts";
 import { appendMessage, loadTranscript } from "./transcript.ts";
 
@@ -92,12 +92,18 @@ export function createApp(deps: AppDeps) {
       const { id } = c.req.valid("param");
       const row = await deps.db.query.consult.findFirst({ where: eq(schema.consult.id, id) });
       if (!row) return c.json({ error: "not_found" }, 404);
-      const [transcript, latestLiveAnalysis, latestDraftNote] = await Promise.all([
+      const [transcript, liveState, latestDraftNote] = await Promise.all([
         loadTranscript(deps.db, id),
-        loadLatestLiveAnalysis(deps.db, id),
+        loadLiveAnalysisState(deps.db, id),
         loadLatestDraftNote(deps.db, id),
       ]);
-      return c.json({ ...row, transcript, latestLiveAnalysis, latestDraftNote });
+      return c.json({
+        ...row,
+        transcript,
+        latestLiveAnalysis: liveState.latestLiveAnalysis,
+        liveAnalysisError: liveState.liveAnalysisError,
+        latestDraftNote,
+      });
     })
     .post(
       "/api/consults/:id/messages",
@@ -107,15 +113,16 @@ export function createApp(deps: AppDeps) {
         const { id } = c.req.valid("param");
         const message = await appendMessage(deps.db, id, c.req.valid("json"));
         if (message?.role === "patient") {
+          const work = runLiveAnalysisInBackground(deps, id, message.index);
           try {
-            return c.json({ message, analysis: await runLiveAnalysis(deps, id) }, 201);
-          } catch (error) {
-            // The message is saved either way; the copilot panel just isn't updated.
-            console.error("Live analysis failed", { consultId: id, ...describeError(error) });
-            return c.json({ message, analysis: null, analysisError: "live_analysis_failed" }, 201);
+            c.executionCtx.waitUntil(work);
+          } catch {
+            // Tests or non-Worker runtimes without an ExecutionContext still run the work.
+            void work;
           }
+          return c.json({ message, analysisPending: true }, 201);
         }
-        if (message) return c.json({ message }, 201);
+        if (message) return c.json({ message, analysisPending: false }, 201);
 
         // Nothing saved: say why.
         const consult = await deps.db.query.consult.findFirst({
